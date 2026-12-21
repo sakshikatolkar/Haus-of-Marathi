@@ -3,11 +3,11 @@
 @import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource/cormorant-garamond/500-italic.css";
 @import "@fontsource-variable/jost";
-/* Devanagari: Eczar for headings and Marathi words, Noto Sans for reading text.
+/* Devanagari: Noto Serif Devanagari for headings and Marathi words, Noto Sans for reading text.
    Both join letters like ख properly (some fonts make it look like "रव"). */
-@import "@fontsource/eczar/devanagari-400.css";
-@import "@fontsource/eczar/devanagari-500.css";
-@import "@fontsource/eczar/devanagari-600.css";
+@import "@fontsource/noto-serif-devanagari/devanagari-400.css";
+@import "@fontsource/noto-serif-devanagari/devanagari-500.css";
+@import "@fontsource/noto-serif-devanagari/devanagari-600.css";
 @import "@fontsource/noto-sans-devanagari/devanagari-400.css";
 @import "@fontsource/noto-sans-devanagari/devanagari-500.css";
 
@@ -29,9 +29,9 @@
   --color-muted: #75606a;      /* secondary text */
   --color-line: #f0dfe4;
 
-  --font-display: "Cormorant Garamond", "Eczar", "Iowan Old Style", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Noto Serif Devanagari", "Iowan Old Style", Georgia, serif;
   --font-sans: "Jost Variable", "Jost", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
-  --font-marathi: "Eczar", "Noto Sans Devanagari", serif;
+  --font-marathi: "Noto Serif Devanagari", "Noto Sans Devanagari", serif;
 
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
