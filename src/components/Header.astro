@@ -64,8 +64,8 @@ const menus = [
     </div>
 
     <!-- logo -->
-    <a href="/" class="block" aria-label="Haus of Marathi, home">
-      <Logo width={160} class="hdr-logo w-[96px] lg:w-[128px]" priority />
+    <a href="/" class="block -mb-[14px] lg:-mb-[33px]" aria-label="Haus of Marathi, home">
+      <Logo width={170} class="hdr-logo w-[113px] lg:w-[169px]" priority />
     </a>
 
     <!-- right -->
@@ -127,8 +127,9 @@ const menus = [
   .nav-link[aria-current="page"] { color: var(--color-berry-deep); background: var(--color-petal); }
   /* The logo shows larger at the top of the page and settles to size as you scroll */
   #site-header :global(.hdr-logo) { transform-origin: 50% 12%; transition: transform .6s var(--ease-silk); }
-  #site-header:not(.is-scrolled) :global(.hdr-logo) { transform: scale(1.18); }
-  @media (min-width: 1024px) { #site-header:not(.is-scrolled) :global(.hdr-logo) { transform: scale(1.32); } }
+  /* The logo is drawn at its large size and only ever scaled down, never up, so it stays sharp */
+  #site-header.is-scrolled :global(.hdr-logo) { transform: scale(.85); }
+  @media (min-width: 1024px) { #site-header.is-scrolled :global(.hdr-logo) { transform: scale(.757); } }
   @media (prefers-reduced-motion: reduce) { #site-header :global(.hdr-logo) { transition: none; } }
   #site-header.is-scrolled { border-color: var(--color-line); box-shadow: 0 10px 30px -24px rgb(124 43 72 / .35); }
   dialog[open] { animation: menu-in .45s var(--ease-silk); }

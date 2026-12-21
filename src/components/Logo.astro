@@ -1,36 +1,37 @@
 ---
 /**
- * The maroon Haus of Marathi logo. A soft light glides across the lettering
- * every few seconds (a glossy finish); it stays still when "reduce motion" is on.
+ * The maroon Haus of Marathi logo, drawn as a vector (SVG) so it is sharp at
+ * any size and on any screen. Made by `npm run logo` (scripts/logo-vector.mjs).
+ * A soft light glides across the lettering every few seconds (a glossy finish);
+ * it stays still when "reduce motion" is on.
  */
-import { Image, getImage } from 'astro:assets';
-import logo from '../assets/images/branding/logo-maroon.png';
 interface Props { class?: string; width?: number; priority?: boolean; shine?: boolean }
 const { class: cls = '', width = 160, priority = false, shine = true } = Astro.props;
-const mask = shine ? await getImage({ src: logo, width: Math.round(width * 2), format: 'webp', quality: 60 }) : null;
+const src = '/images/branding/logo-maroon.svg';
+const height = Math.round((width * 697) / 860);
 ---
 <span class={`logo ${cls}`}>
-  <Image
-    src={logo}
+  <img
+    src={src}
     alt="Haus of Marathi"
     width={width}
-    densities={[1, 2, 3]}
-    format="webp"
-    quality={90}
+    height={height}
+    decoding="async"
     loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
     class="logo-img"
   />
-  {mask && <span class="logo-shine" aria-hidden="true" style={`--logo-mask:url(${mask.src})`}></span>}
+  {shine && <span class="logo-shine" aria-hidden="true" style={`--logo-mask:url(${src})`}></span>}
 </span>
 
 <style>
   .logo { position: relative; display: inline-block; line-height: 0; }
-  .logo-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 1px rgb(255 255 255 / .9)) drop-shadow(0 6px 14px rgb(124 43 72 / .2)); }
+  .logo-img { display: block; width: 100%; height: auto; }
   .logo-shine {
     position: absolute; inset: 0; pointer-events: none;
     -webkit-mask: var(--logo-mask) center / 100% 100% no-repeat; mask: var(--logo-mask) center / 100% 100% no-repeat;
-    background: linear-gradient(110deg, transparent 38%, rgb(255 236 244 / .15) 44%, rgb(255 255 255 / .85) 50%, rgb(255 236 244 / .15) 56%, transparent 62%) no-repeat;
-    background-size: 260% 100%; background-position: 160% 0; opacity: .9;
+    background: linear-gradient(110deg, transparent 38%, rgb(255 236 244 / .15) 44%, rgb(255 255 255 / .8) 50%, rgb(255 236 244 / .15) 56%, transparent 62%) no-repeat;
+    background-size: 260% 100%; background-position: 160% 0; opacity: .85;
   }
   @media (prefers-reduced-motion: no-preference) {
     .logo-shine { animation: logo-shine 6.5s ease-in-out 1.2s infinite; }
