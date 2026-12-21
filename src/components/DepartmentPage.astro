@@ -1,0 +1,35 @@
+---
+/** Shared page for /clothing and /jewellery. */
+import Base from '../layouts/Base.astro';
+import PageIntro from './PageIntro.astro';
+import CollectionBrowser from './react/CollectionBrowser';
+import { departments, groupsFor, categoryPath, piecesIn, cardData, occasions, type Department } from '../data/catalog';
+import type { PhotoKey } from '../data/photos';
+
+interface Props { department: Department; photo: PhotoKey; focus?: string; seoTitle: string; seoDescription: string }
+const { department, photo, focus, seoTitle, seoDescription } = Astro.props;
+const d = departments[department];
+const groups = groupsFor(department);
+const list = piecesIn({ department }).map(cardData);
+const cats = groups.flatMap((g) => g.items).map((c) => ({ slug: c.slug, name: c.name }));
+---
+<Base title={seoTitle} description={seoDescription} breadcrumbs={[{ name: d.name, path: d.path }]}>
+  <PageIntro title={d.name} marathi={d.marathi} eyebrow="On rent" intro={d.intro} photo={photo} focus={focus} crumbs={[{ name: d.name, path: d.path }]} />
+
+  <section class="wrap pb-6 pt-4">
+    <div class="grid gap-8 md:grid-cols-2">
+      {groups.map((g) => (
+        <div data-reveal>
+          <h2 class="mb-3 text-2xl">{g.name}</h2>
+          <div class="flex flex-wrap gap-2">
+            {g.items.map((c) => <a class="chip" href={categoryPath(c)}>{c.marathi && <span class="marathi text-gold">{c.marathi}</span>}{c.name}</a>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap pb-24 pt-10">
+    <CollectionBrowser client:visible pieces={list} categories={cats} occasions={occasions.map((o) => ({ slug: o.slug, name: o.name }))} />
+  </section>
+</Base>

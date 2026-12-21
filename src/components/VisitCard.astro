@@ -1,0 +1,47 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { site, fullAddress, hoursLabel } from '../data/site';
+import { whatsappLink, telLink } from '../lib/contact';
+---
+<div class="card grid overflow-hidden lg:grid-cols-[1fr_1.1fr]" data-reveal>
+  <div class="relative min-h-[18rem] bg-rose">
+    <div class="absolute inset-0"><Photo photo="entrance" sizes="(min-width:1024px) 40vw, 100vw" /></div>
+  </div>
+  <div class="p-7 sm:p-10 lg:p-14">
+    <p class="eyebrow">Visit us</p>
+    <h2 class="h-section mt-2">We'd love to see you</h2>
+    <div class="mt-8 grid gap-8 sm:grid-cols-2">
+      <div>
+        <p class="flex items-center gap-2 font-medium"><Icon name="pin" size={20} class="text-gold" />Address</p>
+        <address class="mt-2 not-italic text-muted">
+          {site.nameMarathi}<br />{site.address.line1}<br />{site.address.line2}<br />{site.address.city}, {site.address.state} {site.address.postcode}
+        </address>
+      </div>
+      <div>
+        <p class="flex items-center gap-2 font-medium"><Icon name="clock" size={20} class="text-gold" />Opening hours</p>
+        <table class="mt-2 w-full text-muted">
+          <tbody>
+            {site.hours.map((h) => (
+              <tr data-dow={h.dow}>
+                <th scope="row" class="py-0.5 pr-4 text-left font-normal">{h.day}</th>
+                <td class="py-0.5 text-right tabular-nums">{hoursLabel(h.open, h.close)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={site.mapsLink} target="_blank" rel="noopener" aria-label={`Get directions to ${fullAddress}`}><Icon name="pin" size={18} />Get directions</a>
+      <a class="btn btn-soft" href={whatsappLink(`Hello ${site.name}! I'd like to visit the boutique.`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />WhatsApp</a>
+      {site.phones[0] && <a class="btn btn-soft" href={telLink(site.phones[0].number)}><Icon name="phone" size={18} />Call</a>}
+      <a class="btn btn-soft" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={18} />Instagram</a>
+    </div>
+  </div>
+</div>
+<script>
+  // Highlight today's opening hours (India time)
+  const dow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getDay();
+  document.querySelectorAll(`tr[data-dow="${dow}"]`).forEach((r) => r.classList.add('text-ink', 'font-medium'));
+</script>

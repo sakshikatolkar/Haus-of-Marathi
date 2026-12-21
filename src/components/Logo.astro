@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/branding/logo-gold.png';
+interface Props { class?: string; width?: number; priority?: boolean }
+const { class: cls = '', width = 160, priority = false } = Astro.props;
+---
+<Image
+  src={logo}
+  alt="Haus of Marathi"
+  width={width}
+  densities={[1, 2, 3]}
+  format="webp"
+  quality={90}
+  loading={priority ? 'eager' : 'lazy'}
+  class={cls}
+/>

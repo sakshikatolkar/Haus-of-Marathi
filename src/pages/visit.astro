@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
+import { site, fullAddress, hoursLabel } from '../data/site';
+import { whatsappLink, telLink } from '../lib/contact';
+
+const ways = [
+  { icon: 'whatsapp', title: 'WhatsApp', text: 'The quickest way to ask about a piece, check dates or send photos.', href: whatsappLink(`Hello ${site.name}! I'd like to ask about a rental.`), cta: 'Chat on WhatsApp', external: true, show: true },
+  { icon: 'phone', title: 'Call us', text: site.phones.map((p) => `${p.label}: ${p.number}`).join(' · '), href: site.phones[0] ? telLink(site.phones[0].number) : '', cta: 'Call the boutique', external: false, show: site.phones.length > 0 },
+  { icon: 'mail', title: 'Email', text: site.email, href: `mailto:${site.email}`, cta: 'Send an email', external: false, show: Boolean(site.email) },
+  { icon: 'instagram', title: 'Instagram', text: `See our latest pieces and looks at ${site.instagramHandle}.`, href: site.instagram, cta: 'Follow us', external: true, show: true },
+] as const;
+---
+<Base title="Visit Us — Boutique in Amravati" description={`Visit Haus of Marathi at ${fullAddress}. Open Monday to Saturday 12–9 PM and Sunday 3–8 PM.`} breadcrumbs={[{ name: 'Visit us', path: '/visit' }]}>
+  <PageIntro title="Visit the boutique" eyebrow="Visit us" intro="Come in and see the pieces in person. We'd love to help you choose." photo="entrance" focus="50% 55%" crumbs={[{ name: 'Visit us', path: '/visit' }]} />
+
+  <section class="wrap grid gap-10 pb-16 pt-6 lg:grid-cols-[1fr_1.3fr]">
+    <div class="space-y-8">
+      <div class="card p-7" data-reveal>
+        <p class="flex items-center gap-2 text-sm text-berry"><Icon name="pin" size={18} />Address</p>
+        <address class="mt-2 font-display text-2xl not-italic leading-snug">
+          <span class="marathi text-[1.3rem] text-berry-deep">{site.nameMarathi}</span><br />
+          {site.address.line1}<br />{site.address.line2}<br />{site.address.city}, {site.address.state} {site.address.postcode}
+        </address>
+        <a class="btn btn-primary mt-5" href={site.mapsLink} target="_blank" rel="noopener"><Icon name="pin" size={18} />Get directions</a>
+      </div>
+      <div class="card p-7" data-reveal>
+        <p class="flex items-center gap-2 text-sm text-berry"><Icon name="clock" size={18} />Opening hours</p>
+        <p class="mt-1 text-sm text-muted" data-open-now></p>
+        <table class="mt-3 w-full">
+          <caption class="sr-only">Opening hours</caption>
+          <tbody class="divide-y divide-line">
+            {site.hours.map((h) => (
+              <tr data-dow={h.dow}><th scope="row" class="py-2 text-left font-normal">{h.day}</th><td class="py-2 text-right tabular-nums text-muted">{hoursLabel(h.open, h.close)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="overflow-hidden rounded-[2rem] border border-line bg-petal" data-reveal>
+      <iframe
+        title={`Map showing Haus of Marathi, ${fullAddress}`}
+        src={site.mapsEmbed}
+        class="h-[24rem] w-full lg:h-full lg:min-h-[34rem]"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <section class="bg-petal">
+    <div class="wrap section">
+      <h2 class="h-section mb-10 text-center" data-reveal>Talk to us</h2>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {ways.filter((w) => w.show).map((w) => (
+          <div class="card flex flex-col p-7" data-reveal>
+            <span class="grid h-12 w-12 place-items-center rounded-t-full rounded-b-lg bg-petal text-berry-deep"><Icon name={w.icon} size={24} /></span>
+            <h3 class="mt-4 text-[1.7rem]">{w.title}</h3>
+            <p class="mt-1 flex-1 text-muted">{w.text}</p>
+            <a class="btn btn-soft mt-5" href={w.href} {...(w.external ? { target: '_blank', rel: 'noopener' } : {})}>{w.cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { site } from '../data/site';
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+  document.querySelectorAll(`tr[data-dow="${now.getDay()}"]`).forEach((r) => r.classList.add('font-medium', 'text-ink'));
+  const t = site.hours.find((h) => h.dow === now.getDay());
+  const el = document.querySelector('[data-open-now]');
+  if (t && el) {
+    const m = now.getHours() * 60 + now.getMinutes();
+    const toM = (s: string) => Number(s.split(':')[0]) * 60 + Number(s.split(':')[1]);
+    el.textContent = m >= toM(t.open) && m < toM(t.close) ? 'Open now' : 'Closed right now';
+  }
+</script>

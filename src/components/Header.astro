@@ -1,0 +1,182 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { groupsFor, categoryPath, occasions, occasionPath, departments } from '../data/catalog';
+import { hoursSummary } from '../data/site';
+
+const path = Astro.url.pathname;
+const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'page' : undefined);
+
+const menus = [
+  { key: 'clothing' as const, photo: 'clothingRacks' as const, groups: groupsFor('clothing') },
+  { key: 'jewellery' as const, photo: 'jewelleryWall' as const, groups: groupsFor('jewellery') },
+];
+---
+<div class="bg-petal text-[0.85rem] text-muted">
+  <div class="wrap flex min-h-9 items-center justify-center gap-2 py-1.5 text-center">
+    <Icon name="pin" size={15} class="shrink-0 text-gold" />
+    <span>Designer clothing &amp; jewellery on rent · Amravati</span>
+    <span class="hidden sm:inline" aria-hidden="true">·</span>
+    <span class="hidden sm:inline" data-open-status>{hoursSummary[0].days.replace(' – ', '–')} {hoursSummary[0].time}</span>
+  </div>
+</div>
+
+<header id="site-header" class="sticky top-0 z-50 border-b border-transparent bg-blush/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300">
+  <div class="wrap grid h-[4.75rem] grid-cols-[1fr_auto_1fr] items-center lg:h-[6rem]">
+    <!-- left -->
+    <div class="flex items-center">
+      <button type="button" class="btn btn-ghost -ml-2 lg:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+        <Icon name="menu" size={26} />
+      </button>
+      <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
+        {menus.map((m) => (
+          <div class="group/menu relative" data-dropdown>
+            <a href={departments[m.key].path} aria-current={active(departments[m.key].path)} class="nav-link" aria-haspopup="true">
+              {departments[m.key].name}
+            </a>
+            <div class="dropdown invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition-all duration-300 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100">
+              <div class="card grid w-[44rem] grid-cols-[1fr_1fr_13rem] gap-6 p-6 shadow-[0_30px_60px_-30px_rgb(124_43_72/.35)]">
+                {m.groups.map((g) => (
+                  <div>
+                    <p class="eyebrow mb-2">{g.name}</p>
+                    <ul class="space-y-0.5">
+                      {g.items.map((c) => (
+                        <li><a href={categoryPath(c)} class="block rounded-lg px-2 py-1.5 -mx-2 text-[0.97rem] hover:bg-petal">{c.name}</a></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <a href={departments[m.key].path} class="zoom-on-hover group/img relative block overflow-hidden arch">
+                  <div class="aspect-[3/4]"><Photo photo={m.photo} sizes="13rem" /></div>
+                  <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/60 to-transparent p-4 pt-10 font-medium text-white">See all {departments[m.key].name.toLowerCase()}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+        <a href="/occasions" class="nav-link" aria-current={active('/occasions')}>Occasions</a>
+      </nav>
+    </div>
+
+    <!-- logo -->
+    <a href="/" class="block" aria-label="Haus of Marathi — home">
+      <Logo width={128} class="h-auto w-[74px] lg:w-[100px]" priority />
+    </a>
+
+    <!-- right -->
+    <div class="flex items-center justify-end gap-1">
+      <nav aria-label="Help" class="hidden items-center gap-1 lg:flex">
+        <a href="/how-renting-works" class="nav-link" aria-current={active('/how-renting-works')}>How renting works</a>
+        <a href="/visit" class="nav-link" aria-current={active('/visit')}>Visit us</a>
+      </nav>
+      <a href="/bag" class="btn btn-ghost relative -mr-2 lg:mr-0" aria-label="Rental bag">
+        <Icon name="bag" size={26} />
+        <span class="hidden text-[0.97rem] xl:inline">Rental bag</span>
+        <span data-bag-count class="absolute right-0 top-1 hidden min-w-5 rounded-full bg-berry-deep px-1 text-center text-[0.72rem] font-semibold leading-5 text-white xl:static xl:ml-0.5"></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<dialog id="mobile-menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-blush p-0 backdrop:bg-ink/30" aria-label="Menu">
+  <div class="flex h-full flex-col">
+    <div class="wrap flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line">
+      <a href="/" aria-label="Haus of Marathi — home"><Logo width={92} class="h-auto w-[84px]" /></a>
+      <button type="button" class="btn btn-ghost -mr-2" aria-label="Close menu" data-menu-close><Icon name="close" size={26} /></button>
+    </div>
+    <nav class="wrap flex-1 overflow-y-auto py-4" aria-label="Mobile">
+      {menus.map((m) => (
+        <details class="border-b border-line" open={path.startsWith(departments[m.key].path)}>
+          <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between font-display text-[1.9rem] font-medium">
+            {departments[m.key].name}
+            <span class="marathi text-base text-gold">{departments[m.key].marathi}</span>
+          </summary>
+          <div class="pb-5">
+            <a href={departments[m.key].path} class="link mb-3 inline-block">See all {departments[m.key].name.toLowerCase()}</a>
+            {m.groups.map((g) => (
+              <div class="mb-3">
+                <p class="eyebrow mb-1">{g.name}</p>
+                <div class="flex flex-wrap gap-2">
+                  {g.items.map((c) => <a class="chip" href={categoryPath(c)}>{c.name}</a>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+      <details class="border-b border-line">
+        <summary class="flex min-h-16 cursor-pointer list-none items-center font-display text-[1.9rem] font-medium">Occasions</summary>
+        <div class="flex flex-wrap gap-2 pb-5">
+          {occasions.map((o) => <a class="chip" href={occasionPath(o)}>{o.name}</a>)}
+        </div>
+      </details>
+      {[
+        ['How renting works', '/how-renting-works'],
+        ['Our story', '/about'],
+        ['Visit us', '/visit'],
+        ['Questions', '/faq'],
+      ].map(([label, href]) => (
+        <a href={href} class="flex min-h-16 items-center border-b border-line font-display text-[1.9rem] font-medium">{label}</a>
+      ))}
+    </nav>
+    <div class="wrap shrink-0 border-t border-line py-4 text-sm text-muted">
+      {hoursSummary.map((h) => <p>{h.days}: {h.time}</p>)}
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .85rem; border-radius: 999px; font-size: .97rem; color: var(--color-ink); transition: background-color .25s, color .25s; }
+  .nav-link:hover { background: var(--color-petal); }
+  .nav-link[aria-current="page"] { color: var(--color-berry-deep); background: var(--color-petal); }
+  #site-header.is-scrolled { border-color: var(--color-line); box-shadow: 0 10px 30px -24px rgb(124 43 72 / .35); }
+  dialog[open] { animation: menu-in .45s var(--ease-silk); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
+  @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+  summary::-webkit-details-marker { display: none; }
+</style>
+
+<script>
+  import { readBag, onBagChange } from '../lib/bag';
+  import { site } from '../data/site';
+
+  // Header shadow once the page scrolls
+  const header = document.getElementById('site-header');
+  const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const dlg = document.getElementById('mobile-menu') as HTMLDialogElement | null;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  openBtn?.addEventListener('click', () => { dlg?.showModal(); openBtn.setAttribute('aria-expanded', 'true'); });
+  document.querySelector('[data-menu-close]')?.addEventListener('click', () => dlg?.close());
+  dlg?.addEventListener('close', () => openBtn?.setAttribute('aria-expanded', 'false'));
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  // Rental bag count
+  const counts = document.querySelectorAll<HTMLElement>('[data-bag-count]');
+  const paint = () => {
+    const n = readBag().items.length;
+    counts.forEach((c) => { c.textContent = String(n); c.classList.toggle('hidden', n === 0); });
+  };
+  paint();
+  onBagChange(paint);
+
+  // "Open now" status, in India time
+  const status = document.querySelector<HTMLElement>('[data-open-status]');
+  if (status) {
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+    const today = site.hours.find((h) => h.dow === now.getDay());
+    if (today) {
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+      const fmt = (t: string) => { const h = Number(t.split(':')[0]); return `${h % 12 || 12} ${h >= 12 ? 'PM' : 'AM'}`; };
+      status.textContent = mins >= toMin(today.open) && mins < toMin(today.close)
+        ? `Open now · until ${fmt(today.close)}`
+        : mins < toMin(today.open) ? `Opens today at ${fmt(today.open)}` : 'Closed now · see you tomorrow';
+    }
+  }
+</script>

@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingContact from '../components/FloatingContact.astro';
+import { site } from '../data/site';
+
+interface Props {
+  /** Page title (brand name is added automatically). */
+  title?: string;
+  description?: string;
+  /** Social share image, absolute path from /public. */
+  image?: string;
+  /** Extra structured data for Google. */
+  schema?: Record<string, unknown>[];
+  breadcrumbs?: { name: string; path: string }[];
+  noindex?: boolean;
+}
+
+const { title, description = site.description, image = '/images/branding/share-card.jpg', schema = [], breadcrumbs, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Designer Clothing & Jewellery Rentals`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const imageUrl = new URL(image, Astro.site ?? site.url).href;
+
+const days = (dows: number[]) => dows.map((d) => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d]);
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ClothingStore',
+  '@id': `${site.url}/#boutique`,
+  name: site.name,
+  alternateName: site.nameMarathi,
+  description: site.description,
+  url: site.url,
+  logo: `${site.url}/icon-512.png`,
+  image: `${site.url}/images/branding/share-card.jpg`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.line1}, ${site.address.line2}`,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postcode,
+    addressCountry: site.address.country,
+  },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: days([1, 2, 3, 4, 5, 6]), opens: '12:00', closes: '21:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: days([0]), opens: '15:00', closes: '20:00' },
+  ],
+  sameAs: [site.instagram],
+  ...(site.phones[0] ? { telephone: site.phones[0].number } : {}),
+  ...(site.email ? { email: site.email } : {}),
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: [site.nameMarathi, 'Haus of Marathi Amravati'], url: `${site.url}/` };
+const crumbs = breadcrumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.path, site.url).href })),
+};
+const isHome = Astro.url.pathname === '/';
+const jsonld = [business, ...(isHome ? [website] : []), ...(crumbs ? [crumbs] : []), ...schema];
+---
+<!doctype html>
+<html lang="en-IN" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#fdf7f8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="geo.region" content="IN-MH" />
+    <meta name="geo.placename" content="Amravati" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
+
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn btn-primary">Skip to content</a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingContact />
+
+    <script>
+      // Gentle reveal-on-scroll. Content is always visible without JavaScript.
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach((e) => e.classList.add('is-in'));
+      } else {
+        // Clipped elements can't be seen by the observer, so watch their parent instead.
+        const targets = new Map<Element, HTMLElement>();
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            for (const en of entries) {
+              if (!en.isIntersecting) continue;
+              targets.get(en.target)?.classList.add('is-in');
+              revealObserver.unobserve(en.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((e) => {
+          const watch = e.dataset.reveal === 'arch' && e.parentElement ? e.parentElement : e;
+          targets.set(watch, e);
+          revealObserver.observe(watch);
+        });
+      }
+    </script>
+  </body>
+</html>

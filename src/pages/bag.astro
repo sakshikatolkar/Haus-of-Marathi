@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import RentalBag from '../components/react/RentalBag';
+import { pieces, cardData, occasions } from '../data/catalog';
+import { site } from '../data/site';
+---
+<Base title="Your Rental Bag" description="Review your chosen pieces and send your rental request to Haus of Marathi." noindex>
+  <section class="bg-gradient-to-b from-petal to-blush">
+    <div class="wrap pb-8 pt-10">
+      <p class="eyebrow">Rental bag</p>
+      <h1 class="mt-2 font-display text-[clamp(2.6rem,6vw,4rem)] font-medium">Your chosen pieces</h1>
+    </div>
+  </section>
+  <section class="wrap pb-24 pt-6">
+    <RentalBag
+      client:load
+      catalog={pieces.map(cardData)}
+      occasions={occasions.map((o) => ({ slug: o.slug, name: o.name }))}
+      boutique={site.name}
+      whatsapp={site.whatsapp}
+      phone={site.phones[0]?.number}
+      siteUrl={site.url}
+    />
+  </section>
+</Base>

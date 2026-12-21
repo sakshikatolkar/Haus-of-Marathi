@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'hanger', title: 'Choose', text: 'Browse clothing and jewellery here, on Instagram or at the boutique. Add what you love to your rental bag.' },
+  { icon: 'calendar', title: 'Pick your dates', text: 'Tell us when you need it. Send your request online or on WhatsApp — no payment needed now.' },
+  { icon: 'check', title: 'We confirm', text: 'We check availability and call or message you to confirm, and to arrange payment, fitting and pickup.' },
+  { icon: 'sparkle', title: 'Celebrate, then return', text: 'Wear it, love it, take photos — and bring it back on the agreed date. We take care of the rest.' },
+] as const;
+---
+<ol class="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+  <li aria-hidden="true" class="pointer-events-none absolute left-[12%] right-[12%] top-9 hidden h-px bg-gradient-to-r from-transparent via-gold-soft to-transparent lg:block"></li>
+  {steps.map((s, i) => (
+    <li class="relative text-center" data-reveal style={`--d:${i * 0.1}s`}>
+      <span class="relative mx-auto grid h-[4.5rem] w-[4.5rem] place-items-center rounded-t-full rounded-b-2xl border border-rose-mid bg-white text-berry-deep">
+        <Icon name={s.icon} size={28} />
+        <span class="absolute -right-2 -top-1 grid h-7 w-7 place-items-center rounded-full bg-berry-deep text-[0.8rem] font-semibold text-white">{i + 1}</span>
+      </span>
+      <h3 class="mt-5 text-[1.7rem]">{s.title}</h3>
+      <p class="mx-auto mt-2 max-w-[17rem] text-muted">{s.text}</p>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
+import { site, hoursSummary } from '../data/site';
+import { whatsappLink } from '../lib/contact';
+
+/**
+ * Answers marked `draft: true` describe policies the founders have NOT yet
+ * approved. They are shown with a "being finalised" note until approved.
+ */
+const faqs = [
+  { q: 'How does renting work?', a: 'Choose your pieces, pick your dates and send us a request from your rental bag. We check availability and contact you personally to confirm. See “How renting works” for every step.' },
+  { q: 'Do I need to pay online?', a: 'No. There is no payment on the website. We arrange payment with you directly when we confirm your booking.' },
+  { q: 'Is my booking confirmed when I send a request?', a: 'Not yet — a request is not a booking. Your booking is confirmed once one of us has spoken to you and checked the pieces are free on your dates.' },
+  { q: 'Can I see the pieces in person?', a: `Yes, you are welcome to visit the boutique. We are open ${hoursSummary.map((h) => `${h.days} ${h.time}`).join(', ')}.` },
+  { q: 'Can I rent jewellery to match my outfit?', a: 'Yes. Every outfit shows matching jewellery under “Complete the look”, and you can rent everything together in one request.' },
+  { q: 'How long can I keep the outfit?', a: 'Rental durations are being finalised. We will confirm the dates with you when we confirm your booking.', draft: true },
+  { q: 'Is there a security deposit?', a: 'Deposit details are being finalised. We will explain any deposit clearly before you book.', draft: true },
+  { q: 'Do you deliver?', a: 'Pickup from the boutique is available. Delivery options are being finalised — ask us on WhatsApp.', draft: true },
+  { q: 'What if I need to cancel?', a: 'Our cancellation policy is being finalised. Please message us as early as possible if your plans change.', draft: true },
+  { q: 'What if something gets damaged?', a: 'Our care and damage policy is being finalised. Please tell us about any damage when you return the piece.', draft: true },
+];
+---
+<Base title="Questions & Answers" description="Answers to common questions about renting designer outfits and jewellery from Haus of Marathi, Amravati." breadcrumbs={[{ name: 'Questions', path: '/faq' }]}>
+  <PageIntro title="Questions & answers" eyebrow="Help" intro="Everything you might want to know before renting." crumbs={[{ name: 'Questions', path: '/faq' }]} />
+  <section class="wrap max-w-3xl pb-24 pt-6">
+    <div class="divide-y divide-line border-y border-line">
+      {faqs.map((f, i) => (
+        <details class="group" open={i === 0}>
+          <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-[1.5rem] font-semibold leading-tight">
+            {f.q}
+            <Icon name="plus" size={20} class="shrink-0 text-muted transition group-open:rotate-45" />
+          </summary>
+          <div class="pb-6 text-muted">
+            <p>{f.a}</p>
+            {f.draft && <p class="tag-sample mt-3">Policy being finalised</p>}
+          </div>
+        </details>
+      ))}
+    </div>
+    <div class="mt-12 text-center">
+      <p class="font-display text-2xl">Didn't find your answer?</p>
+      <a class="btn btn-primary mt-4" href={whatsappLink(`Hello ${site.name}! I have a question.`)} target="_blank" rel="noopener" data-wa-page><Icon name="whatsapp" size={18} />Ask on WhatsApp</a>
+    </div>
+  </section>
+</Base>
+<style>summary::-webkit-details-marker { display: none; }</style>

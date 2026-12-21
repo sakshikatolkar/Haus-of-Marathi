@@ -1,0 +1,35 @@
+---
+/**
+ * Responsive, optimised photograph. Generates AVIF + WebP at several widths
+ * so phones download small files and large screens stay sharp.
+ */
+import { Picture } from 'astro:assets';
+import { photos, type PhotoKey } from '../data/photos';
+
+interface Props {
+  photo: PhotoKey;
+  /** How wide the image appears, for choosing the right file size. */
+  sizes?: string;
+  class?: string;
+  /** Load straight away (only for the first image on a page). */
+  priority?: boolean;
+  focus?: string;
+}
+const { photo, sizes = '(min-width: 1024px) 50vw, 100vw', class: cls = '', priority = false, focus } = Astro.props;
+const p = photos[photo];
+const widths = [420, 640, 900, 1280, 1700].filter((w) => w <= p.src.width);
+---
+<Picture
+  src={p.src}
+  alt={p.alt}
+  widths={widths}
+  sizes={sizes}
+  formats={['avif', 'webp']}
+  quality={72}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding={priority ? 'sync' : 'async'}
+  class={`h-full w-full object-cover ${cls}`}
+  style={`object-position:${focus ?? p.focus ?? 'center'}`}
+  pictureAttributes={{ class: 'block h-full w-full' }}
+/>

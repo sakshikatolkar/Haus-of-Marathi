@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /bag
+Disallow: /admin
+
+Sitemap: https://hausofmarathi.pages.dev/sitemap-index.xml

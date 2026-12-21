@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import EmptyCollection from '../../components/EmptyCollection.astro';
+import CollectionBrowser from '../../components/react/CollectionBrowser';
+import { occasions, occasionPath, piecesIn, cardData, categories, type Occasion } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return occasions.map((o) => ({ params: { slug: o.slug }, props: { occasion: o } }));
+}
+const { occasion } = Astro.props as { occasion: Occasion };
+const list = piecesIn({ occasion: occasion.slug }).map(cardData);
+const crumbs = [{ name: 'Occasions', path: '/occasions' }, { name: occasion.name, path: occasionPath(occasion) }];
+---
+<Base
+  title={`${occasion.name} Outfits & Jewellery on Rent`}
+  description={`${occasion.intro} Rent designer clothing and jewellery for your ${occasion.name.toLowerCase()} at Haus of Marathi, Amravati.`}
+  breadcrumbs={crumbs}
+>
+  <PageIntro title={occasion.name} marathi={occasion.marathi} eyebrow="Rent by occasion" intro={occasion.intro} crumbs={crumbs}>
+    <div class="hscroll mt-8 !pb-0" aria-label="Other occasions">
+      {occasions.map((o) => <a class="chip" href={occasionPath(o)} aria-current={o.slug === occasion.slug ? 'page' : undefined}>{o.name}</a>)}
+    </div>
+  </PageIntro>
+  <section class="wrap pb-24 pt-8">
+    {list.length
+      ? <CollectionBrowser client:visible pieces={list} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
+      : <EmptyCollection what={`${occasion.name} outfits`} />}
+  </section>
+</Base>

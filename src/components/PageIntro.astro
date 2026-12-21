@@ -1,0 +1,50 @@
+---
+import Photo from './Photo.astro';
+import type { PhotoKey } from '../data/photos';
+
+interface Props {
+  title: string;
+  intro?: string;
+  marathi?: string;
+  eyebrow?: string;
+  photo?: PhotoKey;
+  focus?: string;
+  crumbs?: { name: string; path: string }[];
+}
+const { title, intro, marathi, eyebrow, photo, focus, crumbs = [] } = Astro.props;
+---
+<section class="relative overflow-hidden bg-gradient-to-b from-petal to-blush">
+  <div class={`wrap grid items-end gap-8 pb-12 pt-8 sm:pt-12 ${photo ? 'md:grid-cols-[1.4fr_1fr]' : ''}`}>
+    <div class="pb-2">
+      {crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="mb-6 text-sm text-muted">
+          <ol class="flex flex-wrap items-center gap-1.5">
+            <li><a href="/" class="hover:text-berry-deep">Home</a></li>
+            {crumbs.map((c, i) => (
+              <li class="flex items-center gap-1.5">
+                <span aria-hidden="true">/</span>
+                {i === crumbs.length - 1 ? <span aria-current="page" class="text-ink">{c.name}</span> : <a href={c.path} class="hover:text-berry-deep">{c.name}</a>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {(eyebrow || marathi) && (
+        <p class="flex items-center gap-3" data-reveal>
+          {marathi && <span class="marathi text-xl text-gold">{marathi}</span>}
+          {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        </p>
+      )}
+      <h1 class="mt-2 font-display text-[clamp(2.6rem,6vw,4.4rem)] font-medium" data-reveal>{title}</h1>
+      {intro && <p class="lede mt-4" data-reveal style="--d:.08s">{intro}</p>}
+      <slot />
+    </div>
+    {photo && (
+      <div class="hidden md:block">
+        <div class="arch-full ml-auto aspect-[4/4.4] max-h-[24rem] w-full max-w-[20rem] bg-rose" data-reveal="arch">
+          <Photo photo={photo} sizes="20rem" focus={focus} priority />
+        </div>
+      </div>
+    )}
+  </div>
+</section>

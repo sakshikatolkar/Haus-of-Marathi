@@ -1,0 +1,35 @@
+---
+/** One page per category, e.g. /clothing/nauvari-sarees or /jewellery/nath */
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import EmptyCollection from '../../components/EmptyCollection.astro';
+import CollectionBrowser from '../../components/react/CollectionBrowser';
+import { categories, departments, categoryPath, piecesIn, cardData, occasions, type Category } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { department: c.department, slug: c.slug }, props: { category: c } }));
+}
+
+const { category } = Astro.props as { category: Category };
+const d = departments[category.department];
+const list = piecesIn({ category: category.slug }).map(cardData);
+const siblings = categories.filter((c) => c.department === category.department && c.group === category.group);
+const crumbs = [{ name: d.name, path: d.path }, { name: category.name, path: categoryPath(category) }];
+---
+<Base
+  title={`${category.name} on Rent in Amravati`}
+  description={`${category.intro} Rent ${category.name.toLowerCase()} for weddings, festivals and celebrations at Haus of Marathi, Amravati.`}
+  breadcrumbs={crumbs}
+>
+  <PageIntro title={category.name} marathi={category.marathi} eyebrow={`${d.name} · ${category.group}`} intro={category.intro} crumbs={crumbs}>
+    <div class="hscroll mt-8 !pb-0" aria-label={`More in ${category.group}`}>
+      {siblings.map((c) => <a class="chip" href={categoryPath(c)} aria-current={c.slug === category.slug ? 'page' : undefined}>{c.name}</a>)}
+    </div>
+  </PageIntro>
+
+  <section class="wrap pb-24 pt-8">
+    {list.length
+      ? <CollectionBrowser client:visible pieces={list} occasions={occasions.map((o) => ({ slug: o.slug, name: o.name }))} />
+      : <EmptyCollection what={category.name} />}
+  </section>
+</Base>

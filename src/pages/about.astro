@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import VisitCard from '../components/VisitCard.astro';
+import { site } from '../data/site';
+---
+<Base title="Our Story" description={`Haus of Marathi is a designer clothing and jewellery rental boutique in Amravati, founded by ${site.founders.join(' and ')}.`} breadcrumbs={[{ name: 'Our story', path: '/about' }]}>
+  <PageIntro title="Our story" marathi="हौस" eyebrow="About Haus of Marathi" intro="A love for beautiful clothes, fine jewellery and the celebrations they're made for." photo="lotusMural" focus="40% 30%" crumbs={[{ name: 'Our story', path: '/about' }]} />
+
+  <section class="wrap section grid items-center gap-12 lg:grid-cols-2">
+    <div>
+      <h2 class="h-section" data-reveal>What <span class="marathi font-normal text-berry-deep">हौस</span> means</h2>
+      <p class="lede mt-5" data-reveal>
+        In Marathi, <span class="marathi text-ink">हौस</span> is the joy and heartfelt love you feel for something — the love that makes you dress up a little more for a festival, or choose the perfect nath for a wedding.
+      </p>
+      <p class="mt-4 text-muted" data-reveal>
+        Haus of Marathi brings that feeling to designer clothing and jewellery rentals in Amravati, with traditional Maharashtrian pieces and modern designs under one roof.
+      </p>
+      <div class="mt-8 rounded-2xl border border-dashed border-rose-mid bg-white p-5 text-sm text-muted" data-reveal>
+        <p class="font-medium text-ink">Our full story is coming soon</p>
+        <p class="mt-1">This page will share how Haus of Marathi began, in the founders' own words.</p>
+      </div>
+    </div>
+    <div class="arch-full mx-auto aspect-[4/4.4] w-full max-w-lg bg-rose" data-reveal="arch"><Photo photo="welcomeCounter" sizes="(min-width:1024px) 40vw, 90vw" /></div>
+  </section>
+
+  <section class="bg-petal">
+    <div class="wrap section">
+      <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+        <p class="eyebrow">The founders</p>
+        <h2 class="h-section mt-2">The women behind the boutique</h2>
+      </div>
+      <div class="mx-auto grid max-w-4xl gap-8 sm:grid-cols-2">
+        {site.founders.map((name, i) => (
+          <article class="card p-8 text-center" data-reveal style={`--d:${i * 0.1}s`}>
+            <div class="arch-full mx-auto grid aspect-[3/4] w-40 place-items-center bg-gradient-to-b from-rose to-petal text-gold">
+              <Icon name="lotus" size={44} />
+            </div>
+            <h3 class="mt-6 text-[2rem]">{name}</h3>
+            <p class="mt-1 text-berry">Co-founder</p>
+            <p class="mt-3 text-sm text-muted">Photograph and introduction coming soon.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid gap-5 sm:grid-cols-3">
+      {(['redSaree', 'bridalLehenga', 'jewelleryWall'] as const).map((p, i) => (
+        <div class={`arch-full aspect-[3/4] bg-rose ${i === 1 ? 'sm:translate-y-10' : ''}`} data-reveal="arch" style={`--d:${i * 0.12}s`}><Photo photo={p} sizes="(min-width:640px) 30vw, 90vw" /></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section pt-10">
+    <VisitCard />
+  </section>
+</Base>

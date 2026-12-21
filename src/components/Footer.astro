@@ -1,0 +1,56 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, hoursSummary, fullAddress } from '../data/site';
+import { departments } from '../data/catalog';
+import { whatsappLink, telLink } from '../lib/contact';
+
+const cols = [
+  { title: 'Rent', links: [[departments.clothing.name, '/clothing'], [departments.jewellery.name, '/jewellery'], ['Occasions', '/occasions'], ['New in', '/new']] },
+  { title: 'Help', links: [['How renting works', '/how-renting-works'], ['Questions', '/faq'], ['Rental bag', '/bag']] },
+  { title: 'Haus of Marathi', links: [['Our story', '/about'], ['Visit us', '/visit'], ['Instagram', site.instagram]] },
+];
+---
+<footer class="relative mt-auto overflow-hidden bg-petal">
+  <div class="h-4 w-full" aria-hidden="true" style="background: radial-gradient(circle at 18px 0, var(--color-blush) 15px, transparent 16px) 0 0 / 36px 16px repeat-x;"></div>
+  <div class="wrap grid gap-12 pb-10 pt-14 lg:grid-cols-[1.2fr_2fr]">
+    <div>
+      <Logo width={170} class="h-auto w-[150px]" />
+      <p class="mt-5 max-w-sm text-muted">
+        <span class="marathi text-berry">हौस</span> — in Marathi, a heartfelt love for something.
+        Ours is for beautiful clothes, fine jewellery and the celebrations they're made for.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a class="btn btn-soft" href={whatsappLink(`Hello ${site.name}! I'd like to know more about renting an outfit.`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />WhatsApp</a>
+        {site.phones[0] && <a class="btn btn-soft" href={telLink(site.phones[0].number)}><Icon name="phone" size={20} />Call</a>}
+        <a class="btn btn-soft" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={20} />Instagram</a>
+      </div>
+    </div>
+    <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+      {cols.map((c) => (
+        <nav aria-label={c.title}>
+          <p class="mb-3 font-display text-xl font-semibold">{c.title}</p>
+          <ul class="space-y-1">
+            {c.links.map(([label, href]) => (
+              <li><a href={href} class="inline-flex min-h-10 items-center text-muted hover:text-berry-deep" {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+      <div>
+        <p class="mb-3 font-display text-xl font-semibold">Visit</p>
+        <address class="not-italic text-muted">{fullAddress}</address>
+        <ul class="mt-3 space-y-0.5 text-muted">
+          {hoursSummary.map((h) => <li><span class="text-ink">{h.days.replace('Monday – Saturday', 'Mon–Sat')}</span> {h.time}</li>)}
+        </ul>
+        <a class="link mt-3 inline-flex min-h-10 items-center" href={site.mapsLink} target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-rose-mid/50">
+    <div class="wrap flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} {site.name}, Amravati. All rights reserved.</p>
+      <p>Founded by {site.founders.join(' & ')}</p>
+    </div>
+  </div>
+</footer>
