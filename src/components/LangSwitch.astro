@@ -8,7 +8,7 @@ const langs = [
   { code: 'hi', label: 'हिंदी', short: 'हिंदी' },
 ];
 ---
-<div class={`lang-switch ${cls}`} role="group" aria-label="Language / भाषा" data-i18n-skip>
+<div class={`lang-switch ${cls}`} role="group" aria-label="Language / भाषा" data-i18n-skip translate="no">
   {langs.map((l) => (
     <button type="button" data-set-lang={l.code} aria-pressed={l.code === 'en' ? 'true' : 'false'} lang={l.code === 'en' ? 'en' : l.code} title={l.label}>{l.short}</button>
   ))}

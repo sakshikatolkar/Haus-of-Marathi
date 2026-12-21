@@ -29,6 +29,10 @@ root.lang = lang === 'en' ? 'en-IN' : lang;
 
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
 
+// Browsers' own auto-translate must never touch the Marathi words, the
+// brand name or the language buttons (Chrome once turned हौस into "Haus").
+document.querySelectorAll('.marathi, [data-i18n-skip], .logo, .spin-slow').forEach((el) => el.setAttribute('translate', 'no'));
+
 function translate(text: string): string | null {
   const key = norm(text);
   if (!key || lang === 'en') return null;
