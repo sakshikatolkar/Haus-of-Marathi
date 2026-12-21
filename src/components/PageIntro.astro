@@ -6,12 +6,14 @@ interface Props {
   title: string;
   intro?: string;
   marathi?: string;
+  /** Hide the Marathi word when the page is already shown in Marathi or Hindi (it would repeat the title). */
+  marathiEnOnly?: boolean;
   eyebrow?: string;
   photo?: PhotoKey;
   focus?: string;
   crumbs?: { name: string; path: string }[];
 }
-const { title, intro, marathi, eyebrow, photo, focus, crumbs = [] } = Astro.props;
+const { title, intro, marathi, marathiEnOnly = false, eyebrow, photo, focus, crumbs = [] } = Astro.props;
 ---
 <section class="px-2 pt-2 sm:px-3 sm:pt-3">
  <div class="frame lotus-wall-soft relative">
@@ -33,7 +35,7 @@ const { title, intro, marathi, eyebrow, photo, focus, crumbs = [] } = Astro.prop
       )}
       {(eyebrow || marathi) && (
         <p class="flex items-center gap-3" data-reveal>
-          {marathi && <span class="marathi text-xl text-berry">{marathi}</span>}
+          {marathi && <span class="marathi text-xl text-berry" data-lang-only={marathiEnOnly ? "en" : undefined}>{marathi}</span>}
           {eyebrow && <span class="eyebrow">{eyebrow}</span>}
         </p>
       )}

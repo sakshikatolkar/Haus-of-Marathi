@@ -89,7 +89,7 @@ const jsonld = [business, ...(isHome ? [website] : []), ...(crumbs ? [crumbs] : 
     <meta name="twitter:image" content={imageUrl} />
     {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
 
-    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');try{var l=localStorage.getItem('hom.lang');if(l==='mr'||l==='hi'){document.documentElement.classList.add('lang-wait');document.documentElement.dataset.lang=l;setTimeout(function(){document.documentElement.classList.remove('lang-wait')},2500)}}catch(e){}</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   </head>
   <body class="min-h-dvh flex flex-col">
@@ -102,6 +102,7 @@ const jsonld = [business, ...(isHome ? [website] : []), ...(crumbs ? [crumbs] : 
     <FloatingContact />
 
     <script>
+      import '../scripts/i18n';
       import '../scripts/motion';
     </script>
   </body>

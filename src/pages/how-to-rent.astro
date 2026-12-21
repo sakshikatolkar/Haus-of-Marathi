@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import RentSteps from '../components/RentSteps.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Bi from '../components/Bi.astro';
+import { fullSteps as detail } from '../data/steps';
+import { site } from '../data/site';
+import { whatsappLink } from '../lib/contact';
+
+---
+<Base title="How to Rent" description="Renting designer outfits and accessories from Haus of Marathi is simple: choose, pick your dates and send a request. We confirm personally. No online payment needed." breadcrumbs={[{ name: 'How to rent', path: '/how-to-rent' }]}>
+  <PageIntro title="How to rent" marathi="भाड्याने कसे घ्यावे" marathiEnOnly eyebrow="Simple and personal" intro="Never rented an outfit before? Here's everything, step by step." photo="stylingSession" focus="45% 40%" crumbs={[{ name: 'How to rent', path: '/how-to-rent' }]} />
+
+  <section class="wrap section pt-10">
+    <RentSteps />
+  </section>
+
+  <section class="bg-petal">
+    <div class="wrap section grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <div class="lg:sticky lg:top-32 lg:self-start">
+        <div class="arch-full mx-auto aspect-[3/4] max-w-sm bg-rose" data-reveal="arch"><Photo photo="callBoutique" sizes="24rem" focus="50% 25%" /></div>
+      </div>
+      <ol class="space-y-5">
+        {detail.map((d, i) => (
+          <li class="card flex gap-5 p-6 sm:p-7" data-reveal>
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-t-full rounded-b-lg bg-petal text-berry-deep"><Icon name={d.icon} size={24} /></span>
+            <div>
+              <p class="text-sm text-berry">Step {i + 1}</p>
+              <h2 class="text-[1.7rem]"><Bi t={d.title} altClass="font-sans text-[0.6em]" /></h2>
+              <p class="mt-2 text-muted"><Bi t={d.text} /></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section text-center">
+    <h2 class="h-section">Still have a question?</h2>
+    <p class="lede mx-auto mt-3">We're happy to help you choose. Message us any time, or visit the boutique.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a class="btn btn-primary" href={whatsappLink(`Hello ${site.name}! I have a question about renting.`)} target="_blank" rel="noopener" data-wa-page><Icon name="whatsapp" size={18} />Ask on WhatsApp</a>
+      <a class="btn btn-soft" href="/faq">Common questions</a>
+    </div>
+  </section>
+</Base>

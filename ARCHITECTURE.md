@@ -25,7 +25,15 @@ Astro 7 (static pages)  +  React islands (interactive parts)  +  Tailwind CSS 4
 | `/rent/[slug]` | One page per piece for rent |
 | `/buy/[slug]` | One page per piece for sale (WhatsApp enquiry, no bag, no payment) |
 | `/bag` | Rental Bag and request (not indexed) |
-| `/how-renting-works`, `/about`, `/visit`, `/faq` | Information pages |
+| `/how-to-rent`, `/visit`, `/faq` | Information pages (there is no Our Story page, by the owner's choice) |
+
+## Languages
+
+English is the main language and is what Google sees. Visitors can switch to मराठी or हिंदी (top right).
+`src/scripts/i18n.ts` swaps visible text using `src/i18n/dict.ts`, a list keyed by the English text.
+Names stay in English on purpose: products, sections, sizes, the brand, WhatsApp, Instagram, "Rental bag".
+The "How to rent" steps (`src/data/steps.ts`) always show two languages together.
+The choice is remembered in the visitor's browser (`hom.lang`). To translate new text, add its exact English wording to the dictionary.
 
 ## Next: Phases 4 and 5 (planned, not built)
 

@@ -43,7 +43,7 @@ export const site = {
   instagram: 'https://www.instagram.com/haus_of_marathi/',
   instagramHandle: '@haus_of_marathi',
 
-  /** WhatsApp number with country code, digits only. NOTE: testing number for now — owner will replace before launch. */
+  /** WhatsApp number with country code, digits only. NOTE: testing number for now, owner will replace before launch. */
   whatsapp: '917767095420',
   /** TODO: Boutique phone number(s) to call, e.g. '+91 98000 00000'. */
   phones: [] as { label: string; number: string }[],

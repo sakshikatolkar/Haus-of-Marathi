@@ -1,16 +1,39 @@
 ---
-import { Image } from 'astro:assets';
+/**
+ * The maroon Haus of Marathi logo. A soft light glides across the lettering
+ * every few seconds (a glossy finish); it stays still when "reduce motion" is on.
+ */
+import { Image, getImage } from 'astro:assets';
 import logo from '../assets/images/branding/logo-maroon.png';
-interface Props { class?: string; width?: number; priority?: boolean }
-const { class: cls = '', width = 160, priority = false } = Astro.props;
+interface Props { class?: string; width?: number; priority?: boolean; shine?: boolean }
+const { class: cls = '', width = 160, priority = false, shine = true } = Astro.props;
+const mask = shine ? await getImage({ src: logo, width: Math.round(width * 2), format: 'webp', quality: 60 }) : null;
 ---
-<Image
-  src={logo}
-  alt="Haus of Marathi"
-  width={width}
-  densities={[1, 2, 3]}
-  format="webp"
-  quality={90}
-  loading={priority ? 'eager' : 'lazy'}
-  class={cls}
-/>
+<span class={`logo ${cls}`}>
+  <Image
+    src={logo}
+    alt="Haus of Marathi"
+    width={width}
+    densities={[1, 2, 3]}
+    format="webp"
+    quality={90}
+    loading={priority ? 'eager' : 'lazy'}
+    class="logo-img"
+  />
+  {mask && <span class="logo-shine" aria-hidden="true" style={`--logo-mask:url(${mask.src})`}></span>}
+</span>
+
+<style>
+  .logo { position: relative; display: inline-block; line-height: 0; }
+  .logo-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 1px rgb(255 255 255 / .9)) drop-shadow(0 6px 14px rgb(124 43 72 / .2)); }
+  .logo-shine {
+    position: absolute; inset: 0; pointer-events: none;
+    -webkit-mask: var(--logo-mask) center / 100% 100% no-repeat; mask: var(--logo-mask) center / 100% 100% no-repeat;
+    background: linear-gradient(110deg, transparent 38%, rgb(255 236 244 / .15) 44%, rgb(255 255 255 / .85) 50%, rgb(255 236 244 / .15) 56%, transparent 62%) no-repeat;
+    background-size: 260% 100%; background-position: 160% 0; opacity: .9;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-shine { animation: logo-shine 6.5s ease-in-out 1.2s infinite; }
+  }
+  @keyframes logo-shine { 0%, 55% { background-position: 160% 0; } 90%, 100% { background-position: -60% 0; } }
+</style>

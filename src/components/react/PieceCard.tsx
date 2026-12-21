@@ -10,7 +10,7 @@ export default function PieceCard({ piece, onQuickView, interactive = false }: {
     <article className="group relative">
       <a href={href} className="zoom-on-hover block overflow-hidden rounded-t-[999px] rounded-b-2xl bg-petal" aria-label={piece.name}>
         <div className="aspect-[4/5] transition-transform duration-700 group-hover:scale-[1.02]">
-          <PiecePlaceholder kind={piece.kind} colour={piece.colour} label={`${piece.name} — photo coming soon`} />
+          <PiecePlaceholder kind={piece.kind} colour={piece.colour} label={`${piece.name} , photo coming soon`} />
         </div>
       </a>
       <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-between px-3">

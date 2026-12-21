@@ -4,26 +4,27 @@
 @import "@fontsource/cormorant-garamond/500-italic.css";
 @import "@fontsource-variable/jost";
 @import "@fontsource/tiro-devanagari-marathi/devanagari-400.css";
+@import "@fontsource/tiro-devanagari-hindi/devanagari-400.css";
 
 /*
-  Haus of Marathi design tokens — see DESIGN_SYSTEM.md
+  Haus of Marathi design tokens, see DESIGN_SYSTEM.md
   Inspired by the boutique: white walls, pastel pink shelves and counters,
   arched wall niches, gold rails and the maroon logo.
 */
 @theme {
-  --color-blush: #fdf7f8;      /* page background — almost white, warm pink */
+  --color-blush: #fdf7f8;      /* page background, almost white, warm pink */
   --color-petal: #faeaee;      /* soft section background */
   --color-rose: #f4d3db;       /* the boutique's shelf pink */
   --color-rose-mid: #e8b3c1;   /* borders, decoration */
   --color-berry: #9c3d5d;      /* links, small accents (readable on white) */
   --color-berry-deep: #7c2b48; /* main buttons */
-  --color-gold: #b48a46;       /* logo gold — decoration only, not body text */
+  --color-gold: #b48a46;       /* logo gold, decoration only, not body text */
   --color-gold-soft: #e7d3a8;
   --color-ink: #3a2a30;        /* body text */
   --color-muted: #75606a;      /* secondary text */
   --color-line: #f0dfe4;
 
-  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Tiro Devanagari Marathi", "Iowan Old Style", Georgia, serif;
   --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
   --font-marathi: "Tiro Devanagari Marathi", "Noto Serif Devanagari", serif;
 
@@ -63,7 +64,7 @@
   .h-section { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 500; }
   .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--color-muted); max-width: 36rem; }
 
-  /* Buttons — large, easy to tap */
+  /* Buttons, large, easy to tap */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
     min-height: 3rem; padding: 0.7rem 1.5rem; border-radius: 999px;
@@ -83,7 +84,7 @@
   .link { color: var(--color-berry); text-decoration: underline; text-decoration-color: var(--color-rose-mid); text-underline-offset: 4px; }
   .link:hover { text-decoration-color: currentColor; }
 
-  /* Arch shapes — echo the niches on the boutique walls */
+  /* Arch shapes, echo the niches on the boutique walls */
   .arch { border-radius: 999px 999px 0.75rem 0.75rem; overflow: hidden; }
   .arch-full { border-radius: 999px 999px 0 0; overflow: hidden; }
   .arch-outline { position: relative; }
@@ -126,7 +127,7 @@
   .divider-lotus::before, .divider-lotus::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--color-gold-soft), transparent); }
 }
 
-/* ---------- Motion (all optional — switched off for reduced motion) ---------- */
+/* ---------- Motion (all optional, switched off for reduced motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease-silk), transform 1s var(--ease-silk); transition-delay: var(--d, 0s); }
   [data-reveal].is-in { opacity: 1; transform: none; }
@@ -152,7 +153,7 @@
 .no-js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 
 /* ======================================================================
-   Phase 2b — richer, more interactive surfaces
+   Phase 2b, richer, more interactive surfaces
    ====================================================================== */
 
 /* Soft moving "silk" mesh behind every page + fine paper grain, so the pink
@@ -194,15 +195,12 @@ body::after {
   .panels { display: flex; gap: .9rem; height: clamp(26rem, 62vh, 40rem); }
   .panel { position: relative; flex: 1 1 0; min-width: 0; border-radius: 999px 999px 1.25rem 1.25rem; overflow: hidden; transition: flex-grow .8s var(--ease-silk); }
   .panels:hover .panel, .panels:focus-within .panel { flex-grow: .8; }
-  .panels .panel:hover, .panels .panel:focus-visible, .panels .panel:focus-within { flex-grow: 2.6; }
+  .panels .panel:hover, .panels .panel:focus-visible, .panels .panel:focus-within { flex-grow: calc(1.6 + var(--n, 5) * .32); }
+  .panels { --pad: clamp(.9rem, calc(5rem / var(--n, 5)), 1.25rem); }
+  .panels .panel .panel-text { padding-inline: var(--pad); }
   .panel .panel-text { position: absolute; inset: auto 0 0 0; padding: 6rem 1.25rem 1.5rem; color: #fff; background: linear-gradient(to top, rgb(58 20 34 / .82), rgb(58 20 34 / .45) 45%, transparent); }
   .panel .panel-more { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease-silk); }
   .panel:hover .panel-more, .panel:focus-visible .panel-more { opacity: 1; transform: none; }
-  /* Many sections: two rows of arches on tablets and computers */
-  @media (min-width: 768px) {
-    .panels.is-many { flex-wrap: wrap; height: auto; row-gap: 1.1rem; }
-    .panels.is-many .panel { flex-basis: calc(100% / var(--cols) - 1rem); height: clamp(22rem, 52vh, 31rem); }
-  }
   @media (max-width: 767px) {
     .panels { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: .25rem; }
     .panels::-webkit-scrollbar { display: none; }
@@ -214,6 +212,7 @@ body::after {
   .marquee { display: flex; overflow: hidden; user-select: none; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .marquee-track { display: flex; flex: none; gap: 2.5rem; padding-right: 2.5rem; align-items: center; animation: marquee var(--speed, 38s) linear infinite; }
   @keyframes marquee { to { transform: translateX(-100%); } }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
 
   /* Word-by-word headline reveal */
   .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
@@ -237,6 +236,16 @@ body::after {
   @keyframes spin { to { transform: rotate(360deg); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
+  .marquee-track { animation-duration: 140s; }
   .panel { transition: none; }
 }
+
+/* ---------- Languages ---------- */
+/* Hide the page for a moment while Marathi or Hindi text is swapped in */
+.lang-wait body { visibility: hidden; }
+/* Marathi and Hindi use Devanagari fonts (Hindi gets the Hindi letter shapes) */
+html[data-lang='mr'], html[data-lang='hi'] { --font-sans: "Jost Variable", "Jost", "Kohinoor Devanagari", "Noto Sans Devanagari", "Mukta", ui-sans-serif, system-ui, sans-serif; }
+html[data-lang='hi'] { --font-marathi: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif; --font-display: "Cormorant Garamond", "Tiro Devanagari Hindi", Georgia, serif; }
+html[data-lang='mr'] [data-lang-only='en'], html[data-lang='hi'] [data-lang-only='en'] { display: none; }
+/* Devanagari has no true italic: keep it upright instead of a fake slant */
+html[data-lang='mr'] :is(em, i, .italic), html[data-lang='hi'] :is(em, i, .italic) { font-style: normal; }

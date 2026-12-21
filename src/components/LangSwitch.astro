@@ -1,0 +1,23 @@
+---
+/** English / मराठी / हिंदी. English is the default. See src/scripts/i18n.ts. */
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const langs = [
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'mr', label: 'मराठी', short: 'मराठी' },
+  { code: 'hi', label: 'हिंदी', short: 'हिंदी' },
+];
+---
+<div class={`lang-switch ${cls}`} role="group" aria-label="Language / भाषा" data-i18n-skip>
+  {langs.map((l) => (
+    <button type="button" data-set-lang={l.code} aria-pressed={l.code === 'en' ? 'true' : 'false'} lang={l.code === 'en' ? 'en' : l.code} title={l.label}>{l.short}</button>
+  ))}
+</div>
+
+<style>
+  .lang-switch { display: inline-flex; align-items: center; gap: .15rem; padding: .15rem; border-radius: 999px; background: rgb(255 255 255 / .7); border: 1px solid var(--color-line); }
+  .lang-switch button { min-height: 2rem; min-width: 2.6rem; padding: 0 .7rem; border-radius: 999px; font-size: .85rem; color: var(--color-ink); cursor: pointer; transition: background-color .25s, color .25s; }
+  .lang-switch button[lang='mr'], .lang-switch button[lang='hi'] { font-family: var(--font-marathi); font-size: .92rem; }
+  .lang-switch button:hover { background: var(--color-petal); }
+  .lang-switch button[aria-pressed='true'] { background: var(--color-berry-deep); color: #fff; }
+</style>

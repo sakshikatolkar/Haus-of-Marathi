@@ -84,7 +84,7 @@ export default function RentPanel({ piece, pageUrl, whatsapp, phone, boutique }:
 
       <div className="flex flex-col gap-3">
         {added ? (
-          <a href="/bag" className="btn btn-primary">In your rental bag — view bag</a>
+          <a href="/bag" className="btn btn-primary">In your rental bag: view bag</a>
         ) : (
           <button type="button" className="btn btn-primary" onClick={add}>Add to rental bag</button>
         )}

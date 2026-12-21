@@ -90,7 +90,7 @@ export default function CollectionBrowser({ pieces, sections = [] }: Props) {
       ) : (
         <div className="card mx-auto max-w-lg p-10 text-center">
           <p className="font-display text-2xl">Nothing matches just yet</p>
-          <p className="mt-2 text-muted">Try fewer filters — or message us. Many pieces are in the boutique before they reach the website.</p>
+          <p className="mt-2 text-muted">Try fewer filters, or message us. Many pieces are in the boutique before they reach the website.</p>
           <button type="button" className="btn btn-soft mt-5" onClick={clear}>Clear filters</button>
         </div>
       )}
@@ -144,7 +144,7 @@ function QuickLook({ piece, onClose }: { piece: CardData; onClose: () => void })
           <p className="text-muted">{piece.sectionName}</p>
           <h2 className="font-display text-4xl">{piece.name}</h2>
           <p className="mt-2 text-lg">{piece.price == null ? 'Price on request' : `₹${piece.price.toLocaleString('en-IN')}${piece.forSale ? '' : ' rent'}`}</p>
-          {piece.forSale && <p className="mt-1 text-sm font-medium text-berry-deep">For sale — not for rent</p>}
+          {piece.forSale && <p className="mt-1 text-sm font-medium text-berry-deep">For sale, not for rent</p>}
           <p className="text-sm text-muted">Code {piece.sku}</p>
           {piece.sample && <span className="tag-sample mt-2 self-start">Sample listing</span>}
           {piece.sizes.length > 1 && (

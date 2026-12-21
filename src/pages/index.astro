@@ -7,6 +7,8 @@ import SectionPanels from '../components/SectionPanels.astro';
 import PieceCard from '../components/react/PieceCard';
 import PiecePlaceholder from '../components/react/PiecePlaceholder';
 import VisitCard from '../components/VisitCard.astro';
+import Bi from '../components/Bi.astro';
+import { shortSteps as steps } from '../data/steps';
 import { site } from '../data/site';
 import { sections, departments, piecePath, sectionPath, cardData, getPiece, getSection, kindOf, mostRented, piecesIn } from '../data/catalog';
 
@@ -22,12 +24,6 @@ const heroSlides = [
   { photo: 'redSaree', focus: '50% 30%' },
 ] as const;
 
-const steps = [
-  { icon: 'hanger', title: 'Choose', text: 'Browse clothing and jewellery here, on Instagram or at the boutique. Add what you love to your rental bag.' },
-  { icon: 'calendar', title: 'Pick your dates', text: 'Tell us when you need it. Send your request online or on WhatsApp — no payment needed now.' },
-  { icon: 'check', title: 'We confirm', text: 'We check availability and call or message you to confirm, and to arrange payment, fitting and pickup.' },
-  { icon: 'sparkle', title: 'Celebrate, then return', text: 'Wear it, love it, take photos — and bring it back on the agreed date.' },
-] as const;
 
 const gallery = [
   { photo: 'stylingSession', cls: 'h-[24rem] w-[18rem] lg:h-[62vh] lg:w-[26vw]' },
@@ -53,7 +49,7 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
             <em class="block font-medium text-ink/85">Celebrate your heritage.</em>
           </h1>
           <p class="lede mt-6" data-reveal style="--d:.35s">
-            Nauvari and Paithani sarees, lehengas, blouses, shela and traditional jewellery — beautifully chosen, and yours to rent for every celebration.
+            Nauvari and Paithani sarees, lehengas, blouses, shela and traditional jewellery, beautifully chosen, and yours to rent for every celebration.
           </p>
           <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--d:.45s">
             <a href="/clothing" class="btn btn-primary">Browse clothing <Icon name="arrow" size={18} /></a>
@@ -94,7 +90,6 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
     <p class="mx-auto mt-6 max-w-xl text-muted" data-reveal style="--d:.2s">
       Haus of Marathi is a designer rental boutique in Amravati, founded by {site.founders[0]} and {site.founders[1]}.
     </p>
-    <a href="/about" class="link mt-6 inline-flex min-h-11 items-center" data-reveal style="--d:.25s">Read our story</a>
   </section>
 
   <!-- ===== Step inside: arch opens to full screen as you scroll ===== -->
@@ -150,14 +145,13 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
       <div>
         <p class="flex items-center gap-3" data-reveal><span class="marathi text-xl text-berry">सर्वांच्या पसंतीचे</span><span class="eyebrow">Loved by our customers</span></p>
         <h2 id="popular-title" class="h-section mt-2" data-split>Most rented</h2>
-        <p class="mt-3 text-sm text-muted" data-reveal>Sample listings for now — real pieces and photographs coming soon.</p>
+        <p class="mt-3 text-sm text-muted" data-reveal>Sample listings for now. Real pieces and photographs coming soon.</p>
       </div>
       <a href="/clothing" class="btn btn-ghost bg-white/60" data-reveal>See all clothing <Icon name="arrow" size={18} /></a>
     </div>
     <div class="hscroll gap-5 rail" data-drag data-cursor="Drag" tabindex="0" aria-label="Most rented pieces, scroll sideways">
       {popular.map((p, i) => (
-        <div class="relative w-[68vw] max-w-[18rem] shrink-0 rounded-[1.5rem] bg-white/70 p-3 backdrop-blur-sm" data-reveal style={`--d:${Math.min(i, 4) * 0.08}s`}>
-          <span aria-hidden="true" class="pointer-events-none absolute -top-5 right-4 z-10 font-display text-[3.2rem] italic leading-none text-berry-deep/80 [text-shadow:0_2px_0_#fff]">{String(i + 1).padStart(2, '0')}</span>
+        <div class="w-[68vw] max-w-[18rem] shrink-0 rounded-[1.5rem] bg-white/70 p-3 backdrop-blur-sm" data-reveal style={`--d:${Math.min(i, 4) * 0.08}s`}>
           <PieceCard piece={p} />
         </div>
       ))}
@@ -195,7 +189,7 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
       <p class="eyebrow" data-reveal>Complete the look</p>
       <h2 class="h-section mt-2" data-split>Your outfit, with the accessories that go with it</h2>
       <p class="lede mt-5" data-reveal>
-        Every outfit shows the pieces that match it — nath, thushi, bangles, kamarbandh and more. Rent them all together in one simple request.
+        Every outfit shows the pieces that match it: nath, thushi, bangles, kamarbandh and more. Rent them all together in one simple request.
       </p>
       <div class="mt-8 flex items-center gap-2 overflow-x-auto pb-2 sm:gap-3" data-reveal aria-label="Example look">
         <a href={piecePath(lookMain)} class="w-28 shrink-0 sm:w-32">
@@ -216,15 +210,16 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
     </div>
   </section>
 
-  <!-- ===== How renting works: line fills as you scroll ===== -->
+  <!-- ===== How to rent: line fills as you scroll ===== -->
   <section class="px-2 sm:px-3" aria-labelledby="how-title">
     <div class="frame bg-petal">
       <div class="wrap section grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div class="lg:sticky lg:top-32 lg:self-start">
           <p class="eyebrow" data-reveal>Simple and personal</p>
-          <h2 id="how-title" class="h-section mt-2" data-split>How renting works</h2>
+          <h2 id="how-title" class="h-section mt-2">How to rent</h2>
+          <p class="marathi mt-1 text-2xl text-berry" data-i18n-skip data-lang-only="en">भाड्याने कसे घ्यावे</p>
           <p class="lede mt-4" data-reveal>No online payment needed. Send us a request and we'll take care of the rest, personally.</p>
-          <a href="/how-renting-works" class="btn btn-soft mt-8 bg-white" data-reveal>Read the full guide</a>
+          <a href="/how-to-rent" class="btn btn-soft mt-8 bg-white" data-reveal>Read the full guide</a>
         </div>
         <ol class="steps relative" data-progress="pass">
           {steps.map((s, i) => (
@@ -235,8 +230,8 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
               </span>
               <div class="pt-1">
                 <p class="text-sm text-muted">Step {i + 1}</p>
-                <h3 class="text-[clamp(1.8rem,3vw,2.4rem)] leading-tight">{s.title}</h3>
-                <p class="mt-2 max-w-md text-muted">{s.text}</p>
+                <h3 class="text-[clamp(1.8rem,3vw,2.4rem)] leading-tight"><Bi t={s.title} altClass="font-sans text-[0.55em]" /></h3>
+                <p class="mt-2 max-w-md text-muted"><Bi t={s.text} /></p>
               </div>
             </li>
           ))}

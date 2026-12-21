@@ -40,7 +40,7 @@ function write(s: BagState) {
   try {
     localStorage.setItem(KEY, JSON.stringify(s));
   } catch {
-    /* private mode or storage full — the bag still works for this page */
+    /* private mode or storage full, the bag still works for this page */
   }
   window.dispatchEvent(new CustomEvent(EVENT, { detail: s }));
 }

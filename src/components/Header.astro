@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
+import LangSwitch from './LangSwitch.astro';
 import { sectionsOf, sectionPath, departments } from '../data/catalog';
 import { hoursSummary } from '../data/site';
 
@@ -14,11 +15,16 @@ const menus = [
 ];
 ---
 <div class="bg-petal text-[0.85rem] text-muted">
-  <div class="wrap flex min-h-9 items-center justify-center gap-2 py-1.5 text-center">
-    <Icon name="pin" size={15} class="shrink-0 text-berry" />
-    <span>Designer clothing &amp; accessories on rent · Amravati</span>
-    <span class="hidden sm:inline" aria-hidden="true">·</span>
-    <span class="hidden sm:inline" data-open-status>{hoursSummary[0].days.replace(' – ', '–')} {hoursSummary[0].time}</span>
+  <div class="wrap flex min-h-11 items-center justify-between gap-3 py-1.5">
+    <p class="flex min-w-0 items-center gap-2">
+      <Icon name="pin" size={15} class="shrink-0 text-berry" />
+      <span class="hidden md:inline">Designer clothing &amp; accessories on rent</span>
+      <span class="hidden md:inline" aria-hidden="true">·</span>
+      <span>Amravati</span>
+      <span class="hidden sm:inline" aria-hidden="true">·</span>
+      <span class="hidden sm:inline" data-open-status>{hoursSummary[0].days.replace(' – ', '–')} {hoursSummary[0].time}</span>
+    </p>
+    <LangSwitch class="shrink-0" />
   </div>
 </div>
 
@@ -58,14 +64,14 @@ const menus = [
     </div>
 
     <!-- logo -->
-    <a href="/" class="block" aria-label="Haus of Marathi — home">
-      <Logo width={136} class="h-auto w-[90px] lg:w-[124px]" priority />
+    <a href="/" class="block" aria-label="Haus of Marathi, home">
+      <Logo width={160} class="hdr-logo w-[96px] lg:w-[128px]" priority />
     </a>
 
     <!-- right -->
     <div class="flex items-center justify-end gap-1">
       <nav aria-label="Help" class="hidden items-center gap-1 lg:flex">
-        <a href="/how-renting-works" class="nav-link" aria-current={active('/how-renting-works')}>How renting works</a>
+        <a href="/how-to-rent" class="nav-link" aria-current={active('/how-to-rent')}>How to rent</a>
         <a href="/visit" class="nav-link" aria-current={active('/visit')}>Visit us</a>
       </nav>
       <a href="/bag" class="btn btn-ghost relative -mr-2 lg:mr-0" aria-label="Rental bag">
@@ -81,7 +87,7 @@ const menus = [
 <dialog id="mobile-menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-blush p-0 backdrop:bg-ink/30" aria-label="Menu">
   <div class="flex h-full flex-col">
     <div class="wrap flex h-[5.25rem] shrink-0 items-center justify-between border-b border-line">
-      <a href="/" aria-label="Haus of Marathi — home"><Logo width={100} class="h-auto w-[92px]" /></a>
+      <a href="/" aria-label="Haus of Marathi, home"><Logo width={110} class="w-[100px]" shine={false} /></a>
       <button type="button" class="btn btn-ghost -mr-2" aria-label="Close menu" data-menu-close autofocus><Icon name="close" size={26} /></button>
     </div>
     <nav class="wrap flex-1 overflow-y-auto py-4" aria-label="Mobile">
@@ -101,8 +107,7 @@ const menus = [
         </details>
       ))}
       {[
-        ['How renting works', '/how-renting-works'],
-        ['Our story', '/about'],
+        ['How to rent', '/how-to-rent'],
         ['Visit us', '/visit'],
         ['Questions', '/faq'],
       ].map(([label, href]) => (
@@ -110,6 +115,7 @@ const menus = [
       ))}
     </nav>
     <div class="wrap shrink-0 border-t border-line py-4 text-sm text-muted">
+      <LangSwitch class="mb-3" />
       {hoursSummary.map((h) => <p>{h.days}: {h.time}</p>)}
     </div>
   </div>
@@ -119,6 +125,11 @@ const menus = [
   .nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .85rem; border-radius: 999px; font-size: .97rem; color: var(--color-ink); transition: background-color .25s, color .25s; }
   .nav-link:hover { background: var(--color-petal); }
   .nav-link[aria-current="page"] { color: var(--color-berry-deep); background: var(--color-petal); }
+  /* The logo shows larger at the top of the page and settles to size as you scroll */
+  #site-header :global(.hdr-logo) { transform-origin: 50% 12%; transition: transform .6s var(--ease-silk); }
+  #site-header:not(.is-scrolled) :global(.hdr-logo) { transform: scale(1.18); }
+  @media (min-width: 1024px) { #site-header:not(.is-scrolled) :global(.hdr-logo) { transform: scale(1.32); } }
+  @media (prefers-reduced-motion: reduce) { #site-header :global(.hdr-logo) { transition: none; } }
   #site-header.is-scrolled { border-color: var(--color-line); box-shadow: 0 10px 30px -24px rgb(124 43 72 / .35); }
   dialog[open] { animation: menu-in .45s var(--ease-silk); }
   @keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
@@ -149,6 +160,7 @@ const menus = [
   const paint = () => {
     const n = readBag().items.length;
     counts.forEach((c) => { c.textContent = String(n); c.classList.toggle('hidden', n === 0); });
+    document.querySelectorAll('a[href="/bag"][aria-label]').forEach((l) => l.setAttribute('aria-label', n ? `Rental bag, ${n} ${n === 1 ? 'piece' : 'pieces'}` : 'Rental bag'));
   };
   paint();
   onBagChange(paint);

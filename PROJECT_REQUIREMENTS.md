@@ -63,13 +63,15 @@ Every section has an English and a Marathi name, shown together everywhere.
 
 **Most rented:** the homepage shows pieces with a `mostRented` position. The current order is a placeholder until real rental numbers exist.
 
-**Founders' names:** Ms. Renuka Lodam first at the start of pages (`site.founders`), Mrs. Sampada Katolkar first in the closing founders section and footer (`site.foundersClosing`).
+**Founders' names:** Ms. Renuka Lodam first at the start of pages (`site.founders`), Mrs. Sampada Katolkar first in the footer at the end (`site.foundersClosing`).
 
 There are no occasion pages (removed at the owner's request). The request form still asks “What's the occasion?” so the founders know.
 
 ### What works now
 
-- Homepage, clothing, accessories, 14 section pages, “new in”, a page for each piece (rent or buy), Rental Bag, How renting works, Our story, Visit us (with map), Questions, and a 404 page.
+- Homepage, clothing, accessories, 14 section pages, “new in”, a page for each piece (rent or buy), Rental Bag, How to rent, Visit us (with map), Questions, and a 404 page. No Our Story page (owner's choice).
+- Language switch: English (default), मराठी, हिंदी. Names of products and sections stay in English. Marathi and Hindi wording needs the founders' check.
+- No em dashes anywhere in the website text (owner's preference).
 - Search, section and colour filters, sort and quick look on listing pages. Filters are kept in the page link, so a filtered list can be shared.
 - Rental Bag with dates and sizes, “Saved for later”, and Complete the Look (add matching accessories).
 - Request form with validation. It opens WhatsApp with the full request and a reference number, then shows a clear “press Send in WhatsApp” screen. It never claims the request was received.

@@ -18,6 +18,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/jost": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/tiro-devanagari-hindi": "^5.3.1",
     "@fontsource/tiro-devanagari-marathi": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",

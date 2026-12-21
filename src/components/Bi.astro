@@ -1,0 +1,12 @@
+---
+/**
+ * Two languages together (used in "How to rent").
+ * English + Marathi by default; with Marathi or Hindi chosen, that language
+ * comes first with English underneath. Switched by src/scripts/i18n.ts.
+ */
+import type { Tri } from '../data/steps';
+interface Props { t: Tri; as?: 'span' | 'p' | 'div'; class?: string; altClass?: string }
+const { t, as: Tag = 'span', class: cls = '', altClass = '' } = Astro.props;
+---
+<Tag class={cls} data-tri data-en={t.en} data-mr={t.mr} data-hi={t.hi} data-i18n-skip>{t.en}</Tag>
+<span class={`bi-alt marathi mt-1 block text-[0.92em] text-berry/90 ${altClass}`} data-tri-alt data-en={t.en} data-mr={t.mr} data-i18n-skip>{t.mr}</span>

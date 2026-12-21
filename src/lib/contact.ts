@@ -3,7 +3,7 @@ import { site } from '../data/site';
 /**
  * Free WhatsApp "click to chat" link with a pre-filled message.
  * If the boutique number has not been added yet, WhatsApp opens and lets the
- * customer pick the chat — nothing breaks.
+ * customer pick the chat, nothing breaks.
  */
 export function whatsappLink(message: string) {
   const text = encodeURIComponent(message);

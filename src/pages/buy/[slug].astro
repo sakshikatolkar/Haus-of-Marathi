@@ -46,7 +46,7 @@ const details = [
   <section class="wrap grid gap-10 pb-16 pt-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
     <div class="lg:sticky lg:top-28 lg:self-start">
       <div class="arch overflow-hidden bg-petal">
-        <div class="aspect-square md:aspect-[4/5]"><PiecePlaceholder kind={kindOf(piece)} colour={piece.colour} label={`${piece.name} — photographs coming soon`} /></div>
+        <div class="aspect-square md:aspect-[4/5]"><PiecePlaceholder kind={kindOf(piece)} colour={piece.colour} label={`${piece.name} , photographs coming soon`} /></div>
       </div>
       <p class="mt-3 text-center text-sm text-muted">Real photographs of this saree will appear here.</p>
     </div>
@@ -60,7 +60,7 @@ const details = [
       <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <p class="text-xl">{priceLabel(piece.price)}</p>
         <p class="text-sm text-muted">Code {piece.sku}</p>
-        {piece.sample && <span class="tag-sample">Sample listing — real details coming soon</span>}
+        {piece.sample && <span class="tag-sample">Sample listing. Real details coming soon</span>}
       </div>
       <p class="mt-4 text-muted">This saree is for sale, not for rent. Ask us about it on WhatsApp, or come and see it at the boutique.</p>
 

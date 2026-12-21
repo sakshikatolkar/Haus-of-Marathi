@@ -1,7 +1,7 @@
 /**
  * Sections and pieces.
  *
- * Kept deliberately small. A piece can belong to SEVERAL sections — for
+ * Kept deliberately small. A piece can belong to SEVERAL sections, for
  * example a Nauvari saree can be in "Nauvari & Baravaari" and "Bridal".
  * Pages, menus, filters and the Google sitemap are all built from this data,
  * so adding or renaming a section needs no other changes.
@@ -61,13 +61,13 @@ export interface Piece {
 
 export const sections: Section[] = [
   // Clothing
-  { slug: 'bridal', name: 'Bridal', department: 'clothing', marathi: 'नववधू', photo: 'bridalLehenga', focus: '45% 50%', intro: 'Sarees and lehengas for the bride — for the wedding and every function around it.' },
+  { slug: 'bridal', name: 'Bridal', department: 'clothing', marathi: 'नववधू', photo: 'bridalLehenga', focus: '45% 50%', intro: 'Sarees and lehengas for the bride, for the wedding and every function around it.' },
   { slug: 'nauvari-baravaari', name: 'Nauvari & Baravaari', department: 'clothing', marathi: 'नऊवारी व बारावारी', photo: 'lotusMural', focus: '42% 40%', intro: 'Traditional Maharashtrian drapes, including Paithani, for weddings, festivals and photoshoots.' },
   { slug: 'designer-sarees', name: 'Designer sarees', department: 'clothing', marathi: 'डिझायनर साड्या', photo: 'redSaree', focus: '50% 30%', intro: 'Statement sarees with beautiful embroidery and details.' },
-  { slug: 'ready-to-wear', name: 'Ready to wear', department: 'clothing', marathi: 'रेडीमेड साड्या', photo: 'plumSaree', focus: '50% 30%', intro: 'Pre-draped sarees and outfits you can wear in minutes — no draping needed.' },
+  { slug: 'ready-to-wear', name: 'Ready to wear', department: 'clothing', marathi: 'रेडीमेड साड्या', photo: 'plumSaree', focus: '50% 30%', intro: 'Pre-draped sarees and outfits you can wear in minutes. No draping needed.' },
   { slug: 'lehengas', name: 'Lehengas', department: 'clothing', marathi: 'लेहेंगा', photo: 'stylingSession', focus: '55% 40%', intro: 'Lehengas for the bride, the sangeet, the reception and every celebration in between.' },
   { slug: 'designer-blouses', name: 'Designer blouses', department: 'clothing', marathi: 'डिझायनर ब्लाउज', photo: 'clothingRacks', focus: '62% 45%', intro: 'Embroidered and designer blouses to pair with your own saree or one of ours.' },
-  { slug: 'shela', name: 'Shela', department: 'clothing', marathi: 'शेला', photo: 'callBoutique', focus: '50% 35%', intro: 'A shela to wear with a Paithani or Nauvari — for the bride, the groom’s family and festive days.' },
+  { slug: 'shela', name: 'Shela', department: 'clothing', marathi: 'शेला', photo: 'callBoutique', focus: '50% 35%', intro: 'A shela to wear with a Paithani or Nauvari, for the bride, the groom’s family and festive days.' },
   { slug: 'for-sale', name: 'Sarees for sale', department: 'clothing', marathi: 'विक्रीसाठी साड्या', photo: 'entrance', focus: '50% 55%', forSale: true, intro: 'We are mainly a rental boutique, but a few of our sarees are for sale too. Ask us on WhatsApp to buy one.' },
 
   // Accessories
@@ -83,7 +83,7 @@ export const sections: Section[] = [
 export const requestOccasions = ['Wedding', 'Engagement', 'Haldi / Mehendi', 'Sangeet', 'Reception', 'Festival', 'Photoshoot', 'Other'];
 
 /**
- * SAMPLE PIECES — invented placeholders that show how listings will look.
+ * SAMPLE PIECES, invented placeholders that show how listings will look.
  * They have no prices or photos on purpose. Replace with real pieces.
  * "mostRented" order is also a placeholder until real rental counts exist.
  */
@@ -116,7 +116,7 @@ export const pieces: Piece[] = [
 // ---------- helpers (the only place pages read data from) ----------
 
 export const departments: Record<Department, { name: string; path: string; intro: string; marathi: string }> = {
-  clothing: { name: 'Clothing', path: '/clothing', marathi: 'कपडे', intro: 'Nauvari, designer and ready-to-wear sarees, lehengas, blouses and shela — chosen with love, ready for your day.' },
+  clothing: { name: 'Clothing', path: '/clothing', marathi: 'कपडे', intro: 'Nauvari, designer and ready-to-wear sarees, lehengas, blouses and shela, chosen with love, ready for your day.' },
   accessories: { name: 'Accessories', path: '/accessories', marathi: 'दागिने व ॲक्सेसरीज', intro: 'Necklace sets, nath, bangles, rings, hair accessories and kamarbandh to finish every look.' },
 };
 

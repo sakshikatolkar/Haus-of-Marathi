@@ -49,7 +49,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
 
   const validate = () => {
     const e: typeof errors = {};
-    if (!bag.items.length) e.items = 'Your bag is empty — add at least one piece.';
+    if (!bag.items.length) e.items = 'Your bag is empty. Add at least one piece.';
     if (!bag.start || !bag.end) e.dates = 'Please choose your pick-up and return dates.';
     else if (bag.end < bag.start) e.dates = 'The return date must be after the pick-up date.';
     else if (bag.start < today) e.dates = 'The pick-up date has already passed.';
@@ -82,7 +82,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
       `Pickup/delivery: ${form.handover === 'pickup' ? 'I will pick up from the boutique' : 'I would like delivery (please share details)'}`,
       ``,
       `Pieces:`,
-      ...bag.items.map((i) => `• ${i.name} (${i.sku})${i.size ? `, size ${i.size}` : ''} — ${siteUrl}/rent/${i.slug}`),
+      ...bag.items.map((i) => `• ${i.name} (${i.sku})${i.size ? `, size ${i.size}` : ''}: ${siteUrl}/rent/${i.slug}`),
       form.notes.trim() ? `\nNotes: ${form.notes.trim()}` : null,
       ``,
       `Please confirm availability. Thank you!`,
@@ -103,7 +103,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
         <div className="mx-auto grid h-20 w-20 place-items-center rounded-t-full rounded-b-2xl border border-rose-mid bg-white text-berry-deep">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8L4 20Z" /></svg>
         </div>
-        <h2 className="mt-6 font-display text-[clamp(2.2rem,5vw,3.2rem)] font-medium">Almost done — press Send in WhatsApp</h2>
+        <h2 className="mt-6 font-display text-[clamp(2.2rem,5vw,3.2rem)] font-medium">Almost done! Press Send in WhatsApp</h2>
         <p className="lede mx-auto mt-4">
           We've written your request as a WhatsApp message to {boutique}. Please press <strong className="font-medium text-ink">Send</strong> in WhatsApp so we receive it. If WhatsApp didn't open, use the button below.
         </p>
@@ -128,13 +128,13 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
           {[
             ['We check availability', 'For your pieces and dates.'],
             ['We contact you', 'By WhatsApp or phone, usually during boutique hours.'],
-            ['We arrange everything', 'Payment, fitting, pickup or delivery — personally.'],
+            ['We arrange everything', 'Payment, fitting, pickup or delivery, all in person.'],
           ].map(([t, d], i) => (
             <li key={t} className="rounded-2xl bg-petal p-5"><span className="text-sm text-berry">Next {i + 1}</span><p className="font-medium">{t}</p><p className="text-sm text-muted">{d}</p></li>
           ))}
         </ol>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <button type="button" className="btn btn-soft" onClick={() => { clearBag(); setForm(emptyForm); setSent(null); try { sessionStorage.removeItem('hom.request.draft'); } catch {} }}>I've sent it — clear my bag</button>
+          <button type="button" className="btn btn-soft" onClick={() => { clearBag(); setForm(emptyForm); setSent(null); try { sessionStorage.removeItem('hom.request.draft'); } catch {} }}>I've sent it. Clear my bag</button>
           <button type="button" className="btn btn-ghost" onClick={() => setSent(null)}>Go back and edit</button>
         </div>
       </div>

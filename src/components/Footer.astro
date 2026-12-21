@@ -8,8 +8,8 @@ import { whatsappLink, telLink } from '../lib/contact';
 
 const cols = [
   { title: 'Shop', links: [['Home', '/'], [departments.clothing.name, '/clothing'], [departments.accessories.name, '/accessories'], ['Sarees for sale', '/clothing/for-sale']] },
-  { title: 'Help', links: [['How renting works', '/how-renting-works'], ['Questions', '/faq'], ['Rental bag', '/bag']] },
-  { title: 'Haus of Marathi', links: [['Our story', '/about'], ['Visit us', '/visit'], ['Instagram', site.instagram]] },
+  { title: 'Help', links: [['How to rent', '/how-to-rent'], ['Questions', '/faq'], ['Rental bag', '/bag']] },
+  { title: 'Haus of Marathi', links: [['Visit us', '/visit'], ['Instagram', site.instagram]] },
 ];
 ---
 <footer class="relative mt-auto overflow-hidden bg-petal" data-silk-host>
@@ -17,9 +17,9 @@ const cols = [
   <div class="relative h-4 w-full" aria-hidden="true" style="background: radial-gradient(circle at 18px 0, var(--color-blush) 15px, transparent 16px) 0 0 / 36px 16px repeat-x;"></div>
   <div class="relative wrap grid gap-12 pb-10 pt-14 lg:grid-cols-[1.2fr_2fr]">
     <div>
-      <Logo width={170} class="h-auto w-[150px]" />
+      <Logo width={190} class="w-[170px]" />
       <p class="mt-5 max-w-sm text-muted">
-        <span class="marathi text-berry">हौस</span> — in Marathi, a heartfelt love for something.
+        <span class="marathi text-berry">हौस</span> means a heartfelt love for something in Marathi.
         Ours is for beautiful clothes, jewellery and the celebrations they're made for.
       </p>
       <div class="mt-6 flex flex-wrap gap-2">
