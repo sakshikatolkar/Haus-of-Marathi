@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import RentalBag from '../components/react/RentalBag';
-import { pieces, cardData, occasions } from '../data/catalog';
+import { pieces, cardData, requestOccasions } from '../data/catalog';
 import { site } from '../data/site';
 ---
 <Base title="Your Rental Bag" description="Review your chosen pieces and send your rental request to Haus of Marathi." noindex>
@@ -15,7 +15,7 @@ import { site } from '../data/site';
     <RentalBag
       client:load
       catalog={pieces.map(cardData)}
-      occasions={occasions.map((o) => ({ slug: o.slug, name: o.name }))}
+      occasions={requestOccasions}
       boutique={site.name}
       whatsapp={site.whatsapp}
       phone={site.phones[0]?.number}

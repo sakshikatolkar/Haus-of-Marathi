@@ -24,7 +24,7 @@ Requires Node.js 22.23 or newer.
 | What | Where |
 | --- | --- |
 | Boutique details: address, hours, WhatsApp, phone, email | `src/data/site.ts` |
-| Categories, occasions and pieces | `src/data/catalog.ts` |
+| Sections and pieces | `src/data/catalog.ts` |
 | Boutique photographs and their descriptions | `src/data/photos.ts`, `src/assets/images/` |
 | Colours, fonts and shared styles | `src/styles/global.css` |
 | Pages | `src/pages/` |

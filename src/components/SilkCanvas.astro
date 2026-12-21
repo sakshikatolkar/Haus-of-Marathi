@@ -1,0 +1,114 @@
+---
+/**
+ * Flowing pastel silk, drawn with a tiny WebGL shader (no libraries).
+ * Ripples follow the mouse or finger. Renders at reduced resolution,
+ * pauses when off-screen or in a background tab, and shows a still frame
+ * when "reduce motion" is on. Falls back to a CSS gradient without WebGL.
+ */
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class={`silk absolute inset-0 ${cls}`} aria-hidden="true">
+  <canvas data-silk class="h-full w-full"></canvas>
+</div>
+
+<style>
+  .silk {
+    background:
+      radial-gradient(60% 70% at 20% 30%, #f8dbe3, transparent 70%),
+      radial-gradient(50% 60% at 85% 20%, #fbe6dc, transparent 70%),
+      radial-gradient(60% 60% at 70% 85%, #efe2f1, transparent 70%),
+      #fdf4f6;
+  }
+  canvas { display: block; opacity: 0; transition: opacity 1.2s ease; }
+  canvas.is-ready { opacity: 1; }
+</style>
+
+<script>
+  const frag = `
+  precision mediump float;
+  uniform vec2 r; uniform float t; uniform vec2 m; uniform float mp;
+  void main(){
+    vec2 uv = gl_FragCoord.xy / r;
+    float a = r.x / r.y;
+    vec2 p = vec2(uv.x * a, uv.y);
+    vec2 q = vec2(m.x * a, m.y);
+    float d = distance(p, q);
+    float f = sin(p.x * 2.6 + t * .16 + sin(p.y * 1.9 + t * .21) * 1.6);
+    f += .65 * sin(p.y * 3.4 - t * .13 + sin(p.x * 2.7 - t * .11) * 1.3);
+    f += .3 * sin((p.x + p.y) * 5.5 + t * .23);
+    f += mp * .55 * exp(-d * 3.2) * sin(d * 16. - t * 1.6);
+    float s = f * .22 + .5;
+    vec3 blush = vec3(.995, .962, .968);
+    vec3 rose  = vec3(.962, .820, .860);
+    vec3 peach = vec3(.988, .905, .878);
+    vec3 lilac = vec3(.930, .880, .945);
+    vec3 col = mix(blush, rose, smoothstep(.15, .95, s));
+    col = mix(col, peach, (sin(p.x * 1.2 + t * .05) * .5 + .5) * .45);
+    col = mix(col, lilac, smoothstep(.3, 1., cos(p.y * 1.6 - t * .07) * .5 + .5) * .35);
+    float sheen = pow(max(0., sin(f * 2.3 + .7)), 10.) * .28;
+    col += sheen;
+    col -= (1. - s) * .025;
+    gl_FragColor = vec4(col, 1.);
+  }`;
+  const vert = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-silk]')) {
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) continue;
+    const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vert));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) continue;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't'), uM = gl.getUniformLocation(prog, 'm'), uMP = gl.getUniformLocation(prog, 'mp');
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scale = 0.5; // half resolution: soft silk doesn't need more, and it keeps phones cool
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr * scale));
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr * scale));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uR, canvas.width, canvas.height);
+    };
+    const silkResize = new ResizeObserver(resize);
+    silkResize.observe(canvas);
+    resize();
+
+    const mouse = { x: 0.7, y: 0.5, tx: 0.7, ty: 0.5, power: 0, tp: 0 };
+    const host = canvas.closest('[data-silk-host]') ?? canvas.parentElement!;
+    host.addEventListener('pointermove', (e) => {
+      const b = canvas.getBoundingClientRect();
+      mouse.tx = ((e as PointerEvent).clientX - b.left) / b.width;
+      mouse.ty = 1 - ((e as PointerEvent).clientY - b.top) / b.height;
+      mouse.tp = 1;
+    }, { passive: true });
+    host.addEventListener('pointerleave', () => { mouse.tp = 0; });
+
+    let t = 8, visible = true, raf = 0, last = performance.now();
+    const draw = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      t += dt;
+      mouse.x += (mouse.tx - mouse.x) * 0.06; mouse.y += (mouse.ty - mouse.y) * 0.06;
+      mouse.power += (mouse.tp - mouse.power) * 0.04;
+      gl.uniform1f(uT, t); gl.uniform2f(uM, mouse.x, mouse.y); gl.uniform1f(uMP, mouse.power);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!still && visible && !document.hidden) raf = requestAnimationFrame(draw);
+    };
+    const start = () => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(draw); };
+    const silkVisibility = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !still) start(); });
+    silkVisibility.observe(canvas);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !still) start(); });
+    draw(performance.now());
+    canvas.classList.add('is-ready');
+  }
+</script>

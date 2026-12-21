@@ -14,9 +14,9 @@ Edit `src/data/site.ts`:
 - `phones`: for example `[{ label: 'Boutique', number: '+91 98000 00000' }]`. The “Call” buttons appear automatically once a number is added.
 - `email`: the email card on the Visit page appears automatically once this is set.
 
-## Add or change categories and pieces
+## Add or change sections and pieces
 
-Edit `src/data/catalog.ts`. Every category, occasion and piece gets its own page, menu entry and sitemap entry automatically. When a sample piece is replaced with a real one, set `sample: false`.
+Edit `src/data/catalog.ts`. Every section and piece gets its own page, menu entry and sitemap entry automatically. List every section a piece belongs to in its `sections` array (the first one is its main section). When a sample piece is replaced with a real one, set `sample: false`.
 
 > In Phase 5 the founders will do this from the admin dashboard instead.
 

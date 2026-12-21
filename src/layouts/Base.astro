@@ -102,29 +102,7 @@ const jsonld = [business, ...(isHome ? [website] : []), ...(crumbs ? [crumbs] : 
     <FloatingContact />
 
     <script>
-      // Gentle reveal-on-scroll. Content is always visible without JavaScript.
-      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
-      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        els.forEach((e) => e.classList.add('is-in'));
-      } else {
-        // Clipped elements can't be seen by the observer, so watch their parent instead.
-        const targets = new Map<Element, HTMLElement>();
-        const revealObserver = new IntersectionObserver(
-          (entries) => {
-            for (const en of entries) {
-              if (!en.isIntersecting) continue;
-              targets.get(en.target)?.classList.add('is-in');
-              revealObserver.unobserve(en.target);
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-        );
-        els.forEach((e) => {
-          const watch = e.dataset.reveal === 'arch' && e.parentElement ? e.parentElement : e;
-          targets.set(watch, e);
-          revealObserver.observe(watch);
-        });
-      }
+      import '../scripts/motion';
     </script>
   </body>
 </html>

@@ -16,14 +16,6 @@ const colourTints: Record<string, [string, string]> = {
 
 type Kind = 'dress' | 'saree' | 'necklace' | 'earring' | 'bangle' | 'nath';
 
-export function kindFor(category: string): Kind {
-  if (category === 'nath') return 'nath';
-  if (/saree/.test(category)) return 'saree';
-  if (/lehenga|indo|festive/.test(category)) return 'dress';
-  if (/earring|tikka|hair/.test(category)) return 'earring';
-  if (/bangle|kamarbandh/.test(category)) return 'bangle';
-  return 'necklace';
-}
 
 const drawings: Record<Kind, string> = {
   saree:
@@ -40,9 +32,9 @@ const drawings: Record<Kind, string> = {
     'M78 110a30 30 0 1 0 44-26M122 84l8-6m-10 22a5 5 0 1 0 10 0 5 5 0 1 0-10 0m-4 16a5 5 0 1 0 10 0 5 5 0 1 0-10 0m-10 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0m-14 4a5 5 0 1 0 10 0 5 5 0 1 0-10 0m-14-4a5 5 0 1 0 10 0 5 5 0 1 0-10 0m30-26a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
 };
 
-export default function PiecePlaceholder({ category, colour, label }: { category: string; colour: string; label?: string }) {
+export default function PiecePlaceholder({ kind: k, colour, label }: { kind: string; colour: string; label?: string }) {
   const [bg, line] = colourTints[colour] ?? ['#faeaee', '#e8b3c1'];
-  const kind = kindFor(category);
+  const kind: Kind = (k in drawings ? k : 'saree') as Kind;
   return (
     <svg viewBox="0 0 200 260" className="h-full w-full" role="img" aria-label={label ?? 'Photograph coming soon'} preserveAspectRatio="xMidYMid slice">
       <rect width="200" height="260" fill={bg} />

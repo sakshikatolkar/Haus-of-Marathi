@@ -6,19 +6,23 @@ import PiecePlaceholder from '../../components/react/PiecePlaceholder';
 import PieceCard from '../../components/react/PieceCard';
 import RentPanel from '../../components/react/RentPanel';
 import CompleteLook from '../../components/react/CompleteLook';
-import { pieces, getCategory, getOccasion, getPiece, departments, categoryPath, occasionPath, piecePath, priceLabel, cardData, type Piece } from '../../data/catalog';
+import { pieces, getSection, getPiece, departments, sectionPath, piecePath, priceLabel, cardData, kindOf, type Piece, type Section } from '../../data/catalog';
 import { site } from '../../data/site';
 
 export function getStaticPaths() {
   return pieces.map((p) => ({ params: { slug: p.slug }, props: { piece: p } }));
 }
 const { piece } = Astro.props as { piece: Piece };
-const cat = getCategory(piece.category)!;
+const found = piece.sections.map(getSection).filter((s): s is Section => Boolean(s));
+const cat = found[0];
 const dept = departments[piece.department];
 const matches = piece.goesWith.map(getPiece).filter((p): p is Piece => Boolean(p));
-const related = pieces.filter((p) => p.id !== piece.id && p.department === piece.department && !piece.goesWith.includes(p.id)).slice(0, 4);
+const related = pieces
+  .filter((p) => p.id !== piece.id && p.department === piece.department && !piece.goesWith.includes(p.id))
+  .sort((a, b) => Number(b.sections.some((x) => piece.sections.includes(x))) - Number(a.sections.some((x) => piece.sections.includes(x))))
+  .slice(0, 4);
 const pageUrl = new URL(piecePath(piece), site.url).href;
-const crumbs = [{ name: dept.name, path: dept.path }, { name: cat.name, path: categoryPath(cat) }, { name: piece.name, path: piecePath(piece) }];
+const crumbs = [{ name: dept.name, path: dept.path }, { name: cat.name, path: sectionPath(cat) }, { name: piece.name, path: piecePath(piece) }];
 
 const details = [
   { title: 'About this piece', body: piece.description },
@@ -34,7 +38,7 @@ const placeholderViews = ['front', 'detail', 'drape'];
 ---
 <Base
   title={`${piece.name} on Rent`}
-  description={`Rent the ${piece.name} (${cat.name}) for your ${piece.occasions.map((o) => getOccasion(o)?.name.toLowerCase()).filter(Boolean).slice(0, 3).join(', ')} at Haus of Marathi, Amravati.`}
+  description={`Rent the ${piece.name} (${cat.name}) for weddings, festivals and celebrations at Haus of Marathi, Amravati.`}
   breadcrumbs={crumbs}
   noindex={piece.sample}
 >
@@ -56,13 +60,13 @@ const placeholderViews = ['front', 'detail', 'drape'];
         <div class="hidden flex-col gap-3 md:flex" role="tablist" aria-label="Photos">
           {placeholderViews.map((v, i) => (
             <button type="button" class="overflow-hidden rounded-t-full rounded-b-lg border-2 transition" data-thumb={i} aria-label={`Show ${v} view`} aria-selected={i === 0 ? 'true' : 'false'} role="tab">
-              <div class="aspect-[4/5]"><PiecePlaceholder category={piece.category} colour={piece.colour} label="" /></div>
+              <div class="aspect-[4/5]"><PiecePlaceholder kind={kindOf(piece)} colour={piece.colour} label="" /></div>
             </button>
           ))}
         </div>
         <div class="w-[85vw] max-w-full md:w-auto">
           <div class="arch overflow-hidden bg-petal">
-            <div class="aspect-square md:aspect-[4/5]"><PiecePlaceholder category={piece.category} colour={piece.colour} label={`${piece.name} — photographs coming soon`} /></div>
+            <div class="aspect-square md:aspect-[4/5]"><PiecePlaceholder kind={kindOf(piece)} colour={piece.colour} label={`${piece.name} — photographs coming soon`} /></div>
           </div>
         </div>
       </div>
@@ -71,7 +75,7 @@ const placeholderViews = ['front', 'detail', 'drape'];
 
     <!-- Details -->
     <div>
-      <a href={categoryPath(cat)} class="eyebrow hover:underline">{cat.name}</a>
+      <a href={sectionPath(cat)} class="eyebrow hover:underline">{cat.name}</a>
       <h1 class="mt-2 font-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium">{piece.name}</h1>
       <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <p class="text-xl">{priceLabel(piece.price)}{piece.price != null && <span class="text-base text-muted"> rent</span>}</p>
@@ -82,10 +86,10 @@ const placeholderViews = ['front', 'detail', 'drape'];
 
       <dl class="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-petal p-5 text-[0.95rem]">
         <div><dt class="text-muted">Colour</dt><dd class="font-medium">{piece.colour}</dd></div>
-        <div><dt class="text-muted">Style</dt><dd class="font-medium capitalize">{piece.style === 'contemporary' ? 'Modern' : 'Traditional'}</dd></div>
-        <div class="col-span-2"><dt class="text-muted">Perfect for</dt>
+        <div><dt class="text-muted">Sizes</dt><dd class="font-medium">{piece.sizes.join(', ')}</dd></div>
+        <div class="col-span-2"><dt class="text-muted">Find it in</dt>
           <dd class="mt-1 flex flex-wrap gap-1.5">
-            {piece.occasions.map((o) => { const oc = getOccasion(o); return oc && <a href={occasionPath(oc)} class="rounded-full bg-white px-3 py-1 text-sm hover:text-berry-deep">{oc.name}</a>; })}
+            {found.map((s) => <a href={sectionPath(s)} class="rounded-full bg-white px-3 py-1 text-sm hover:text-berry-deep">{s.name}</a>)}
           </dd>
         </div>
       </dl>
@@ -115,7 +119,7 @@ const placeholderViews = ['front', 'detail', 'drape'];
           </details>
         ))}
       </div>
-      <p class="mt-6 flex items-start gap-2 text-sm text-muted"><Icon name="sparkle" size={18} class="mt-0.5 shrink-0 text-gold" />Sending a request doesn't book the piece yet — we'll call or message you to confirm availability and arrange everything.</p>
+      <p class="mt-6 flex items-start gap-2 text-sm text-muted"><Icon name="sparkle" size={18} class="mt-0.5 shrink-0 text-berry" />Sending a request doesn't book the piece yet — we'll call or message you to confirm availability and arrange everything.</p>
     </div>
   </section>
 
@@ -129,7 +133,7 @@ const placeholderViews = ['front', 'detail', 'drape'];
         </div>
         <CompleteLook
           client:visible
-          items={matches.map((m) => ({ id: m.id, slug: m.slug, sku: m.sku, name: m.name, categoryName: getCategory(m.category)?.name ?? '', category: m.category, colour: m.colour, price: m.price, sizes: m.sizes }))}
+          items={matches.map((m) => ({ id: m.id, slug: m.slug, sku: m.sku, name: m.name, categoryName: getSection(m.sections[0])?.name ?? '', kind: kindOf(m), colour: m.colour, price: m.price, sizes: m.sizes }))}
         />
       </div>
     </section>

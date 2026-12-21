@@ -1,0 +1,27 @@
+---
+/** Arch-topped photo panels that widen on hover — one per section. */
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { sectionsOf, sectionPath, piecesIn, type Department } from '../data/catalog';
+
+interface Props { department: Department }
+const { department } = Astro.props;
+const list = sectionsOf(department);
+---
+<div class="panels" data-cursor="View">
+  {list.map((s) => {
+    const n = piecesIn({ section: s.slug }).length;
+    return (
+      <a href={sectionPath(s)} class="panel group bg-rose" data-reveal>
+        <div class="absolute inset-0 transition-transform duration-[1.4s] ease-[var(--ease-silk)] group-hover:scale-105">
+          <Photo photo={s.photo} focus={s.focus} sizes="(min-width: 1024px) 40vw, 72vw" />
+        </div>
+        <div class="panel-text">
+          {s.marathi && <p class="marathi text-lg text-white/85">{s.marathi}</p>}
+          <h3 class="font-display text-[clamp(1.5rem,2.2vw,2.1rem)] leading-[1.05] !text-white [text-shadow:0_2px_18px_rgb(58_20_34/.45)]">{s.name}</h3>
+          <p class="panel-more mt-2">{n ? `${n} ${n === 1 ? 'piece' : 'pieces'}` : 'Coming soon'} · Explore <Icon name="arrow" size={16} /></p>
+        </div>
+      </a>
+    );
+  })}
+</div>

@@ -2,20 +2,20 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
-import { groupsFor, categoryPath, occasions, occasionPath, departments } from '../data/catalog';
+import { sectionsOf, sectionPath, departments } from '../data/catalog';
 import { hoursSummary } from '../data/site';
 
 const path = Astro.url.pathname;
 const active = (p: string) => (path === p || path.startsWith(p + '/') ? 'page' : undefined);
 
 const menus = [
-  { key: 'clothing' as const, photo: 'clothingRacks' as const, groups: groupsFor('clothing') },
-  { key: 'jewellery' as const, photo: 'jewelleryWall' as const, groups: groupsFor('jewellery') },
+  { key: 'clothing' as const, photo: 'clothingRacks' as const, items: sectionsOf('clothing') },
+  { key: 'jewellery' as const, photo: 'jewelleryWall' as const, items: sectionsOf('jewellery') },
 ];
 ---
 <div class="bg-petal text-[0.85rem] text-muted">
   <div class="wrap flex min-h-9 items-center justify-center gap-2 py-1.5 text-center">
-    <Icon name="pin" size={15} class="shrink-0 text-gold" />
+    <Icon name="pin" size={15} class="shrink-0 text-berry" />
     <span>Designer clothing &amp; jewellery on rent · Amravati</span>
     <span class="hidden sm:inline" aria-hidden="true">·</span>
     <span class="hidden sm:inline" data-open-status>{hoursSummary[0].days.replace(' – ', '–')} {hoursSummary[0].time}</span>
@@ -37,16 +37,14 @@ const menus = [
             </a>
             <div class="dropdown invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition-all duration-300 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100">
               <div class="card grid w-[44rem] grid-cols-[1fr_1fr_13rem] gap-6 p-6 shadow-[0_30px_60px_-30px_rgb(124_43_72/.35)]">
-                {m.groups.map((g) => (
-                  <div>
-                    <p class="eyebrow mb-2">{g.name}</p>
-                    <ul class="space-y-0.5">
-                      {g.items.map((c) => (
-                        <li><a href={categoryPath(c)} class="block rounded-lg px-2 py-1.5 -mx-2 text-[0.97rem] hover:bg-petal">{c.name}</a></li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                <div class="col-span-2">
+                  <p class="eyebrow mb-3">{departments[m.key].name}</p>
+                  <ul class="grid grid-cols-2 gap-x-6 gap-y-1">
+                    {m.items.map((c) => (
+                      <li><a href={sectionPath(c)} class="flex items-baseline justify-between gap-3 rounded-lg px-2 py-2 -mx-2 text-[1.02rem] hover:bg-petal"><span>{c.name}</span>{c.marathi && <span class="marathi text-sm text-berry/70">{c.marathi}</span>}</a></li>
+                    ))}
+                  </ul>
+                </div>
                 <a href={departments[m.key].path} class="zoom-on-hover group/img relative block overflow-hidden arch">
                   <div class="aspect-[3/4]"><Photo photo={m.photo} sizes="13rem" /></div>
                   <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/60 to-transparent p-4 pt-10 font-medium text-white">See all {departments[m.key].name.toLowerCase()}</span>
@@ -55,7 +53,6 @@ const menus = [
             </div>
           </div>
         ))}
-        <a href="/occasions" class="nav-link" aria-current={active('/occasions')}>Occasions</a>
       </nav>
     </div>
 
@@ -91,27 +88,16 @@ const menus = [
         <details class="border-b border-line" open={path.startsWith(departments[m.key].path)}>
           <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between font-display text-[1.9rem] font-medium">
             {departments[m.key].name}
-            <span class="marathi text-base text-gold">{departments[m.key].marathi}</span>
+            <span class="marathi text-base text-berry">{departments[m.key].marathi}</span>
           </summary>
           <div class="pb-5">
             <a href={departments[m.key].path} class="link mb-3 inline-block">See all {departments[m.key].name.toLowerCase()}</a>
-            {m.groups.map((g) => (
-              <div class="mb-3">
-                <p class="eyebrow mb-1">{g.name}</p>
-                <div class="flex flex-wrap gap-2">
-                  {g.items.map((c) => <a class="chip" href={categoryPath(c)}>{c.name}</a>)}
-                </div>
-              </div>
-            ))}
+            <div class="flex flex-wrap gap-2">
+              {m.items.map((c) => <a class="chip" href={sectionPath(c)}>{c.name}</a>)}
+            </div>
           </div>
         </details>
       ))}
-      <details class="border-b border-line">
-        <summary class="flex min-h-16 cursor-pointer list-none items-center font-display text-[1.9rem] font-medium">Occasions</summary>
-        <div class="flex flex-wrap gap-2 pb-5">
-          {occasions.map((o) => <a class="chip" href={occasionPath(o)}>{o.name}</a>)}
-        </div>
-      </details>
       {[
         ['How renting works', '/how-renting-works'],
         ['Our story', '/about'],

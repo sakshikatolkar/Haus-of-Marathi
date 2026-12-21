@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import CollectionBrowser from '../components/react/CollectionBrowser';
-import { pieces, cardData, categories, occasions } from '../data/catalog';
+import { pieces, cardData, sections } from '../data/catalog';
 const list = pieces.filter((p) => p.isNew).map(cardData);
 ---
 <Base title="New In — Latest Outfits & Jewellery to Rent" description="The newest designer outfits and jewellery to rent at Haus of Marathi, Amravati." breadcrumbs={[{ name: 'New in', path: '/new' }]}>
   <PageIntro title="New in the boutique" eyebrow="Fresh arrivals" intro="The latest pieces to arrive at Haus of Marathi." photo="bridalLehenga" focus="50% 45%" crumbs={[{ name: 'New in', path: '/new' }]} />
   <section class="wrap pb-24 pt-8">
-    <CollectionBrowser client:visible pieces={list} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} occasions={occasions.map((o) => ({ slug: o.slug, name: o.name }))} />
+    <CollectionBrowser client:visible pieces={list} sections={sections.map((c) => ({ slug: c.slug, name: c.name }))} />
   </section>
 </Base>

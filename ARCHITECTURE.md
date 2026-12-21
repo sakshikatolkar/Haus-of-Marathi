@@ -20,8 +20,7 @@ Astro 7 (static pages)  +  React islands (interactive parts)  +  Tailwind CSS 4
 | --- | --- |
 | `/` | Home |
 | `/clothing`, `/jewellery` | Departments |
-| `/clothing/[slug]`, `/jewellery/[slug]` | Category pages (from data) |
-| `/occasions`, `/occasions/[slug]` | Occasions |
+| `/clothing/[slug]`, `/jewellery/[slug]` | Section pages (from data). A piece can appear in several sections |
 | `/new` | New in |
 | `/rent/[slug]` | One page per piece |
 | `/bag` | Rental Bag and request (not indexed) |
@@ -38,7 +37,7 @@ Browser ──► Cloudflare Pages Function  /api/request
 Founders ──► /admin (React, Supabase Auth, Row Level Security)
 ```
 
-- **Database:** Supabase Free (500 MB). Tables: `categories`, `occasions`, `pieces`, `piece_images`, `piece_matches`, `booking_requests`, `booking_items`, `blocked_dates`, `notifications`, `admin_users`.
+- **Database:** Supabase Free (500 MB). Tables: `sections`, `pieces`, `piece_sections`, `piece_images`, `piece_matches`, `booking_requests`, `booking_items`, `blocked_dates`, `notifications`, `admin_users`.
 - **No double bookings:** a Postgres exclusion constraint on `tstzrange` stops two *confirmed* bookings overlapping for the same piece (or physical unit). Pending requests never block dates.
 - **Content updates:** when a founder saves a piece, a Cloudflare deploy hook rebuilds the site (about 1–3 minutes). Availability is always read live.
 - **Photos:** compressed to WebP in the browser before upload to Supabase Storage (1 GB free).

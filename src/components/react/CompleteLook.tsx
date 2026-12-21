@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import PiecePlaceholder from './PiecePlaceholder';
 import { addToBag, readBag, onBagChange } from '../../lib/bag';
 
-interface Item { id: string; slug: string; sku: string; name: string; categoryName: string; category: string; colour: string; price: number | null; sizes: string[] }
+interface Item { id: string; slug: string; sku: string; name: string; categoryName: string; kind: string; colour: string; price: number | null; sizes: string[] }
 
 /** Matching pieces for an outfit, with one tap to add the whole look. */
 export default function CompleteLook({ items }: { items: Item[] }) {
@@ -24,7 +24,7 @@ export default function CompleteLook({ items }: { items: Item[] }) {
           return (
             <li key={i.id} className="text-center">
               <a href={`/rent/${i.slug}`} className="mx-auto block aspect-square w-full max-w-[12rem] overflow-hidden rounded-full border-4 border-white shadow-[0_20px_40px_-30px_rgb(124_43_72/.6)]">
-                <PiecePlaceholder category={i.category} colour={i.colour} label={i.name} />
+                <PiecePlaceholder kind={i.kind} colour={i.colour} label={i.name} />
               </a>
               <p className="mt-3 text-sm text-muted">{i.categoryName}</p>
               <a href={`/rent/${i.slug}`} className="font-display text-xl font-semibold leading-tight hover:text-berry-deep">{i.name}</a>

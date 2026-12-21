@@ -13,8 +13,10 @@ interface Props {
 }
 const { title, intro, marathi, eyebrow, photo, focus, crumbs = [] } = Astro.props;
 ---
-<section class="relative overflow-hidden bg-gradient-to-b from-petal to-blush">
-  <div class={`wrap grid items-end gap-8 pb-12 pt-8 sm:pt-12 ${photo ? 'md:grid-cols-[1.4fr_1fr]' : ''}`}>
+<section class="px-2 pt-2 sm:px-3 sm:pt-3">
+ <div class="frame lotus-wall-soft relative">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_15%_20%,rgb(253_247_248/.94),rgb(253_247_248/.7)_55%,rgb(253_247_248/.25))]"></div>
+  <div class={`wrap relative grid items-end gap-8 pb-12 pt-8 sm:pt-12 ${photo ? 'md:grid-cols-[1.4fr_1fr]' : ''}`}>
     <div class="pb-2">
       {crumbs.length > 0 && (
         <nav aria-label="Breadcrumb" class="mb-6 text-sm text-muted">
@@ -31,11 +33,11 @@ const { title, intro, marathi, eyebrow, photo, focus, crumbs = [] } = Astro.prop
       )}
       {(eyebrow || marathi) && (
         <p class="flex items-center gap-3" data-reveal>
-          {marathi && <span class="marathi text-xl text-gold">{marathi}</span>}
+          {marathi && <span class="marathi text-xl text-berry">{marathi}</span>}
           {eyebrow && <span class="eyebrow">{eyebrow}</span>}
         </p>
       )}
-      <h1 class="mt-2 font-display text-[clamp(2.6rem,6vw,4.4rem)] font-medium" data-reveal>{title}</h1>
+      <h1 class="mt-2 font-display text-[clamp(2.8rem,7vw,5.2rem)] font-medium leading-[.98] text-berry-deep" data-split>{title}</h1>
       {intro && <p class="lede mt-4" data-reveal style="--d:.08s">{intro}</p>}
       <slot />
     </div>
@@ -47,4 +49,5 @@ const { title, intro, marathi, eyebrow, photo, focus, crumbs = [] } = Astro.prop
       </div>
     )}
   </div>
+ </div>
 </section>

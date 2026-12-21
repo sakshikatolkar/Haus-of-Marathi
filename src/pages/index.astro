@@ -2,152 +2,159 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
+import SilkCanvas from '../components/SilkCanvas.astro';
+import SectionPanels from '../components/SectionPanels.astro';
 import PieceCard from '../components/react/PieceCard';
 import PiecePlaceholder from '../components/react/PiecePlaceholder';
-import RentSteps from '../components/RentSteps.astro';
 import VisitCard from '../components/VisitCard.astro';
 import { site } from '../data/site';
-import { occasions, pieces, departments, categoryPath, occasionPath, piecePath, cardData, getPiece, getCategory } from '../data/catalog';
+import { pieces, sections, departments, piecePath, cardData, getPiece, kindOf } from '../data/catalog';
 
-const newIn = pieces.filter((p) => p.featured).slice(0, 8).map(cardData);
-const popular = {
-  clothing: ['nauvari-sarees', 'paithani-sarees', 'bridal-lehengas', 'ready-to-wear-sarees'],
-  jewellery: ['nath', 'thushi', 'kolhapuri-saaj', 'bridal-sets'],
-};
+const newIn = pieces.filter((p) => p.featured || p.isNew).slice(0, 8).map(cardData);
 const lookMain = getPiece('c1')!;
-const lookItems = lookMain.goesWith.map((id) => getPiece(id)!).filter(Boolean);
-const gallery = [
-  { photo: 'stylingSession', h: 'h-[22rem] sm:h-[26rem]', w: 'w-[17rem] sm:w-[20rem]' },
-  { photo: 'redSaree', h: 'h-[26rem] sm:h-[32rem]', w: 'w-[16rem] sm:w-[20rem]' },
-  { photo: 'bridalLehenga', h: 'h-[22rem] sm:h-[26rem]', w: 'w-[19rem] sm:w-[26rem]' },
-  { photo: 'lotusMural', h: 'h-[26rem] sm:h-[32rem]', w: 'w-[16rem] sm:w-[20rem]' },
-  { photo: 'welcomeCounter', h: 'h-[22rem] sm:h-[26rem]', w: 'w-[19rem] sm:w-[26rem]' },
-  { photo: 'logoSign', h: 'h-[22rem] sm:h-[26rem]', w: 'w-[16rem] sm:w-[20rem]' },
+const lookItems = lookMain.goesWith.map((id) => getPiece(id)).filter((p) => p != null);
+
+const heroSlides = [
+  { photo: 'plumSaree', focus: '50% 30%' },
+  { photo: 'bridalLehenga', focus: '45% 40%' },
+  { photo: 'redSaree', focus: '50% 30%' },
 ] as const;
+
+const steps = [
+  { icon: 'hanger', title: 'Choose', text: 'Browse clothing and jewellery here, on Instagram or at the boutique. Add what you love to your rental bag.' },
+  { icon: 'calendar', title: 'Pick your dates', text: 'Tell us when you need it. Send your request online or on WhatsApp — no payment needed now.' },
+  { icon: 'check', title: 'We confirm', text: 'We check availability and call or message you to confirm, and to arrange payment, fitting and pickup.' },
+  { icon: 'sparkle', title: 'Celebrate, then return', text: 'Wear it, love it, take photos — and bring it back on the agreed date.' },
+] as const;
+
+const gallery = [
+  { photo: 'stylingSession', cls: 'h-[24rem] w-[18rem] lg:h-[62vh] lg:w-[26vw]' },
+  { photo: 'lotusMural', cls: 'h-[20rem] w-[15rem] lg:h-[48vh] lg:w-[20vw] lg:self-end' },
+  { photo: 'welcomeCounter', cls: 'h-[24rem] w-[20rem] lg:h-[58vh] lg:w-[32vw]' },
+  { photo: 'jewelleryShowing', cls: 'h-[22rem] w-[16rem] lg:h-[66vh] lg:w-[22vw] lg:self-end' },
+  { photo: 'logoSign', cls: 'h-[20rem] w-[15rem] lg:h-[50vh] lg:w-[20vw]' },
+  { photo: 'callBoutique', cls: 'h-[24rem] w-[18rem] lg:h-[60vh] lg:w-[24vw] lg:self-end' },
+] as const;
+
+const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }));
 ---
 <Base>
-  <!-- ===== Hero ===== -->
-  <section class="relative overflow-hidden">
-    <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-24 h-[44rem] w-[34rem] rounded-t-full bg-petal/80 lg:right-[8%]"></div>
-    <div class="wrap relative grid items-center gap-14 pb-20 pt-8 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-24 lg:pt-10">
-      <div>
-        <p class="eyebrow" data-reveal>Designer clothing &amp; jewellery on rent · Amravati</p>
-        <h1 class="h-hero mt-4" data-reveal style="--d:.08s">
-          Wear the extraordinary.
-          <span class="block italic text-berry-deep">Celebrate your heritage.</span>
-        </h1>
-        <p class="lede mt-6" data-reveal style="--d:.16s">
-          Nauvari and Paithani sarees, bridal lehengas and traditional Maharashtrian jewellery — beautifully chosen, and yours to rent for every celebration.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--d:.24s">
-          <a href="/clothing" class="btn btn-primary">Browse clothing <Icon name="arrow" size={18} /></a>
-          <a href="/jewellery" class="btn btn-soft">Browse jewellery</a>
+  <!-- ===== Hero: flowing silk, rotating arch ===== -->
+  <section class="px-2 pt-2 sm:px-3 sm:pt-3">
+    <div class="frame relative lg:min-h-[calc(100svh-8.5rem)]" data-silk-host>
+      <SilkCanvas />
+      <div class="wrap relative grid items-center gap-12 pb-14 pt-10 sm:pt-14 lg:min-h-[calc(100svh-11rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-4 lg:py-10">
+        <div class="relative z-10">
+          <p class="eyebrow" data-reveal>Designer clothing &amp; jewellery on rent · Amravati</p>
+          <h1 class="h-hero mt-4 text-berry-deep" data-split>
+            Wear the extraordinary.
+            <em class="block font-medium text-ink/85">Celebrate your heritage.</em>
+          </h1>
+          <p class="lede mt-6" data-reveal style="--d:.35s">
+            Nauvari and Paithani sarees, lehengas and traditional Maharashtrian jewellery — beautifully chosen, and yours to rent for every celebration.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--d:.45s">
+            <a href="/clothing" class="btn btn-primary">Browse clothing <Icon name="arrow" size={18} /></a>
+            <a href="/jewellery" class="btn btn-soft !bg-white/75">Browse jewellery</a>
+          </div>
         </div>
-        <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-muted" data-reveal style="--d:.32s">
-          <li class="flex items-center gap-2"><Icon name="clock" size={18} class="text-gold" />Open 7 days a week</li>
-          <li class="flex items-center gap-2"><Icon name="whatsapp" size={18} class="text-gold" />Ask us on WhatsApp</li>
-          <li class="flex items-center gap-2"><Icon name="sparkle" size={18} class="text-gold" />Clothing and jewellery under one roof</li>
-        </ul>
-      </div>
 
-      <div class="relative mx-auto w-full max-w-[21rem] sm:max-w-[28rem] lg:max-w-[30rem]">
-        <div class="arch-outline ml-auto w-[78%]">
-          <div class="arch-full aspect-[3/4] bg-rose" data-reveal="arch">
-            <Photo photo="plumSaree" priority sizes="(min-width:1024px) 30vw, 75vw" />
+        <div class="relative mx-auto w-full max-w-[18rem] sm:max-w-[24rem] lg:max-w-[27rem]">
+          <div class="arch-full relative aspect-[3/4] overflow-hidden bg-rose shadow-[0_40px_80px_-40px_rgb(124_43_72/.55)]" data-slideshow data-reveal="arch">
+            {heroSlides.map((s, i) => (
+              <div class={`slide absolute inset-0 ${i === 0 ? 'is-active' : ''}`} data-slide>
+                <div class="kenburns h-full w-full"><Photo photo={s.photo} focus={s.focus} priority={i === 0} sizes="(min-width:1024px) 27rem, 80vw" /></div>
+              </div>
+            ))}
+          </div>
+          <!-- Rotating seal -->
+          <div class="glass absolute -bottom-8 -left-6 grid h-32 w-32 place-items-center rounded-full sm:-left-10 sm:h-36 sm:w-36" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="spin-slow absolute inset-0 h-full w-full text-berry-deep">
+              <defs><path id="seal" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+              <text font-size="10.5" letter-spacing="3.2" fill="currentColor"><textPath href="#seal">HAUS OF MARATHI · ON RENT · AMRAVATI ·</textPath></text>
+            </svg>
+            <span class="marathi text-[1.7rem] text-berry-deep">हौस</span>
           </div>
         </div>
-        <div class="absolute bottom-[-6%] left-0 w-[42%]" data-reveal="arch" style="--d:.35s">
-          <div class="arch-full aspect-[3/4] border-[6px] border-blush bg-rose shadow-[0_30px_50px_-30px_rgb(124_43_72/.5)]">
-            <Photo photo="jewelleryWall" sizes="(min-width:1024px) 16vw, 40vw" focus="22% 50%" />
-          </div>
-        </div>
-        <p aria-hidden="true" class="marathi float-slow absolute left-[6%] top-[8%] text-[clamp(2.6rem,6vw,4rem)] leading-none shimmer-gold">हौस</p>
+      </div>
+      <div class="wrap plus-row relative pb-5" aria-hidden="true">
+        <span>+</span><span class="hidden sm:inline">Scroll to explore</span><span>+</span>
       </div>
     </div>
   </section>
 
   <!-- ===== Meaning of the name ===== -->
-  <section class="bg-petal">
-    <div class="wrap section text-center">
-      <div class="divider-lotus mx-auto max-w-md" aria-hidden="true"><Icon name="lotus" size={30} /></div>
-      <h2 class="mx-auto mt-6 max-w-3xl font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-medium leading-snug" data-reveal>
-        In Marathi, <span class="marathi text-berry-deep">हौस</span> means a heartfelt love for something.
-        Ours is for beautiful clothes, fine jewellery and the celebrations they're made for.
-      </h2>
-      <p class="mx-auto mt-6 max-w-xl text-muted" data-reveal style="--d:.1s">
-        Haus of Marathi is a designer rental boutique in Amravati, founded by {site.founders[0]} and {site.founders[1]}.
-      </p>
-      <a href="/about" class="link mt-6 inline-flex min-h-11 items-center" data-reveal style="--d:.15s">Read our story</a>
+  <section class="wrap section text-center">
+    <div class="divider-lotus mx-auto max-w-md text-berry" aria-hidden="true"><Icon name="lotus" size={30} /></div>
+    <h2 class="mx-auto mt-6 max-w-4xl font-display text-[clamp(1.9rem,4vw,3.3rem)] font-medium leading-[1.15]" data-split>
+      In Marathi, <span class="marathi text-berry-deep">हौस</span> means a heartfelt love for something. Ours is for beautiful clothes, fine jewellery and the celebrations they're made for.
+    </h2>
+    <p class="mx-auto mt-6 max-w-xl text-muted" data-reveal style="--d:.2s">
+      Haus of Marathi is a designer rental boutique in Amravati, founded by {site.founders[0]} and {site.founders[1]}.
+    </p>
+    <a href="/about" class="link mt-6 inline-flex min-h-11 items-center" data-reveal style="--d:.25s">Read our story</a>
+  </section>
+
+  <!-- ===== Step inside: arch opens to full screen as you scroll ===== -->
+  <section class="step-inside relative h-[220vh]" data-progress aria-labelledby="inside-title">
+    <div class="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
+      <div class="step-photo absolute inset-0">
+        <Photo photo="clothingRacks" sizes="100vw" focus="60% 50%" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[rgb(58_20_34/.55)] via-transparent to-transparent"></div>
+      </div>
+      <div class="step-text relative z-10 mt-auto w-full pb-[12vh] text-center text-white">
+        <p class="marathi text-xl text-white/85">स्वागत</p>
+        <h2 id="inside-title" class="h-mega !text-white">Step inside</h2>
+        <p class="mx-auto mt-4 max-w-md px-6 text-white/90">Rails of sarees and lehengas, a wall of jewellery, and people who love helping you choose.</p>
+        <a href="/visit" class="btn btn-soft glass mt-6 !text-ink">Plan your visit <Icon name="arrow" size={18} /></a>
+      </div>
     </div>
   </section>
 
-  <!-- ===== Clothing & jewellery ===== -->
-  <section class="wrap section">
-    <div class="mb-10 max-w-2xl" data-reveal>
-      <p class="eyebrow">Start here</p>
-      <h2 class="h-section mt-2">What would you like to rent?</h2>
-    </div>
-    <div class="grid gap-10 md:grid-cols-2 md:gap-8">
-      {(['clothing', 'jewellery'] as const).map((d, i) => (
-        <article class="group" data-reveal style={`--d:${i * 0.12}s`}>
-          <a href={departments[d].path} class="zoom-on-hover relative block overflow-hidden arch">
-            <div class="aspect-[4/5] sm:aspect-[5/5] lg:aspect-[4/4.2]">
-              <Photo photo={d === 'clothing' ? 'clothingRacks' : 'jewelleryWall'} sizes="(min-width:768px) 45vw, 100vw" focus={d === 'clothing' ? '62% 50%' : '30% 50%'} />
-            </div>
-            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/65 via-ink/20 to-transparent p-6 pt-24 text-white sm:p-8">
-              <div>
-                <p class="marathi text-lg text-gold-soft">{departments[d].marathi}</p>
-                <h3 class="font-display text-[2.6rem] font-medium leading-none !text-white">{departments[d].name}</h3>
-              </div>
-              <span class="grid h-12 w-12 place-items-center rounded-full bg-white/90 text-berry-deep transition group-hover:translate-x-1"><Icon name="arrow" /></span>
-            </div>
-          </a>
-          <p class="mt-5 text-muted">{departments[d].intro}</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {popular[d].map((slug) => { const c = getCategory(slug)!; return <a class="chip" href={categoryPath(c)}>{c.name}</a>; })}
-          </div>
-        </article>
+  <!-- ===== Marquee of sections ===== -->
+  <section class="border-y border-line bg-white/40 py-6" aria-label="Sections">
+    <div class="marquee">
+      {[0, 1].map((k) => (
+        <ul class="marquee-track" aria-hidden={k === 1 ? 'true' : undefined}>
+          {marqueeWords.map((w) => (
+            <li class="flex items-center gap-4 whitespace-nowrap font-display text-[clamp(1.6rem,3.4vw,2.6rem)] italic text-berry-deep">
+              {w.name}{w.marathi && <span class="marathi not-italic text-[0.6em] text-berry">{w.marathi}</span>}
+              <Icon name="lotus" size={22} class="text-rose-mid" />
+            </li>
+          ))}
+        </ul>
       ))}
     </div>
   </section>
 
-  <!-- ===== Occasions ===== -->
-  <section class="section bg-gradient-to-b from-blush to-petal/70">
-    <div class="wrap">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal>
+  <!-- ===== Clothing, then Jewellery ===== -->
+  {(['clothing', 'jewellery'] as const).map((d) => (
+    <section class="wrap section" aria-labelledby={`${d}-title`}>
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="eyebrow">Rent by occasion</p>
-          <h2 class="h-section mt-2">What are you celebrating?</h2>
+          <p class="flex items-center gap-3" data-reveal><span class="marathi text-xl text-berry">{departments[d].marathi}</span><span class="eyebrow">On rent</span></p>
+          <h2 id={`${d}-title`} class="h-mega mt-2 text-ink" data-split>{departments[d].name}</h2>
+          <p class="lede mt-4" data-reveal>{departments[d].intro}</p>
         </div>
-        <a href="/occasions" class="btn btn-ghost">All occasions <Icon name="arrow" size={18} /></a>
+        <a href={departments[d].path} class="btn btn-ghost" data-reveal>See all {departments[d].name.toLowerCase()} <Icon name="arrow" size={18} /></a>
       </div>
-      <div class="hscroll -mx-[clamp(1.1rem,4vw,2.5rem)] px-[clamp(1.1rem,4vw,2.5rem)] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-        {occasions.map((o) => (
-          <a href={occasionPath(o)} class="group relative flex h-48 w-40 flex-col justify-between overflow-hidden rounded-t-[999px] rounded-b-2xl border border-white p-5 pt-10 text-center transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_rgb(124_43_72/.5)] sm:h-52 sm:w-auto" style={`background:${o.tint}`} data-reveal>
-            <span class="marathi text-[1.35rem] text-berry">{o.marathi ?? '✦'}</span>
-            <span>
-              <span class="block font-display text-[1.6rem] font-semibold leading-none">{o.name}</span>
-              <span class="mt-2 inline-flex items-center gap-1 text-sm text-muted transition group-hover:text-berry-deep">Explore <Icon name="arrow" size={14} /></span>
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+      <SectionPanels department={d} />
+    </section>
+  ))}
 
-  <!-- ===== New in ===== -->
-  <section class="wrap section">
-    <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal>
+  <!-- ===== New in: drag rail on the lotus wall ===== -->
+  <section class="lotus-wall-soft section overflow-hidden" aria-labelledby="new-title">
+    <div class="wrap mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="eyebrow">New in the boutique</p>
-        <h2 class="h-section mt-2">Fresh arrivals</h2>
-        <p class="mt-3 text-sm text-muted">Sample listings for now — real pieces and photographs coming soon.</p>
+        <p class="eyebrow" data-reveal>New in the boutique</p>
+        <h2 id="new-title" class="h-section mt-2" data-split>Fresh arrivals</h2>
+        <p class="mt-3 text-sm text-muted" data-reveal>Sample listings for now — real pieces and photographs coming soon.</p>
       </div>
-      <a href="/new" class="btn btn-ghost">See everything new <Icon name="arrow" size={18} /></a>
+      <a href="/new" class="btn btn-ghost bg-white/60" data-reveal>See everything new <Icon name="arrow" size={18} /></a>
     </div>
-    <div class="hscroll -mx-[clamp(1.1rem,4vw,2.5rem)] px-[clamp(1.1rem,4vw,2.5rem)] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0">
-      {newIn.slice(0, 4).map((p, i) => (
-        <div class="w-[68vw] max-w-[17rem] md:w-auto md:max-w-none" data-reveal style={`--d:${i * 0.08}s`}>
+    <div class="hscroll gap-5 rail" data-drag data-cursor="Drag" tabindex="0" aria-label="New pieces, scroll sideways">
+      {newIn.map((p, i) => (
+        <div class="w-[68vw] max-w-[18rem] shrink-0 rounded-[1.5rem] bg-white/70 p-3 backdrop-blur-sm" data-reveal style={`--d:${Math.min(i, 4) * 0.08}s`}>
           <PieceCard piece={p} />
         </div>
       ))}
@@ -155,74 +162,124 @@ const gallery = [
   </section>
 
   <!-- ===== Complete the look ===== -->
-  <section class="bg-petal">
-    <div class="wrap section grid items-center gap-12 lg:grid-cols-2">
-      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-        <div class="arch-outline">
-          <div class="arch-full aspect-[4/4.6] bg-rose" data-reveal="arch">
-            <Photo photo="jewelleryShowing" sizes="(min-width:1024px) 45vw, 90vw" focus="55% 45%" />
-          </div>
+  <section class="wrap section grid items-center gap-14 lg:grid-cols-2 [&>*]:min-w-0">
+    <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+      <div class="arch-outline">
+        <div class="arch-full aspect-[4/4.6] bg-rose" data-reveal="arch">
+          <Photo photo="jewelleryShowing" sizes="(min-width:1024px) 45vw, 90vw" focus="55% 45%" />
         </div>
       </div>
-      <div>
-        <p class="eyebrow" data-reveal>Complete the look</p>
-        <h2 class="h-section mt-2" data-reveal>Your outfit, with the jewellery that goes with it</h2>
-        <p class="lede mt-5" data-reveal>
-          Every outfit shows the pieces that match it — nath, thushi, bangles and more. Rent them all together in one simple request.
-        </p>
-        <div class="mt-8 flex items-center gap-2 overflow-x-auto pb-2 sm:gap-3" data-reveal aria-label="Example look">
-          <a href={piecePath(lookMain)} class="w-28 shrink-0 sm:w-32">
-            <div class="arch-full aspect-[4/5] overflow-hidden"><PiecePlaceholder category={lookMain.category} colour={lookMain.colour} label={lookMain.name} /></div>
-            <p class="mt-2 text-center text-sm leading-tight">{lookMain.name}</p>
-          </a>
-          {lookItems.map((it) => (
-            <>
-              <span class="shrink-0 text-gold" aria-hidden="true"><Icon name="plus" size={18} /></span>
-              <a href={piecePath(it)} class="w-20 shrink-0 sm:w-24">
-                <div class="aspect-square overflow-hidden rounded-full border border-white"><PiecePlaceholder category={it.category} colour={it.colour} label={it.name} /></div>
-                <p class="mt-2 text-center text-sm leading-tight">{it.name}</p>
-              </a>
-            </>
+      <p aria-hidden="true" class="marathi float-slow absolute -right-2 top-6 text-[clamp(2.4rem,5vw,3.6rem)] leading-none text-berry/70">नथ</p>
+    </div>
+    <div>
+      <p class="eyebrow" data-reveal>Complete the look</p>
+      <h2 class="h-section mt-2" data-split>Your outfit, with the jewellery that goes with it</h2>
+      <p class="lede mt-5" data-reveal>
+        Every outfit shows the pieces that match it — nath, thushi, bangles and more. Rent them all together in one simple request.
+      </p>
+      <div class="mt-8 flex items-center gap-2 overflow-x-auto pb-2 sm:gap-3" data-reveal aria-label="Example look">
+        <a href={piecePath(lookMain)} class="w-28 shrink-0 sm:w-32">
+          <div class="arch-full aspect-[4/5] overflow-hidden"><PiecePlaceholder kind={kindOf(lookMain)} colour={lookMain.colour} label={lookMain.name} /></div>
+          <p class="mt-2 text-center text-sm leading-tight">{lookMain.name}</p>
+        </a>
+        {lookItems.map((it) => (
+          <>
+            <span class="shrink-0 text-berry" aria-hidden="true"><Icon name="plus" size={18} /></span>
+            <a href={piecePath(it)} class="w-20 shrink-0 sm:w-24">
+              <div class="aspect-square overflow-hidden rounded-full border-2 border-white shadow-[0_14px_30px_-20px_rgb(124_43_72/.6)]"><PiecePlaceholder kind={kindOf(it)} colour={it.colour} label={it.name} /></div>
+              <p class="mt-2 text-center text-sm leading-tight">{it.name}</p>
+            </a>
+          </>
+        ))}
+      </div>
+      <a href={piecePath(lookMain)} class="btn btn-primary mt-8" data-reveal>See an example look <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+
+  <!-- ===== How renting works: line fills as you scroll ===== -->
+  <section class="px-2 sm:px-3" aria-labelledby="how-title">
+    <div class="frame bg-petal">
+      <div class="wrap section grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <div class="lg:sticky lg:top-32 lg:self-start">
+          <p class="eyebrow" data-reveal>Simple and personal</p>
+          <h2 id="how-title" class="h-section mt-2" data-split>How renting works</h2>
+          <p class="lede mt-4" data-reveal>No online payment needed. Send us a request and we'll take care of the rest, personally.</p>
+          <a href="/how-renting-works" class="btn btn-soft mt-8 bg-white" data-reveal>Read the full guide</a>
+        </div>
+        <ol class="steps relative" data-progress="pass">
+          {steps.map((s, i) => (
+            <li class="relative flex gap-6 pb-14 last:pb-0" data-reveal style={`--d:${i * 0.06}s`}>
+              {i < steps.length - 1 && <span aria-hidden="true" class="absolute left-[1.6rem] top-[3.25rem] bottom-0 w-px bg-rose-mid/60"><span class="steps-fill absolute inset-0 origin-top bg-berry-deep" style={`--s:${i}`}></span></span>}
+              <span class="relative z-10 grid h-[3.25rem] w-[3.25rem] shrink-0 place-items-center rounded-full border border-rose-mid bg-white text-berry-deep">
+                <Icon name={s.icon} size={24} />
+              </span>
+              <div class="pt-1">
+                <p class="text-sm text-muted">Step {i + 1}</p>
+                <h3 class="text-[clamp(1.8rem,3vw,2.4rem)] leading-tight">{s.title}</h3>
+                <p class="mt-2 max-w-md text-muted">{s.text}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <a href={piecePath(lookMain)} class="btn btn-primary mt-8" data-reveal>See an example look <Icon name="arrow" size={18} /></a>
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- ===== How renting works ===== -->
-  <section class="wrap section">
-    <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
-      <p class="eyebrow">Simple and personal</p>
-      <h2 class="h-section mt-2">How renting works</h2>
-      <p class="lede mx-auto mt-4">No online payment needed. Send us a request and we'll take care of the rest, personally.</p>
-    </div>
-    <RentSteps />
-    <div class="mt-12 text-center" data-reveal>
-      <a href="/how-renting-works" class="btn btn-soft">Read the full guide</a>
-    </div>
-  </section>
-
-  <!-- ===== Inside the boutique ===== -->
-  <section class="section overflow-hidden bg-gradient-to-b from-blush via-petal/60 to-blush">
-    <div class="wrap mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal>
-      <div>
-        <p class="eyebrow">Inside the boutique</p>
-        <h2 class="h-section mt-2">Come in and take your time</h2>
-      </div>
-      <a href={site.instagram} target="_blank" rel="noopener" class="btn btn-ghost"><Icon name="instagram" size={20} />{site.instagramHandle}</a>
-    </div>
-    <div class="hscroll items-end gap-5 px-[max(clamp(1.1rem,4vw,2.5rem),calc((100vw-80rem)/2+2.5rem))]" tabindex="0" aria-label="Boutique photographs, scroll sideways">
-      {gallery.map((g) => (
-        <div class={`arch-full ${g.h} ${g.w} bg-rose`}>
-          <Photo photo={g.photo} sizes="26rem" />
+  <!-- ===== Inside the boutique: sideways gallery ===== -->
+  <section class="hpin relative mt-[clamp(4rem,8vw,7rem)]" data-hpin aria-labelledby="gallery-title">
+    <div class="lg:sticky lg:top-[6rem] lg:flex lg:h-[calc(100svh-6rem)] lg:flex-col lg:justify-center lg:overflow-hidden">
+      <div class="wrap mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow" data-reveal>Inside the boutique</p>
+          <h2 id="gallery-title" class="h-section mt-2" data-split>Come in and take your time</h2>
         </div>
-      ))}
+        <a href={site.instagram} target="_blank" rel="noopener" class="btn btn-ghost" data-reveal><Icon name="instagram" size={20} />{site.instagramHandle}</a>
+      </div>
+      <div class="hscroll items-start gap-5 rail lg:w-max lg:overflow-visible" data-hpin-track tabindex="0" aria-label="Boutique photographs, scroll sideways">
+        {gallery.map((g) => (
+          <div class={`arch-full shrink-0 overflow-hidden bg-rose ${g.cls}`}>
+            <Photo photo={g.photo} sizes="(min-width:1024px) 32vw, 20rem" />
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- ===== Visit ===== -->
-  <section class="wrap section pt-0">
+  <section class="wrap section">
     <VisitCard />
   </section>
 </Base>
+
+<style>
+  .slide { opacity: 0; transition: opacity 1.6s ease; }
+  .slide.is-active { opacity: 1; }
+
+  /* Step inside: an arch that opens into the full screen. --p goes 0 → 1 */
+  .step-inside { --p: 0; }
+  .step-photo {
+    --q: clamp(0, calc(var(--p) * 1.6), 1);
+    --k: calc(1 - var(--q));
+    clip-path: inset(calc(var(--k) * 14%) calc(var(--k) * 30%) calc(var(--k) * 8%) round calc(var(--k) * 40vw) calc(var(--k) * 40vw) calc(var(--k) * 1.5rem) calc(var(--k) * 1.5rem));
+  }
+  .step-photo :global(img) { transform: scale(calc(1 + var(--k) * .18)); }
+  .step-text { --t: clamp(0, calc(var(--p) * 3 - 1.2), 1); opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 30px)); }
+  @media (max-width: 767px) {
+    .step-photo { clip-path: inset(calc(var(--k) * 16%) calc(var(--k) * 12%) calc(var(--k) * 10%) round calc(var(--k) * 50vw) calc(var(--k) * 50vw) calc(var(--k) * 1.25rem) calc(var(--k) * 1.25rem)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step-inside { height: auto; }
+    .step-inside > div { position: relative; }
+    .step-photo { clip-path: none; }
+    .step-photo :global(img) { transform: none; }
+    .step-text { opacity: 1; transform: none; }
+  }
+
+  /* Steps: each connecting line fills in turn as you scroll */
+  .steps { --p: 0; }
+  .steps-fill { transform: scaleY(clamp(0, calc(var(--p) * 3 - var(--s)), 1)); }
+
+  @media (max-width: 1023px) {
+    .hpin [data-hpin-track] { transform: none !important; }
+  }
+</style>

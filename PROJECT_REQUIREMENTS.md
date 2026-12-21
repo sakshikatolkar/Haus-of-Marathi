@@ -26,7 +26,7 @@ This summarises the agreed brief for the Haus of Marathi website and tracks what
 ## Still needed
 
 - WhatsApp Business number, phone numbers and business email. Add these in `src/data/site.ts`.
-- Real categories, pieces, photographs, prices and sizes.
+- Real pieces, photographs, prices and sizes.
 - Rental policies: duration, deposit, delivery, cancellation, late return and damage. The FAQ shows these as “being finalised” until they are approved.
 - The founders' story, biographies and photographs.
 - The exact Google Maps pin, once the Google Business Profile exists.
@@ -47,13 +47,22 @@ This summarises the agreed brief for the Haus of Marathi website and tracks what
 | 3. Brand assets and collections | Logo and 12 boutique photos in use. Waiting on product photos and details. |
 | 4. Rental backend (Supabase, email) | Not started |
 | 5. Founders' dashboard | Not started |
-| 6. Testing and SEO | Lighthouse: accessibility, best practices and SEO all 100 (mobile). Home LCP about 0.95 s on throttled mobile. |
+| 6. Testing and SEO | Lighthouse (mobile, home): accessibility, best practices and SEO 100. Home LCP about 2.1 s on throttled mobile (under the 2.5 s target; the word-by-word headline accounts for most of it). |
 | 7. Deployment | Not started. Needs owner's Cloudflare and GitHub accounts. |
+
+### Sections (kept to a minimum)
+
+A piece can be in more than one section, for example a Nauvari saree in both *Nauvari & Baravaari* and *Bridal*.
+
+- **Clothing:** Bridal · Nauvari & Baravaari · Designer sarees · Ready to wear · Lehengas
+- **Jewellery:** Bridal jewellery · Traditional Maharashtrian · Necklace sets · Earrings, bangles & more
+
+There are no occasion pages (removed at the owner's request). The request form still asks “What's the occasion?” so the founders know.
 
 ### What works now
 
-- Homepage, clothing, jewellery, 23 category pages, 10 occasion pages, “new in”, a page for each piece, Rental Bag, How renting works, Our story, Visit us (with map), Questions, and a 404 page.
-- Search, filters (occasion, colour, style), sort and quick look on listing pages. Filters are kept in the page link, so a filtered list can be shared.
+- Homepage, clothing, jewellery, 9 section pages, “new in”, a page for each piece, Rental Bag, How renting works, Our story, Visit us (with map), Questions, and a 404 page.
+- Search, section and colour filters, sort and quick look on listing pages. Filters are kept in the page link, so a filtered list can be shared.
 - Rental Bag with dates and sizes, “Saved for later”, and Complete the Look (add matching jewellery).
 - Request form with validation. It opens WhatsApp with the full request and a reference number, then shows a clear “press Send in WhatsApp” screen. It never claims the request was received.
 - “Open now” status in India time, and today's hours highlighted.

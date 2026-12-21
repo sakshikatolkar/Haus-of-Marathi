@@ -86,6 +86,27 @@ async function prepareLogo() {
 
   await mkdir(path.join(out, 'branding'), { recursive: true });
   await sharp(trimmed).toFile(path.join(out, 'branding/logo-gold.png'));
+
+  // Maroon version for the light pink website: only the gold lettering is
+  // recoloured (keeping its light-and-shade); pearls and stones stay natural.
+  {
+    const { data: d, info: inf } = await sharp(trimmed).raw().toBuffer({ resolveWithObject: true });
+    const ramp = [[50, 10, 22], [94, 22, 44], [132, 52, 74]]; // dark → mid → highlight
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
+      const isGold = r > g && g > b && r - b > 55 && !(r > 150 && g < 90);
+      if (!isGold) continue;
+      const t = Math.min(1, Math.max(0, (0.3 * r + 0.59 * g + 0.11 * b - 70) / 170));
+      const c = t < 0.5 ? mix(ramp[0], ramp[1], t * 2) : mix(ramp[1], ramp[2], (t - 0.5) * 2);
+      d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2];
+      d[i + 3] = Math.min(255, Math.round(d[i + 3] * 1.7));
+    }
+    const maroon = await sharp(d, { raw: { width: inf.width, height: inf.height, channels: 4 } }).png().toBuffer();
+    await sharp(maroon).toFile(path.join(out, 'branding/logo-maroon.png'));
+    await sharp(maroon).resize({ width: 600 }).png({ compressionLevel: 9 }).toFile(path.join(root, 'public/images/branding/logo-maroon.png'));
+  }
   await mkdir(path.join(root, 'public/images/branding'), { recursive: true });
   await sharp(trimmed).resize({ width: 600 }).png({ compressionLevel: 9 }).toFile(path.join(root, 'public/images/branding/logo-gold.png'));
   // Original artwork, used for social sharing previews.

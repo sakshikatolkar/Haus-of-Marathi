@@ -7,56 +7,49 @@ import { addToBag } from '../../lib/bag';
 interface Opt { slug: string; name: string }
 interface Props {
   pieces: CardData[];
-  categories?: Opt[];
-  occasions?: Opt[];
+  /** Section chips to show. A piece shows under every section it belongs to. */
+  sections?: Opt[];
 }
 
 type Sort = 'featured' | 'new' | 'name';
 
-export default function CollectionBrowser({ pieces, categories = [], occasions = [] }: Props) {
+export default function CollectionBrowser({ pieces, sections = [] }: Props) {
   const [q, setQ] = useState('');
-  const [cat, setCat] = useState('');
-  const [occ, setOcc] = useState('');
+  const [sec, setSec] = useState('');
   const [colour, setColour] = useState('');
-  const [style, setStyle] = useState('');
   const [sort, setSort] = useState<Sort>('featured');
   const [peek, setPeek] = useState<CardData | null>(null);
 
   // Remember filters in the link, so a filtered list can be shared.
   useEffect(() => {
     const p = new URLSearchParams(location.search);
-    setQ(p.get('q') ?? ''); setCat(p.get('type') ?? ''); setOcc(p.get('occasion') ?? '');
-    setColour(p.get('colour') ?? ''); setStyle(p.get('style') ?? '');
+    setQ(p.get('q') ?? ''); setSec(p.get('section') ?? ''); setColour(p.get('colour') ?? '');
   }, []);
   useEffect(() => {
     const p = new URLSearchParams();
-    if (q) p.set('q', q); if (cat) p.set('type', cat); if (occ) p.set('occasion', occ);
-    if (colour) p.set('colour', colour); if (style) p.set('style', style);
+    if (q) p.set('q', q); if (sec) p.set('section', sec); if (colour) p.set('colour', colour);
     const s = p.toString();
     history.replaceState(null, '', s ? `?${s}` : location.pathname);
-  }, [q, cat, occ, colour, style]);
+  }, [q, sec, colour]);
 
   const colours = useMemo(() => [...new Set(pieces.map((p) => p.colour))].sort(), [pieces]);
-  const usedCats = categories.filter((c) => pieces.some((p) => p.category === c.slug));
-  const usedOccs = occasions.filter((o) => pieces.some((p) => p.occasions.includes(o.slug)));
+  const usedSecs = sections.filter((c) => pieces.some((p) => p.sections.includes(c.slug)));
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
     const out = pieces.filter(
       (p) =>
-        (!term || `${p.name} ${p.categoryName} ${p.colour} ${p.sku}`.toLowerCase().includes(term)) &&
-        (!cat || p.category === cat) &&
-        (!occ || p.occasions.includes(occ)) &&
-        (!colour || p.colour === colour) &&
-        (!style || p.style === style),
+        (!term || `${p.name} ${p.sectionName} ${p.colour} ${p.sku}`.toLowerCase().includes(term)) &&
+        (!sec || p.sections.includes(sec)) &&
+        (!colour || p.colour === colour),
     );
     if (sort === 'new') out.sort((a, b) => Number(b.isNew) - Number(a.isNew));
     if (sort === 'name') out.sort((a, b) => a.name.localeCompare(b.name));
     return out;
-  }, [pieces, q, cat, occ, colour, style, sort]);
+  }, [pieces, q, sec, colour, sort]);
 
-  const filtersOn = Boolean(q || cat || occ || colour || style);
-  const clear = () => { setQ(''); setCat(''); setOcc(''); setColour(''); setStyle(''); };
+  const filtersOn = Boolean(q || sec || colour);
+  const clear = () => { setQ(''); setSec(''); setColour(''); };
 
   return (
     <div>
@@ -69,19 +62,15 @@ export default function CollectionBrowser({ pieces, categories = [], occasions =
             <input className="input !rounded-full !pl-10" type="search" placeholder="Search by name, colour or code" value={q} onChange={(e) => setQ(e.target.value)} />
           </label>
           <div className="hscroll !pb-0 lg:flex-1">
-            {usedOccs.length > 0 && (
-              <Select label="Occasion" value={occ} onChange={setOcc} options={usedOccs.map((o) => [o.slug, o.name])} />
-            )}
             <Select label="Colour" value={colour} onChange={setColour} options={colours.map((c) => [c, c])} />
-            <Select label="Style" value={style} onChange={setStyle} options={[['traditional', 'Traditional'], ['contemporary', 'Modern']]} />
             <Select label="Sort" value={sort} onChange={(v) => setSort((v || 'featured') as Sort)} options={[['featured', 'Our picks'], ['new', 'Newest first'], ['name', 'Name A–Z']]} noAll />
           </div>
         </div>
-        {usedCats.length > 1 && (
-          <div className="hscroll mt-3 !pb-0" role="group" aria-label="Type">
-            <button type="button" className="chip" aria-pressed={!cat} onClick={() => setCat('')}>All</button>
-            {usedCats.map((c) => (
-              <button key={c.slug} type="button" className="chip" aria-pressed={cat === c.slug} onClick={() => setCat(cat === c.slug ? '' : c.slug)}>
+        {usedSecs.length > 1 && (
+          <div className="hscroll mt-3 !pb-0" role="group" aria-label="Section">
+            <button type="button" className="chip" aria-pressed={!sec} onClick={() => setSec('')}>All</button>
+            {usedSecs.map((c) => (
+              <button key={c.slug} type="button" className="chip" aria-pressed={sec === c.slug} onClick={() => setSec(sec === c.slug ? '' : c.slug)}>
                 {c.name}
               </button>
             ))}
@@ -147,12 +136,12 @@ function QuickLook({ piece, onClose }: { piece: CardData; onClose: () => void })
       aria-label={`Quick look: ${piece.name}`}
     >
       <div className="grid md:grid-cols-2">
-        <div className="aspect-[4/5] max-h-[50vh] md:max-h-none"><PiecePlaceholder category={piece.category} colour={piece.colour} /></div>
+        <div className="aspect-[4/5] max-h-[50vh] md:max-h-none"><PiecePlaceholder kind={piece.kind} colour={piece.colour} /></div>
         <div className="flex flex-col p-6 sm:p-8">
           <button type="button" onClick={() => ref.current?.close()} className="btn btn-ghost -mr-3 -mt-3 self-end" aria-label="Close">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
-          <p className="text-muted">{piece.categoryName}</p>
+          <p className="text-muted">{piece.sectionName}</p>
           <h2 className="font-display text-4xl">{piece.name}</h2>
           <p className="mt-2 text-lg">{piece.price == null ? 'Price on request' : `₹${piece.price.toLocaleString('en-IN')} rent`}</p>
           <p className="text-sm text-muted">Code {piece.sku}</p>
@@ -171,7 +160,7 @@ function QuickLook({ piece, onClose }: { piece: CardData; onClose: () => void })
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => { addToBag({ id: piece.id, slug: piece.slug, sku: piece.sku, name: piece.name, categoryName: piece.categoryName, price: piece.price, size }); setAdded(true); }}
+              onClick={() => { addToBag({ id: piece.id, slug: piece.slug, sku: piece.sku, name: piece.name, categoryName: piece.sectionName, price: piece.price, size }); setAdded(true); }}
             >
               {added ? 'Added to your rental bag ✓' : 'Add to rental bag'}
             </button>

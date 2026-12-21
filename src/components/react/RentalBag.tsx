@@ -5,7 +5,7 @@ import type { CardData } from '../../data/catalog';
 
 interface Props {
   catalog: CardData[];
-  occasions: { slug: string; name: string }[];
+  occasions: string[];
   boutique: string;
   whatsapp: string;
   phone?: string;
@@ -69,7 +69,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
       return;
     }
     const ref = makeRef();
-    const occ = occasions.find((o) => o.slug === form.occasion)?.name;
+    const occ = form.occasion;
     const lines = [
       `Hello ${boutique}! I'd like to request a rental.`,
       ``,
@@ -163,7 +163,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
               return (
                 <li key={i.id} className="flex gap-4 py-5">
                   <a href={`/rent/${i.slug}`} className="w-20 shrink-0 overflow-hidden rounded-t-full rounded-b-lg sm:w-24">
-                    <div className="aspect-[4/5]"><PiecePlaceholder category={c?.category ?? ''} colour={c?.colour ?? ''} label={i.name} /></div>
+                    <div className="aspect-[4/5]"><PiecePlaceholder kind={c?.kind ?? ''} colour={c?.colour ?? ''} label={i.name} /></div>
                   </a>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <p className="text-sm text-muted">{i.categoryName}</p>
@@ -189,11 +189,11 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
             <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {saved.map((p) => (
                 <li key={p.id} className="text-center">
-                  <a href={`/rent/${p.slug}`} className="block overflow-hidden rounded-t-full rounded-b-lg"><div className="aspect-[4/5]"><PiecePlaceholder category={p.category} colour={p.colour} label={p.name} /></div></a>
+                  <a href={`/rent/${p.slug}`} className="block overflow-hidden rounded-t-full rounded-b-lg"><div className="aspect-[4/5]"><PiecePlaceholder kind={p.kind} colour={p.colour} label={p.name} /></div></a>
                   <p className="mt-2 font-display text-lg font-semibold leading-tight">{p.name}</p>
                   <div className="flex justify-center gap-1">
                     {!bag.items.some((i) => i.id === p.id) && (
-                      <button type="button" className="btn btn-ghost !min-h-10 text-sm" onClick={() => addToBag({ id: p.id, slug: p.slug, sku: p.sku, name: p.name, categoryName: p.categoryName, price: p.price, size: p.sizes.length === 1 ? p.sizes[0] : '' })}>Add to bag</button>
+                      <button type="button" className="btn btn-ghost !min-h-10 text-sm" onClick={() => addToBag({ id: p.id, slug: p.slug, sku: p.sku, name: p.name, categoryName: p.sectionName, price: p.price, size: p.sizes.length === 1 ? p.sizes[0] : '' })}>Add to bag</button>
                     )}
                     <button type="button" className="btn btn-ghost !min-h-10 text-sm text-muted" onClick={() => toggleSaved(p.id)} aria-label={`Remove ${p.name} from saved`}>Remove</button>
                   </div>
@@ -237,7 +237,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
           <Field id="req-occasion" label="Occasion (optional)">
             <select id="req-occasion" className="input" value={form.occasion} onChange={(e) => set('occasion', e.target.value)}>
               <option value="">Choose…</option>
-              {occasions.map((o) => <option key={o.slug} value={o.slug}>{o.name}</option>)}
+              {occasions.map((o) => <option key={o} value={o}>{o}</option>)}
             </select>
           </Field>
           <fieldset>
