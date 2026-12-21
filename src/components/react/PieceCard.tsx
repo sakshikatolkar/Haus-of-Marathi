@@ -2,10 +2,10 @@ import type { CardData } from '../../data/catalog';
 import PiecePlaceholder from './PiecePlaceholder';
 import SaveButton from './SaveButton';
 
-const priceText = (p: number | null) => (p == null ? 'Price on request' : `₹${p.toLocaleString('en-IN')} rent`);
+const priceText = (p: number | null, sale: boolean) => (p == null ? 'Price on request' : `₹${p.toLocaleString('en-IN')}${sale ? '' : ' rent'}`);
 
 export default function PieceCard({ piece, onQuickView, interactive = false }: { piece: CardData; onQuickView?: (p: CardData) => void; interactive?: boolean }) {
-  const href = `/rent/${piece.slug}`;
+  const href = `/${piece.forSale ? 'buy' : 'rent'}/${piece.slug}`;
   return (
     <article className="group relative">
       <a href={href} className="zoom-on-hover block overflow-hidden rounded-t-[999px] rounded-b-2xl bg-petal" aria-label={piece.name}>
@@ -15,6 +15,7 @@ export default function PieceCard({ piece, onQuickView, interactive = false }: {
       </a>
       <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-between px-3">
         <span className="flex flex-wrap gap-1">
+          {piece.forSale && <span className="rounded-full bg-berry-deep px-2.5 py-0.5 text-[0.75rem] font-medium text-white">For sale</span>}
           {piece.isNew && <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[0.75rem] font-medium text-berry-deep">New</span>}
         </span>
         {interactive && (
@@ -29,7 +30,7 @@ export default function PieceCard({ piece, onQuickView, interactive = false }: {
           <h3 className="font-display text-[1.35rem] font-semibold leading-tight">
             <a href={href} className="hover:text-berry-deep">{piece.name}</a>
           </h3>
-          <p className="mt-0.5 text-[0.95rem] text-ink">{priceText(piece.price)}</p>
+          <p className="mt-0.5 text-[0.95rem] text-ink">{priceText(piece.price, piece.forSale)}</p>
           {piece.sample && <span className="tag-sample mt-1.5">Sample listing</span>}
         </div>
         {interactive && onQuickView && (

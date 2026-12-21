@@ -8,9 +8,11 @@ import PieceCard from '../components/react/PieceCard';
 import PiecePlaceholder from '../components/react/PiecePlaceholder';
 import VisitCard from '../components/VisitCard.astro';
 import { site } from '../data/site';
-import { pieces, sections, departments, piecePath, cardData, getPiece, kindOf } from '../data/catalog';
+import { sections, departments, piecePath, sectionPath, cardData, getPiece, getSection, kindOf, mostRented, piecesIn } from '../data/catalog';
 
-const newIn = pieces.filter((p) => p.featured || p.isNew).slice(0, 8).map(cardData);
+const popular = mostRented().slice(0, 8).map(cardData);
+const saleSection = getSection('for-sale')!;
+const saleCount = piecesIn({ section: 'for-sale' }).length;
 const lookMain = getPiece('c1')!;
 const lookItems = lookMain.goesWith.map((id) => getPiece(id)).filter((p) => p != null);
 
@@ -41,21 +43,21 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
 <Base>
   <!-- ===== Hero: flowing silk, rotating arch ===== -->
   <section class="px-2 pt-2 sm:px-3 sm:pt-3">
-    <div class="frame relative lg:min-h-[calc(100svh-8.5rem)]" data-silk-host>
+    <div class="frame relative lg:min-h-[calc(100svh-9.25rem)]" data-silk-host>
       <SilkCanvas />
-      <div class="wrap relative grid items-center gap-12 pb-14 pt-10 sm:pt-14 lg:min-h-[calc(100svh-11rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-4 lg:py-10">
+      <div class="wrap relative grid items-center gap-12 pb-14 pt-10 sm:pt-14 lg:min-h-[calc(100svh-11.75rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-4 lg:py-10">
         <div class="relative z-10">
-          <p class="eyebrow" data-reveal>Designer clothing &amp; jewellery on rent · Amravati</p>
+          <p class="eyebrow" data-reveal>Designer clothing &amp; accessories on rent · Amravati</p>
           <h1 class="h-hero mt-4 text-berry-deep" data-split>
             Wear the extraordinary.
             <em class="block font-medium text-ink/85">Celebrate your heritage.</em>
           </h1>
           <p class="lede mt-6" data-reveal style="--d:.35s">
-            Nauvari and Paithani sarees, lehengas and traditional Maharashtrian jewellery — beautifully chosen, and yours to rent for every celebration.
+            Nauvari and Paithani sarees, lehengas, blouses, shela and traditional jewellery — beautifully chosen, and yours to rent for every celebration.
           </p>
           <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--d:.45s">
             <a href="/clothing" class="btn btn-primary">Browse clothing <Icon name="arrow" size={18} /></a>
-            <a href="/jewellery" class="btn btn-soft !bg-white/75">Browse jewellery</a>
+            <a href="/accessories" class="btn btn-soft !bg-white/75">Browse accessories</a>
           </div>
         </div>
 
@@ -127,8 +129,8 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
     </div>
   </section>
 
-  <!-- ===== Clothing, then Jewellery ===== -->
-  {(['clothing', 'jewellery'] as const).map((d) => (
+  <!-- ===== Clothing, then Accessories ===== -->
+  {(['clothing', 'accessories'] as const).map((d) => (
     <section class="wrap section" aria-labelledby={`${d}-title`}>
       <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -142,22 +144,40 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
     </section>
   ))}
 
-  <!-- ===== New in: drag rail on the lotus wall ===== -->
-  <section class="lotus-wall-soft section overflow-hidden" aria-labelledby="new-title">
+  <!-- ===== Most rented: drag rail on the lotus wall ===== -->
+  <section class="lotus-wall-soft section overflow-hidden" aria-labelledby="popular-title">
     <div class="wrap mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="eyebrow" data-reveal>New in the boutique</p>
-        <h2 id="new-title" class="h-section mt-2" data-split>Fresh arrivals</h2>
+        <p class="flex items-center gap-3" data-reveal><span class="marathi text-xl text-berry">सर्वांच्या पसंतीचे</span><span class="eyebrow">Loved by our customers</span></p>
+        <h2 id="popular-title" class="h-section mt-2" data-split>Most rented</h2>
         <p class="mt-3 text-sm text-muted" data-reveal>Sample listings for now — real pieces and photographs coming soon.</p>
       </div>
-      <a href="/new" class="btn btn-ghost bg-white/60" data-reveal>See everything new <Icon name="arrow" size={18} /></a>
+      <a href="/clothing" class="btn btn-ghost bg-white/60" data-reveal>See all clothing <Icon name="arrow" size={18} /></a>
     </div>
-    <div class="hscroll gap-5 rail" data-drag data-cursor="Drag" tabindex="0" aria-label="New pieces, scroll sideways">
-      {newIn.map((p, i) => (
-        <div class="w-[68vw] max-w-[18rem] shrink-0 rounded-[1.5rem] bg-white/70 p-3 backdrop-blur-sm" data-reveal style={`--d:${Math.min(i, 4) * 0.08}s`}>
+    <div class="hscroll gap-5 rail" data-drag data-cursor="Drag" tabindex="0" aria-label="Most rented pieces, scroll sideways">
+      {popular.map((p, i) => (
+        <div class="relative w-[68vw] max-w-[18rem] shrink-0 rounded-[1.5rem] bg-white/70 p-3 backdrop-blur-sm" data-reveal style={`--d:${Math.min(i, 4) * 0.08}s`}>
+          <span aria-hidden="true" class="pointer-events-none absolute -top-5 right-4 z-10 font-display text-[3.2rem] italic leading-none text-berry-deep/80 [text-shadow:0_2px_0_#fff]">{String(i + 1).padStart(2, '0')}</span>
           <PieceCard piece={p} />
         </div>
       ))}
+    </div>
+  </section>
+
+  <!-- ===== A few sarees for sale ===== -->
+  <section class="px-2 pt-[clamp(4rem,8vw,7rem)] sm:px-3" aria-labelledby="sale-title">
+    <div class="frame bg-petal">
+      <div class="wrap grid items-center gap-10 py-12 md:grid-cols-[1fr_1.3fr] md:py-16 [&>*]:min-w-0">
+        <div class="arch-full mx-auto aspect-[4/4.4] w-full max-w-sm bg-rose" data-reveal="arch">
+          <Photo photo={saleSection.photo} focus={saleSection.focus} sizes="(min-width:768px) 24rem, 80vw" />
+        </div>
+        <div>
+          <p class="flex items-center gap-3" data-reveal><span class="marathi text-xl text-berry">{saleSection.marathi}</span><span class="eyebrow">Also for sale</span></p>
+          <h2 id="sale-title" class="h-section mt-2" data-split>A few sarees, yours to keep</h2>
+          <p class="lede mt-4" data-reveal>We are mainly a rental boutique, but some of our sarees are for sale too. See them here, then ask us on WhatsApp or come and see them in person.</p>
+          <a href={sectionPath(saleSection)} class="btn btn-primary mt-8" data-reveal>See sarees for sale{saleCount ? ` (${saleCount})` : ''} <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -173,9 +193,9 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
     </div>
     <div>
       <p class="eyebrow" data-reveal>Complete the look</p>
-      <h2 class="h-section mt-2" data-split>Your outfit, with the jewellery that goes with it</h2>
+      <h2 class="h-section mt-2" data-split>Your outfit, with the accessories that go with it</h2>
       <p class="lede mt-5" data-reveal>
-        Every outfit shows the pieces that match it — nath, thushi, bangles and more. Rent them all together in one simple request.
+        Every outfit shows the pieces that match it — nath, thushi, bangles, kamarbandh and more. Rent them all together in one simple request.
       </p>
       <div class="mt-8 flex items-center gap-2 overflow-x-auto pb-2 sm:gap-3" data-reveal aria-label="Example look">
         <a href={piecePath(lookMain)} class="w-28 shrink-0 sm:w-32">
@@ -227,7 +247,7 @@ const marqueeWords = sections.map((s) => ({ name: s.name, marathi: s.marathi }))
 
   <!-- ===== Inside the boutique: sideways gallery ===== -->
   <section class="hpin relative mt-[clamp(4rem,8vw,7rem)]" data-hpin aria-labelledby="gallery-title">
-    <div class="lg:sticky lg:top-[6rem] lg:flex lg:h-[calc(100svh-6rem)] lg:flex-col lg:justify-center lg:overflow-hidden">
+    <div class="lg:sticky lg:top-[6.75rem] lg:flex lg:h-[calc(100svh-6.75rem)] lg:flex-col lg:justify-center lg:overflow-hidden">
       <div class="wrap mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="eyebrow" data-reveal>Inside the boutique</p>

@@ -4,7 +4,7 @@ import PieceCard from './PieceCard';
 import PiecePlaceholder from './PiecePlaceholder';
 import { addToBag } from '../../lib/bag';
 
-interface Opt { slug: string; name: string }
+interface Opt { slug: string; name: string; marathi?: string }
 interface Props {
   pieces: CardData[];
   /** Section chips to show. A piece shows under every section it belongs to. */
@@ -54,7 +54,7 @@ export default function CollectionBrowser({ pieces, sections = [] }: Props) {
   return (
     <div>
       {/* Search + filters */}
-      <div className="sticky top-[4.75rem] z-30 -mx-[clamp(1.1rem,4vw,2.5rem)] mb-8 border-y border-line bg-blush/90 px-[clamp(1.1rem,4vw,2.5rem)] py-3 backdrop-blur-md lg:top-[6rem]">
+      <div className="sticky top-[5.25rem] lg:top-[6.75rem] z-30 -mx-[clamp(1.1rem,4vw,2.5rem)] mb-8 border-y border-line bg-blush/90 px-[clamp(1.1rem,4vw,2.5rem)] py-3 backdrop-blur-md lg:top-[6rem]">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <label className="relative flex-1 lg:max-w-xs">
             <span className="sr-only">Search pieces</span>
@@ -71,7 +71,7 @@ export default function CollectionBrowser({ pieces, sections = [] }: Props) {
             <button type="button" className="chip" aria-pressed={!sec} onClick={() => setSec('')}>All</button>
             {usedSecs.map((c) => (
               <button key={c.slug} type="button" className="chip" aria-pressed={sec === c.slug} onClick={() => setSec(sec === c.slug ? '' : c.slug)}>
-                {c.name}
+                {c.name}{c.marathi && <span className="marathi text-[0.85em] text-berry">{c.marathi}</span>}
               </button>
             ))}
           </div>
@@ -143,7 +143,8 @@ function QuickLook({ piece, onClose }: { piece: CardData; onClose: () => void })
           </button>
           <p className="text-muted">{piece.sectionName}</p>
           <h2 className="font-display text-4xl">{piece.name}</h2>
-          <p className="mt-2 text-lg">{piece.price == null ? 'Price on request' : `₹${piece.price.toLocaleString('en-IN')} rent`}</p>
+          <p className="mt-2 text-lg">{piece.price == null ? 'Price on request' : `₹${piece.price.toLocaleString('en-IN')}${piece.forSale ? '' : ' rent'}`}</p>
+          {piece.forSale && <p className="mt-1 text-sm font-medium text-berry-deep">For sale — not for rent</p>}
           <p className="text-sm text-muted">Code {piece.sku}</p>
           {piece.sample && <span className="tag-sample mt-2 self-start">Sample listing</span>}
           {piece.sizes.length > 1 && (
@@ -156,6 +157,11 @@ function QuickLook({ piece, onClose }: { piece: CardData; onClose: () => void })
               </div>
             </fieldset>
           )}
+          {piece.forSale ? (
+          <div className="mt-auto flex flex-col gap-2 pt-6">
+            <a className="btn btn-primary" href={`/buy/${piece.slug}`}>See details &amp; ask to buy</a>
+          </div>
+          ) : (
           <div className="mt-auto flex flex-col gap-2 pt-6">
             <button
               type="button"
@@ -166,6 +172,7 @@ function QuickLook({ piece, onClose }: { piece: CardData; onClose: () => void })
             </button>
             {added ? <a className="btn btn-soft" href="/bag">View rental bag</a> : <a className="btn btn-soft" href={`/rent/${piece.slug}`}>See full details</a>}
           </div>
+          )}
         </div>
       </div>
     </dialog>

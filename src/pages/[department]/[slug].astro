@@ -1,5 +1,5 @@
 ---
-/** One page per section, e.g. /clothing/nauvari-baravaari or /jewellery/traditional */
+/** One page per section, e.g. /clothing/nauvari-baravaari or /accessories/bangles */
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import EmptyCollection from '../../components/EmptyCollection.astro';
@@ -17,13 +17,13 @@ const siblings = sectionsOf(section.department);
 const crumbs = [{ name: d.name, path: d.path }, { name: section.name, path: sectionPath(section) }];
 ---
 <Base
-  title={`${section.name} on Rent in Amravati`}
-  description={`${section.intro} Rent ${section.name.toLowerCase()} for weddings, festivals and celebrations at Haus of Marathi, Amravati.`}
+  title={section.forSale ? `${section.name} in Amravati` : `${section.name} on Rent in Amravati`}
+  description={section.forSale ? `${section.intro} Haus of Marathi, Amravati.` : `${section.intro} Rent ${section.name.toLowerCase()} for weddings, festivals and celebrations at Haus of Marathi, Amravati.`}
   breadcrumbs={crumbs}
 >
   <PageIntro title={section.name} marathi={section.marathi} eyebrow={d.name} intro={section.intro} photo={section.photo} focus={section.focus} crumbs={crumbs}>
     <div class="hscroll mt-8 !pb-0" aria-label={`More ${d.name.toLowerCase()}`}>
-      {siblings.map((c) => <a class="chip" href={sectionPath(c)} aria-current={c.slug === section.slug ? 'page' : undefined}>{c.name}</a>)}
+      {siblings.map((c) => <a class="chip" href={sectionPath(c)} aria-current={c.slug === section.slug ? 'page' : undefined}>{c.name} <span class="marathi text-[0.85em] text-berry">{c.marathi}</span></a>)}
     </div>
   </PageIntro>
 

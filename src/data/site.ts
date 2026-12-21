@@ -50,7 +50,10 @@ export const site = {
   /** TODO: Business email. */
   email: '',
 
-  founders: ['Mrs. Sampada Katolkar', 'Ms. Renuka Lodam'],
+  /** Order used at the start of pages (homepage, page descriptions). */
+  founders: ['Ms. Renuka Lodam', 'Mrs. Sampada Katolkar'],
+  /** Reversed order, used in the closing "about" parts (founders section and footer). */
+  foundersClosing: ['Mrs. Sampada Katolkar', 'Ms. Renuka Lodam'],
 } as const;
 
 export const fullAddress = [

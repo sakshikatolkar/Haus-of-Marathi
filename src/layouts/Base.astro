@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { title, description = site.description, image = '/images/branding/share-card.jpg', schema = [], breadcrumbs, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Designer Clothing & Jewellery Rentals`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Designer Clothing & Accessories Rentals`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const imageUrl = new URL(image, Astro.site ?? site.url).href;
 

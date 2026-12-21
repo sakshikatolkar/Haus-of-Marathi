@@ -1,24 +1,26 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import SilkCanvas from './SilkCanvas.astro';
 import { site, hoursSummary, fullAddress } from '../data/site';
 import { departments } from '../data/catalog';
 import { whatsappLink, telLink } from '../lib/contact';
 
 const cols = [
-  { title: 'Rent', links: [[departments.clothing.name, '/clothing'], [departments.jewellery.name, '/jewellery'], ['New in', '/new']] },
+  { title: 'Shop', links: [['Home', '/'], [departments.clothing.name, '/clothing'], [departments.accessories.name, '/accessories'], ['Sarees for sale', '/clothing/for-sale']] },
   { title: 'Help', links: [['How renting works', '/how-renting-works'], ['Questions', '/faq'], ['Rental bag', '/bag']] },
   { title: 'Haus of Marathi', links: [['Our story', '/about'], ['Visit us', '/visit'], ['Instagram', site.instagram]] },
 ];
 ---
-<footer class="relative mt-auto overflow-hidden bg-petal">
-  <div class="h-4 w-full" aria-hidden="true" style="background: radial-gradient(circle at 18px 0, var(--color-blush) 15px, transparent 16px) 0 0 / 36px 16px repeat-x;"></div>
-  <div class="wrap grid gap-12 pb-10 pt-14 lg:grid-cols-[1.2fr_2fr]">
+<footer class="relative mt-auto overflow-hidden bg-petal" data-silk-host>
+  <SilkCanvas />
+  <div class="relative h-4 w-full" aria-hidden="true" style="background: radial-gradient(circle at 18px 0, var(--color-blush) 15px, transparent 16px) 0 0 / 36px 16px repeat-x;"></div>
+  <div class="relative wrap grid gap-12 pb-10 pt-14 lg:grid-cols-[1.2fr_2fr]">
     <div>
       <Logo width={170} class="h-auto w-[150px]" />
       <p class="mt-5 max-w-sm text-muted">
         <span class="marathi text-berry">हौस</span> — in Marathi, a heartfelt love for something.
-        Ours is for beautiful clothes, fine jewellery and the celebrations they're made for.
+        Ours is for beautiful clothes, jewellery and the celebrations they're made for.
       </p>
       <div class="mt-6 flex flex-wrap gap-2">
         <a class="btn btn-soft" href={whatsappLink(`Hello ${site.name}! I'd like to know more about renting an outfit.`)} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />WhatsApp</a>
@@ -47,10 +49,10 @@ const cols = [
       </div>
     </div>
   </div>
-  <div class="border-t border-rose-mid/50">
+  <div class="relative border-t border-rose-mid/50 bg-white/35 backdrop-blur-[2px]">
     <div class="wrap flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
       <p>© {new Date().getFullYear()} {site.name}, Amravati. All rights reserved.</p>
-      <p>Founded by {site.founders.join(' & ')}</p>
+      <p>Founded by {site.foundersClosing.join(' & ')}</p>
     </div>
   </div>
 </footer>

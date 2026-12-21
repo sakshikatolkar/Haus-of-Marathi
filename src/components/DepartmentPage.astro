@@ -1,5 +1,5 @@
 ---
-/** Shared page for /clothing and /jewellery. */
+/** Shared page for /clothing and /accessories. */
 import Base from '../layouts/Base.astro';
 import PageIntro from './PageIntro.astro';
 import SectionPanels from './SectionPanels.astro';
@@ -11,10 +11,10 @@ interface Props { department: Department; photo: PhotoKey; focus?: string; seoTi
 const { department, photo, focus, seoTitle, seoDescription } = Astro.props;
 const d = departments[department];
 const list = piecesIn({ department }).map(cardData);
-const secs = sectionsOf(department).map((c) => ({ slug: c.slug, name: c.name }));
+const secs = sectionsOf(department).map((c) => ({ slug: c.slug, name: c.name, marathi: c.marathi }));
 ---
 <Base title={seoTitle} description={seoDescription} breadcrumbs={[{ name: d.name, path: d.path }]}>
-  <PageIntro title={d.name} marathi={d.marathi} eyebrow="On rent" intro={d.intro} photo={photo} focus={focus} crumbs={[{ name: d.name, path: d.path }]} />
+  <PageIntro title={d.name} marathi={d.marathi} eyebrow={department === 'clothing' ? 'On rent · a few for sale' : 'On rent'} intro={d.intro} photo={photo} focus={focus} crumbs={[{ name: d.name, path: d.path }]} />
 
   <section class="wrap pb-6 pt-6" aria-labelledby="sections-title">
     <h2 id="sections-title" class="sr-only">Sections</h2>

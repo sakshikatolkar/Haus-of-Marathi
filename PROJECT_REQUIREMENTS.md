@@ -54,16 +54,24 @@ This summarises the agreed brief for the Haus of Marathi website and tracks what
 
 A piece can be in more than one section, for example a Nauvari saree in both *Nauvari & Baravaari* and *Bridal*.
 
-- **Clothing:** Bridal · Nauvari & Baravaari · Designer sarees · Ready to wear · Lehengas
-- **Jewellery:** Bridal jewellery · Traditional Maharashtrian · Necklace sets · Earrings, bangles & more
+Every section has an English and a Marathi name, shown together everywhere.
+
+- **Clothing (कपडे):** Bridal · Nauvari & Baravaari · Designer sarees · Ready to wear · Lehengas · Designer blouses · Shela · Sarees for sale
+- **Accessories (दागिने व ॲक्सेसरीज):** Necklace sets · Earrings & nath · Bangles · Rings · Hair accessories · Waistbands (Kamarbandh)
+
+**Sarees for sale:** the boutique is mainly for rent, but a few sarees are sold. A piece with `forSale: true` gets a `/buy/...` page with an "Ask to buy on WhatsApp" button. It never goes in the Rental Bag and is always labelled "For sale".
+
+**Most rented:** the homepage shows pieces with a `mostRented` position. The current order is a placeholder until real rental numbers exist.
+
+**Founders' names:** Ms. Renuka Lodam first at the start of pages (`site.founders`), Mrs. Sampada Katolkar first in the closing founders section and footer (`site.foundersClosing`).
 
 There are no occasion pages (removed at the owner's request). The request form still asks “What's the occasion?” so the founders know.
 
 ### What works now
 
-- Homepage, clothing, jewellery, 9 section pages, “new in”, a page for each piece, Rental Bag, How renting works, Our story, Visit us (with map), Questions, and a 404 page.
+- Homepage, clothing, accessories, 14 section pages, “new in”, a page for each piece (rent or buy), Rental Bag, How renting works, Our story, Visit us (with map), Questions, and a 404 page.
 - Search, section and colour filters, sort and quick look on listing pages. Filters are kept in the page link, so a filtered list can be shared.
-- Rental Bag with dates and sizes, “Saved for later”, and Complete the Look (add matching jewellery).
+- Rental Bag with dates and sizes, “Saved for later”, and Complete the Look (add matching accessories).
 - Request form with validation. It opens WhatsApp with the full request and a reference number, then shows a clear “press Send in WhatsApp” screen. It never claims the request was received.
 - “Open now” status in India time, and today's hours highlighted.
 - SEO: page titles, descriptions, canonical links, Open Graph, sitemap, robots.txt, and ClothingStore, WebSite and BreadcrumbList structured data. Sample pieces are marked `noindex` and left out of the sitemap.

@@ -10,7 +10,7 @@ import { pieces, getSection, getPiece, departments, sectionPath, piecePath, pric
 import { site } from '../../data/site';
 
 export function getStaticPaths() {
-  return pieces.map((p) => ({ params: { slug: p.slug }, props: { piece: p } }));
+  return pieces.filter((p) => !p.forSale).map((p) => ({ params: { slug: p.slug }, props: { piece: p } }));
 }
 const { piece } = Astro.props as { piece: Piece };
 const found = piece.sections.map(getSection).filter((s): s is Section => Boolean(s));
@@ -18,7 +18,7 @@ const cat = found[0];
 const dept = departments[piece.department];
 const matches = piece.goesWith.map(getPiece).filter((p): p is Piece => Boolean(p));
 const related = pieces
-  .filter((p) => p.id !== piece.id && p.department === piece.department && !piece.goesWith.includes(p.id))
+  .filter((p) => p.id !== piece.id && !p.forSale && p.department === piece.department && !piece.goesWith.includes(p.id))
   .sort((a, b) => Number(b.sections.some((x) => piece.sections.includes(x))) - Number(a.sections.some((x) => piece.sections.includes(x))))
   .slice(0, 4);
 const pageUrl = new URL(piecePath(piece), site.url).href;

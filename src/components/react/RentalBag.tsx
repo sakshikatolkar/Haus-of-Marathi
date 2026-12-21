@@ -152,7 +152,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
             <p className="mt-2 text-muted">Browse our collections and add the pieces you love.</p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <a className="btn btn-primary" href="/clothing">Browse clothing</a>
-              <a className="btn btn-soft" href="/jewellery">Browse jewellery</a>
+              <a className="btn btn-soft" href="/accessories">Browse accessories</a>
             </div>
             {errors.items && <p className="error-text mt-4" role="alert">{errors.items}</p>}
           </div>

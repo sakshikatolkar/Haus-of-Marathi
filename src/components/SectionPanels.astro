@@ -7,8 +7,10 @@ import { sectionsOf, sectionPath, piecesIn, type Department } from '../data/cata
 interface Props { department: Department }
 const { department } = Astro.props;
 const list = sectionsOf(department);
+const many = list.length > 5;
+const cols = many ? Math.ceil(list.length / 2) : list.length;
 ---
-<div class="panels" data-cursor="View">
+<div class={`panels ${many ? 'is-many' : ''}`} style={`--cols:${cols}`} data-cursor="View">
   {list.map((s) => {
     const n = piecesIn({ section: s.slug }).length;
     return (
@@ -17,8 +19,9 @@ const list = sectionsOf(department);
           <Photo photo={s.photo} focus={s.focus} sizes="(min-width: 1024px) 40vw, 72vw" />
         </div>
         <div class="panel-text">
-          {s.marathi && <p class="marathi text-lg text-white/85">{s.marathi}</p>}
+          <p class="marathi text-lg text-white/90">{s.marathi}</p>
           <h3 class="font-display text-[clamp(1.5rem,2.2vw,2.1rem)] leading-[1.05] !text-white [text-shadow:0_2px_18px_rgb(58_20_34/.45)]">{s.name}</h3>
+          {s.forSale && <p class="mt-2 inline-block rounded-full bg-white/90 px-2.5 py-0.5 text-[0.75rem] font-medium text-berry-deep">For sale</p>}
           <p class="panel-more mt-2">{n ? `${n} ${n === 1 ? 'piece' : 'pieces'}` : 'Coming soon'} · Explore <Icon name="arrow" size={16} /></p>
         </div>
       </a>

@@ -14,7 +14,7 @@ export default defineConfig({
     react(),
     sitemap({
       // Keep private pages and sample (placeholder) listings out of Google.
-      filter: (page) => !/\/(bag|404)$/.test(page) && !/\/rent\/sample-/.test(page),
+      filter: (page) => !/\/(bag|404)$/.test(page) && !/\/(rent|buy)\/sample-/.test(page),
     }),
   ],
   vite: {

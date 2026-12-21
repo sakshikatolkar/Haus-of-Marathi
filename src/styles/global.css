@@ -33,7 +33,7 @@
 @view-transition { navigation: auto; }
 
 @layer base {
-  html { background: var(--color-blush); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html { background: var(--color-blush); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 7.25rem; }
   body {
     background: transparent;
     color: var(--color-ink);
@@ -190,7 +190,7 @@ body::after {
 
   .plus-row { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; letter-spacing: .02em; color: var(--color-muted); }
 
-  /* Expanding panels (Clothing / Jewellery sections) */
+  /* Expanding panels (Clothing / Accessories sections) */
   .panels { display: flex; gap: .9rem; height: clamp(26rem, 62vh, 40rem); }
   .panel { position: relative; flex: 1 1 0; min-width: 0; border-radius: 999px 999px 1.25rem 1.25rem; overflow: hidden; transition: flex-grow .8s var(--ease-silk); }
   .panels:hover .panel, .panels:focus-within .panel { flex-grow: .8; }
@@ -198,6 +198,11 @@ body::after {
   .panel .panel-text { position: absolute; inset: auto 0 0 0; padding: 6rem 1.25rem 1.5rem; color: #fff; background: linear-gradient(to top, rgb(58 20 34 / .82), rgb(58 20 34 / .45) 45%, transparent); }
   .panel .panel-more { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease-silk); }
   .panel:hover .panel-more, .panel:focus-visible .panel-more { opacity: 1; transform: none; }
+  /* Many sections: two rows of arches on tablets and computers */
+  @media (min-width: 768px) {
+    .panels.is-many { flex-wrap: wrap; height: auto; row-gap: 1.1rem; }
+    .panels.is-many .panel { flex-basis: calc(100% / var(--cols) - 1rem); height: clamp(22rem, 52vh, 31rem); }
+  }
   @media (max-width: 767px) {
     .panels { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: .25rem; }
     .panels::-webkit-scrollbar { display: none; }

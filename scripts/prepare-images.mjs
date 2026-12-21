@@ -91,7 +91,7 @@ async function prepareLogo() {
   // recoloured (keeping its light-and-shade); pearls and stones stay natural.
   {
     const { data: d, info: inf } = await sharp(trimmed).raw().toBuffer({ resolveWithObject: true });
-    const ramp = [[50, 10, 22], [94, 22, 44], [132, 52, 74]]; // dark → mid → highlight
+    const ramp = [[44, 6, 18], [84, 16, 36], [120, 40, 62]]; // dark → mid → highlight (deep, bold maroon)
     const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
     for (let i = 0; i < d.length; i += 4) {
       if (!d[i + 3]) continue;
@@ -102,6 +102,33 @@ async function prepareLogo() {
       const c = t < 0.5 ? mix(ramp[0], ramp[1], t * 2) : mix(ramp[1], ramp[2], (t - 0.5) * 2);
       d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2];
       d[i + 3] = Math.min(255, Math.round(d[i + 3] * 1.7));
+    }
+    // Bolder: thicken the lettering by a few pixels (a simple "max" filter on
+    // the lettering only), filling the new edge in deep maroon underneath.
+    const W = inf.width, H = inf.height, R = 4;
+    const letter = new Uint8Array(W * H);
+    for (let i = 0, j = 0; i < d.length; i += 4, j++) {
+      const [r, g] = [d[i], d[i + 1]];
+      const stone = (r > 150 && g < 90) || (g > 90 && r < 90) || (r > 200 && g > 200);
+      if (!stone) letter[j] = d[i + 3];
+    }
+    const tmp = new Uint8Array(W * H), grown = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let m = 0; for (let k = -R; k <= R; k++) { const xx = x + k; if (xx >= 0 && xx < W) m = Math.max(m, letter[y * W + xx]); }
+      tmp[y * W + x] = m;
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let m = 0; for (let k = -R; k <= R; k++) { const yy = y + k; if (yy >= 0 && yy < H) m = Math.max(m, tmp[yy * W + x]); }
+      grown[y * W + x] = m;
+    }
+    const edge = ramp[0];
+    for (let i = 0, j = 0; i < d.length; i += 4, j++) {
+      const a = d[i + 3] / 255, g = grown[j] / 255;
+      if (g <= a) continue;
+      // put the original pixel over a deep-maroon "grown" layer
+      const out = a + g * (1 - a);
+      for (let c = 0; c < 3; c++) d[i + c] = Math.round((d[i + c] * a + edge[c] * g * (1 - a)) / out);
+      d[i + 3] = Math.round(out * 255);
     }
     const maroon = await sharp(d, { raw: { width: inf.width, height: inf.height, channels: 4 } }).png().toBuffer();
     await sharp(maroon).toFile(path.join(out, 'branding/logo-maroon.png'));
