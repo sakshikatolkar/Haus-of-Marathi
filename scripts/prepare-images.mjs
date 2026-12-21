@@ -91,15 +91,22 @@ async function prepareLogo() {
   // recoloured (keeping its light-and-shade); pearls and stones stay natural.
   {
     const { data: d, info: inf } = await sharp(trimmed).raw().toBuffer({ resolveWithObject: true });
-    const ramp = [[42, 6, 18], [96, 22, 46], [178, 86, 114]]; // dark, mid, highlight: a wide range so the lettering looks glossy
+    // Dark, glossy maroon: deep at the top and bottom, a lighter satin band
+    // through the middle, with a thin bright line like light on silk.
+    const dark = [40, 5, 18], light = [138, 44, 78], shine = [196, 112, 142];
     const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-    for (let i = 0; i < d.length; i += 4) {
+    const H = inf.height, W = inf.width;
+    for (let i = 0, j = 0; i < d.length; i += 4, j++) {
       if (!d[i + 3]) continue;
       const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
       const isGold = r > g && g > b && r - b > 55 && !(r > 150 && g < 90);
       if (!isGold) continue;
-      const t = Math.min(1, Math.max(0, (0.3 * r + 0.59 * g + 0.11 * b - 70) / 170));
-      const c = t < 0.5 ? mix(ramp[0], ramp[1], t * 2) : mix(ramp[1], ramp[2], (t - 0.5) * 2);
+      const v = Math.floor(j / W) / H; // 0 = top, 1 = bottom
+      const t = Math.min(1, Math.max(0, (0.3 * r + 0.59 * g + 0.11 * b - 70) / 170)); // original light and shade
+      const band = Math.exp(-(((v - 0.5) / 0.17) ** 2));
+      const line = Math.exp(-(((v - 0.47) / 0.035) ** 2));
+      let c = mix(dark, light, Math.min(1, Math.max(0, band * 0.9 + (t - 0.5) * 0.25)));
+      c = mix(c, shine, line * 0.45);
       d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2];
       d[i + 3] = Math.min(255, Math.round(d[i + 3] * 1.7));
     }

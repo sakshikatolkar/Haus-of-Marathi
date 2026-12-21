@@ -3,8 +3,13 @@
 @import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource/cormorant-garamond/500-italic.css";
 @import "@fontsource-variable/jost";
-@import "@fontsource/tiro-devanagari-marathi/devanagari-400.css";
-@import "@fontsource/tiro-devanagari-hindi/devanagari-400.css";
+/* Devanagari: Eczar for headings and Marathi words, Noto Sans for reading text.
+   Both join letters like ख properly (some fonts make it look like "रव"). */
+@import "@fontsource/eczar/devanagari-400.css";
+@import "@fontsource/eczar/devanagari-500.css";
+@import "@fontsource/eczar/devanagari-600.css";
+@import "@fontsource/noto-sans-devanagari/devanagari-400.css";
+@import "@fontsource/noto-sans-devanagari/devanagari-500.css";
 
 /*
   Haus of Marathi design tokens, see DESIGN_SYSTEM.md
@@ -24,9 +29,9 @@
   --color-muted: #75606a;      /* secondary text */
   --color-line: #f0dfe4;
 
-  --font-display: "Cormorant Garamond", "Tiro Devanagari Marathi", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
-  --font-marathi: "Tiro Devanagari Marathi", "Noto Serif Devanagari", serif;
+  --font-display: "Cormorant Garamond", "Eczar", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Jost Variable", "Jost", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-marathi: "Eczar", "Noto Sans Devanagari", serif;
 
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -243,9 +248,6 @@ body::after {
 /* ---------- Languages ---------- */
 /* Hide the page for a moment while Marathi or Hindi text is swapped in */
 .lang-wait body { visibility: hidden; }
-/* Marathi and Hindi use Devanagari fonts (Hindi gets the Hindi letter shapes) */
-html[data-lang='mr'], html[data-lang='hi'] { --font-sans: "Jost Variable", "Jost", "Kohinoor Devanagari", "Noto Sans Devanagari", "Mukta", ui-sans-serif, system-ui, sans-serif; }
-html[data-lang='hi'] { --font-marathi: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif; --font-display: "Cormorant Garamond", "Tiro Devanagari Hindi", Georgia, serif; }
 html[data-lang='mr'] [data-lang-only='en'], html[data-lang='hi'] [data-lang-only='en'] { display: none; }
 /* Devanagari has no true italic: keep it upright instead of a fake slant */
 html[data-lang='mr'] :is(em, i, .italic), html[data-lang='hi'] :is(em, i, .italic) { font-style: normal; }

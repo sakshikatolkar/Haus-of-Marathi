@@ -25,7 +25,7 @@ Every text and colour pair meets WCAG AA contrast. Product photos should always 
 
 - **Headings:** Cormorant Garamond 500/600, with italics for a graceful second line.
 - **Body and interface:** Jost (variable), 17px base, with generous line height.
-- **Marathi accents:** Tiro Devanagari Marathi, used for small decorative words such as हौस, नथ, पैठणी, लग्न. The English always appears alongside.
+- **Marathi and Hindi:** Eczar for headings and Marathi words, Noto Sans Devanagari for reading text (both join ख properly; Tiro was dropped because its ख looked like "रव"). Marathi accents are used for small decorative words such as हौस, नथ, पैठणी, लग्न. The English always appears alongside.
 
 All fonts are self-hosted through `@fontsource`, so there are no Google Fonts requests.
 
