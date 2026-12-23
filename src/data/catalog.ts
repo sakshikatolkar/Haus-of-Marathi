@@ -37,10 +37,17 @@ export interface Piece {
   department: Department;
   /** Every section this piece appears in. The first is its main section. */
   sections: string[];
+  /** Main colour, used for the colour filter (one simple word). */
   colour: string;
+  /** The colours in more detail, shown on the piece page. */
+  colourNote?: string;
+  /** Embroidery, weave or other work, shown on the piece page. */
+  work?: string;
+  /** Description of each photo for screen readers and Google Images (optional). */
+  photoAlt?: string[];
   /** Rental price (or sale price for pieces for sale) in rupees. null = not added yet. */
   price: number | null;
-  /** Refundable security deposit in rupees. null = not added yet / not applicable. */
+  /** Security deposit (the advance) in rupees. null = not added yet / not applicable. */
   deposit: number | null;
   sizes: string[];
   description: string;
@@ -58,6 +65,9 @@ export interface Piece {
   /** true = invented demo listing, to be replaced by a real piece. */
   sample: boolean;
 }
+
+/** A product photo prepared for cards (see product-photos.ts). */
+export interface CardPhoto { src: string; srcSet: string; width: number; height: number; alt: string }
 
 export const sections: Section[] = [
   // Clothing
@@ -89,6 +99,91 @@ export const requestOccasions = ['Wedding', 'Engagement', 'Haldi / Mehendi', 'Sa
  */
 const sample = 'Sample listing. A real piece from the boutique will appear here with its own photographs and details.';
 export const pieces: Piece[] = [
+  // ---------- REAL PIECES (photos in src/assets/images/products/<slug>/) ----------
+  // Descriptions only say what the photos show. Price, deposit, fabric and
+  // what's included are left empty until the founders confirm them.
+  {
+    id: 'r1', slug: 'red-embroidered-designer-saree', sku: 'HOM-C-101', name: 'Red Embroidered Designer Saree', department: 'clothing',
+    sections: ['designer-sarees', 'bridal'], colour: 'Red', colourNote: 'Rani red, with pink, orange, green and sky blue work',
+    work: 'Thread embroidery with mirror, stone and bead details',
+    price: null, deposit: null, sizes: ['Free size'],
+    description: 'A rani red designer saree with small floral motifs across the body. The wide border and pallu are filled with colourful thread embroidery, finished with mirror, stone and bead details. Shown with a matching full-sleeve embroidered blouse.',
+    photoAlt: [
+      'Full-length view of a woman wearing the red embroidered designer saree with a matching full-sleeve blouse',
+      'Close view of the embroidered pallu and blouse of the red designer saree, with mirror and stone work',
+      'Side view of the red designer saree blouse with floral embroidery',
+      'Full-length front view of the red embroidered designer saree',
+      'A smiling woman in the red designer saree, showing the embroidered sleeves and pallu',
+    ],
+    goesWith: ['r5'], isNew: true, featured: true, sample: false,
+  },
+  {
+    id: 'r2', slug: 'cream-pink-designer-saree', sku: 'HOM-C-102', name: 'Cream & Pink Designer Saree', department: 'clothing',
+    sections: ['designer-sarees'], colour: 'Cream', colourNote: 'Cream, with rose pink, ink blue and soft brown embroidery',
+    work: 'Embroidered birds and flowers, with a mirror-work blouse',
+    price: null, deposit: null, sizes: ['Free size'],
+    description: 'A soft cream designer saree embroidered with birds and flowering branches in rose pink, ink blue and soft brown, with an embroidered border. Shown with a mirror-work blouse with a sweetheart neckline and tassels.',
+    photoAlt: ['A woman wearing the cream designer saree with ink blue bird embroidery and a mirror-work blouse'],
+    goesWith: [], isNew: true, featured: true, sample: false,
+  },
+  {
+    id: 'r3', slug: 'maroon-silk-nauvari', sku: 'HOM-C-103', name: 'Maroon Silk Nauvari', department: 'clothing',
+    sections: ['nauvari-baravaari'], colour: 'Maroon', colourNote: 'Deep maroon, with light gold zari',
+    work: 'Zari motifs across the body, with a wide zari border and pallu',
+    price: null, deposit: null, sizes: ['Free size'],
+    description: 'A rich maroon silk Nauvari with small zari motifs across the body and a wide, detailed zari border and pallu. Shown with a matching puff-sleeve blouse, green bangles and a gajra.',
+    photoAlt: [
+      'A woman wearing the maroon silk Nauvari at sunset, with green bangles and a gajra',
+      'Close view of the maroon Nauvari with its zari pallu and puff-sleeve blouse',
+    ],
+    goesWith: [], isNew: true, featured: true, sample: false,
+  },
+
+  {
+    id: 'r4', slug: 'black-sequin-net-saree', sku: 'HOM-C-104', name: 'Black Sequin Net Saree', department: 'clothing',
+    sections: ['designer-sarees'], colour: 'Black', colourNote: 'Black, with black sequins and beads',
+    work: 'Sequin and bead work in floral swirls, with a beaded tassel edge on the pallu',
+    price: null, deposit: null, sizes: ['Free size'],
+    description: 'A sheer black net saree covered in sequins and beads in a flowing floral pattern. The pallu is finished with a beaded tassel edge. Shown with a sleeveless sequinned blouse with a V neckline.',
+    photoAlt: [
+      'Full-length view of a woman in the black sequin net saree, holding out the tasselled pallu',
+      'A woman in the black sequin net saree, showing the sheer pallu with beaded tassels',
+      'Close view of the black sequin net saree and its sequinned blouse',
+    ],
+    goesWith: [], isNew: true, featured: true, sample: false,
+  },
+  {
+    id: 'r5', slug: 'jewelled-hair-brooch', sku: 'HOM-A-101', name: 'Jewelled Hair Brooch with Pearl Strings', department: 'accessories',
+    sections: ['hair-accessories'], colour: 'Gold', colourNote: 'Gold-tone, with a green centre stone, pink stones and pearls',
+    work: 'Round jewelled brooch with pearl and green bead strings on both sides and pearl tassels',
+    price: null, deposit: null, sizes: ['One size'],
+    description: 'A round gold-tone hair brooch with a green centre stone, small pink stones and white stones around the edge. Strings of pearls and green beads drape to both sides, and pearl tassels hang below. Lovely on open curls or a low bun.',
+    photoAlt: [
+      'Back view of open curls with the jewelled hair brooch and its pearl strings',
+      'Side view of the jewelled hair brooch with pearl and green bead strings',
+    ],
+    goesWith: ['r1'], isNew: true, featured: true, sample: false,
+  },
+  {
+    id: 'r6', slug: 'antique-floral-necklace-set', sku: 'HOM-A-102', name: 'Antique Gold Floral Necklace Set', department: 'accessories',
+    sections: ['necklace-sets'], colour: 'Gold', colourNote: 'Antique gold-tone, with pink and mint green stones',
+    work: 'Three rows of flowers and stone squares, with a large round pendant',
+    price: null, deposit: null, sizes: ['One size'],
+    description: 'An antique gold-tone necklace with three rows of little flowers and square pink stones, joined to a large round pendant with a mint green centre. Shown with matching earrings.',
+    photoAlt: ['The antique gold floral necklace set with matching earrings, displayed on a black stand'],
+    goesWith: [], isNew: true, featured: true, sample: false,
+  },
+  {
+    id: 'r7', slug: 'lakshmi-temple-jewellery-set', sku: 'HOM-A-103', name: 'Lakshmi Temple Jewellery Set', department: 'accessories',
+    sections: ['necklace-sets'], colour: 'Gold', colourNote: 'Antique gold-tone, with red and green stones and pearls',
+    work: 'Goddess Lakshmi pendants, gold beads and pearls',
+    price: null, deposit: null, sizes: ['One size'],
+    description: 'Temple-style jewellery in antique gold-tone with Goddess Lakshmi designs. Shown layered: a choker with red beads, a necklace with a Lakshmi pendant, and a long two-row haar of gold beads and pearls with a large Lakshmi pendant, with matching jhumkas.',
+    photoAlt: ['The Lakshmi temple jewellery displayed in layers on a black stand, with matching jhumkas'],
+    goesWith: [], isNew: true, featured: true, sample: false,
+  },
+
+  // ---------- SAMPLE PIECES ----------
   { id: 'c1', slug: 'sample-pink-paithani-nauvari', sku: 'HOM-C-001', name: 'Pink Paithani Nauvari', department: 'clothing', sections: ['nauvari-baravaari', 'bridal'], colour: 'Pink', price: null, deposit: null, sizes: ['Free size'], description: sample, includes: ['Saree', 'Blouse (sizes to be confirmed)'], stylingTip: 'Pair with a pearl nath, a thushi and a kamarbandh for a classic Maharashtrian look.', goesWith: ['j1', 'j2', 'a2', 'c8'], isNew: true, featured: true, mostRented: 1, sample: true },
   { id: 'c2', slug: 'sample-peacock-green-baravaari', sku: 'HOM-C-002', name: 'Peacock Green Baravaari', department: 'clothing', sections: ['nauvari-baravaari'], colour: 'Green', price: null, deposit: null, sizes: ['Free size'], description: sample, goesWith: ['j4', 'j5'], featured: true, mostRented: 4, sample: true },
   { id: 'c3', slug: 'sample-red-bridal-lehenga', sku: 'HOM-C-003', name: 'Red Bridal Lehenga', department: 'clothing', sections: ['lehengas', 'bridal'], colour: 'Red', price: null, deposit: null, sizes: ['S', 'M', 'L'], description: sample, includes: ['Lehenga', 'Blouse', 'Dupatta'], goesWith: ['j6', 'j7', 'j5'], isNew: true, featured: true, mostRented: 2, sample: true },
@@ -142,6 +237,7 @@ export function cardData(p: Piece) {
     id: p.id, slug: p.slug, sku: p.sku, name: p.name, department: p.department,
     sections: p.sections, sectionName: getSection(p.sections[0])?.name ?? '',
     colour: p.colour, price: p.price, isNew: !!p.isNew, forSale: !!p.forSale, sample: p.sample, sizes: p.sizes, kind: kindOf(p),
+    photo: undefined as CardPhoto | undefined,
   };
 }
 export type CardData = ReturnType<typeof cardData>;

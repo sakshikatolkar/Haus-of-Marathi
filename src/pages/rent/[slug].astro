@@ -1,12 +1,13 @@
 ---
 /** One shareable page per piece, e.g. /rent/pink-paithani-nauvari */
+import { cardsWithPhotos, cardPhoto } from '../../data/product-photos';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import PiecePlaceholder from '../../components/react/PiecePlaceholder';
 import PieceCard from '../../components/react/PieceCard';
+import PieceGallery from '../../components/PieceGallery.astro';
 import RentPanel from '../../components/react/RentPanel';
 import CompleteLook from '../../components/react/CompleteLook';
-import { pieces, getSection, getPiece, departments, sectionPath, piecePath, priceLabel, cardData, kindOf, type Piece, type Section } from '../../data/catalog';
+import { pieces, getSection, getPiece, departments, sectionPath, piecePath, priceLabel, kindOf, type Piece, type Section } from '../../data/catalog';
 import { site } from '../../data/site';
 
 export function getStaticPaths() {
@@ -21,20 +22,19 @@ const related = pieces
   .filter((p) => p.id !== piece.id && !p.forSale && p.department === piece.department && !piece.goesWith.includes(p.id))
   .sort((a, b) => Number(b.sections.some((x) => piece.sections.includes(x))) - Number(a.sections.some((x) => piece.sections.includes(x))))
   .slice(0, 4);
+const relatedCards = await cardsWithPhotos(related);
+const matchPhotos = await Promise.all(matches.map(cardPhoto));
 const pageUrl = new URL(piecePath(piece), site.url).href;
 const crumbs = [{ name: dept.name, path: dept.path }, { name: cat.name, path: sectionPath(cat) }, { name: piece.name, path: piecePath(piece) }];
 
 const details = [
   { title: 'About this piece', body: piece.description },
-  { title: 'Fabric & material', body: piece.fabric ?? 'To be added.' },
-  { title: "What's included", list: piece.includes ?? ['To be added.'] },
-  { title: 'Styling tip', body: piece.stylingTip ?? 'Ask us. We love helping you put the look together.' },
+  { title: 'Fabric & material', body: piece.fabric ?? 'To be confirmed by the boutique.' },
   {
     title: 'Rental terms',
-    body: 'Rental period, security deposit, pickup, delivery and return details will be shared here once the boutique finalises its policies. For now, we confirm everything with you personally before your booking.',
+    body: 'Each piece has a security deposit, called the advance, which you pay once your booking is confirmed. After that, the booking cannot be cancelled, but you can exchange it for another piece or keep your advance with us to rent anything in the future. If a piece is damaged, we charge an amount based on how much damage there is. Rental period, pickup, delivery and return details are confirmed with you personally.',
   },
 ];
-const placeholderViews = ['front', 'detail', 'drape'];
 ---
 <Base
   title={`${piece.name} on Rent`}
@@ -55,22 +55,8 @@ const placeholderViews = ['front', 'detail', 'drape'];
 
   <section class="wrap grid gap-10 pb-16 pt-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
     <!-- Gallery -->
-    <div class="lg:sticky lg:top-28 lg:self-start">
-      <div class="hscroll gap-3 md:grid md:grid-cols-[5rem_1fr] md:gap-4 md:overflow-visible" id="gallery">
-        <div class="hidden flex-col gap-3 md:flex" role="tablist" aria-label="Photos">
-          {placeholderViews.map((v, i) => (
-            <button type="button" class="overflow-hidden rounded-t-full rounded-b-lg border-2 transition" data-thumb={i} aria-label={`Show ${v} view`} aria-selected={i === 0 ? 'true' : 'false'} role="tab">
-              <div class="aspect-[4/5]"><PiecePlaceholder kind={kindOf(piece)} colour={piece.colour} label="" /></div>
-            </button>
-          ))}
-        </div>
-        <div class="w-[85vw] max-w-full md:w-auto">
-          <div class="arch overflow-hidden bg-petal">
-            <div class="aspect-square md:aspect-[4/5]"><PiecePlaceholder kind={kindOf(piece)} colour={piece.colour} label={`${piece.name} , photographs coming soon`} /></div>
-          </div>
-        </div>
-      </div>
-      <p class="mt-3 text-center text-sm text-muted">Real photographs of this piece will appear here.</p>
+    <div class="min-w-0 lg:sticky lg:top-28 lg:self-start">
+      <PieceGallery piece={piece} />
     </div>
 
     <!-- Details -->
@@ -82,10 +68,11 @@ const placeholderViews = ['front', 'detail', 'drape'];
         <p class="text-sm text-muted">Code {piece.sku}</p>
         {piece.sample && <span class="tag-sample">Sample listing. Real details coming soon</span>}
       </div>
-      {piece.deposit != null && <p class="mt-1 text-sm text-muted">Refundable deposit: ₹{piece.deposit.toLocaleString('en-IN')}</p>}
+      {piece.deposit != null && <p class="mt-1 text-sm text-muted">Advance (security deposit): ₹{piece.deposit.toLocaleString('en-IN')}</p>}
 
       <dl class="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-petal p-5 text-[0.95rem]">
-        <div><dt class="text-muted">Colour</dt><dd class="font-medium">{piece.colour}</dd></div>
+        <div class={piece.colourNote ? 'col-span-2' : ''}><dt class="text-muted">Colour</dt><dd class="font-medium">{piece.colourNote ?? piece.colour}</dd></div>
+        {piece.work && <div class="col-span-2"><dt class="text-muted">Work</dt><dd class="font-medium">{piece.work}</dd></div>}
         <div><dt class="text-muted">Sizes</dt><dd class="font-medium">{piece.sizes.join(', ')}</dd></div>
         <div class="col-span-2"><dt class="text-muted">Find it in</dt>
           <dd class="mt-1 flex flex-wrap gap-1.5">
@@ -113,8 +100,7 @@ const placeholderViews = ['front', 'detail', 'drape'];
               <Icon name="plus" size={18} class="text-muted transition group-open:rotate-45" />
             </summary>
             <div class="pb-5 text-muted">
-              {d.body && <p>{d.body}</p>}
-              {d.list && <ul class="list-disc pl-5">{d.list.map((l) => <li>{l}</li>)}</ul>}
+              <p>{d.body}</p>
             </div>
           </details>
         ))}
@@ -133,7 +119,7 @@ const placeholderViews = ['front', 'detail', 'drape'];
         </div>
         <CompleteLook
           client:visible
-          items={matches.map((m) => ({ id: m.id, slug: m.slug, sku: m.sku, name: m.name, categoryName: getSection(m.sections[0])?.name ?? '', kind: kindOf(m), colour: m.colour, price: m.price, sizes: m.sizes }))}
+          items={matches.map((m, k) => ({ photo: matchPhotos[k], id: m.id, slug: m.slug, sku: m.sku, name: m.name, categoryName: getSection(m.sections[0])?.name ?? '', kind: kindOf(m), colour: m.colour, price: m.price, sizes: m.sizes }))}
         />
       </div>
     </section>
@@ -146,7 +132,7 @@ const placeholderViews = ['front', 'detail', 'drape'];
         <a href={dept.path} class="btn btn-ghost">All {dept.name.toLowerCase()} <Icon name="arrow" size={18} /></a>
       </div>
       <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-4">
-        {related.map((p) => <PieceCard piece={cardData(p)} />)}
+        {relatedCards.map((c) => <PieceCard piece={c} />)}
       </div>
     </section>
   )}

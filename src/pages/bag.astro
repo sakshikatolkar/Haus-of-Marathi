@@ -1,8 +1,10 @@
 ---
+import { cardsWithPhotos } from '../data/product-photos';
 import Base from '../layouts/Base.astro';
 import RentalBag from '../components/react/RentalBag';
-import { pieces, cardData, requestOccasions } from '../data/catalog';
+import { pieces, requestOccasions } from '../data/catalog';
 import { site } from '../data/site';
+const catalog = await cardsWithPhotos(pieces);
 ---
 <Base title="Your Rental Bag" description="Review your chosen pieces and send your rental request to Haus of Marathi." noindex>
   <section class="bg-gradient-to-b from-petal to-blush">
@@ -14,7 +16,7 @@ import { site } from '../data/site';
   <section class="wrap pb-24 pt-6">
     <RentalBag
       client:load
-      catalog={pieces.map(cardData)}
+      catalog={catalog}
       occasions={requestOccasions}
       boutique={site.name}
       whatsapp={site.whatsapp}

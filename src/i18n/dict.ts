@@ -10,6 +10,66 @@
  * - To translate new text, add a line with the exact English text as it appears on the page.
  */
 export const dict: Record<string, [string, string]> = {
+  // ---------- rental policies (approved by the boutique, Dec 2026) ----------
+  'Yes. Each piece has a security deposit, which we call the advance. The amount depends on the piece. You pay it once your booking is confirmed.': ['हो. प्रत्येक वस्तूसाठी सुरक्षा ठेव असते, तिला आम्ही ॲडव्हान्स म्हणतो. रक्कम वस्तूनुसार ठरते. बुकिंग नक्की झाल्यावर ती भरायची असते.', 'हाँ. हर चीज़ के लिए सिक्योरिटी डिपॉज़िट होता है, जिसे हम एडवांस कहते हैं. रकम चीज़ के हिसाब से तय होती है. बुकिंग पक्की होने पर इसे देना होता है.'],
+  'Once your booking is confirmed and the advance is paid, it cannot be cancelled. You can exchange it for another piece instead, or keep your advance with us and use it to rent anything in the future.': ['बुकिंग नक्की होऊन ॲडव्हान्स भरल्यानंतर ते रद्द करता येत नाही. त्याऐवजी तुम्ही दुसरी वस्तू बदलून घेऊ शकता, किंवा तुमचा ॲडव्हान्स आमच्याकडे राखून ठेवून पुढे कधीही काहीही भाड्याने घेऊ शकता.', 'बुकिंग पक्की होने और एडवांस देने के बाद इसे रद्द नहीं किया जा सकता. इसकी जगह आप दूसरी चीज़ से बदल सकते हैं, या अपना एडवांस हमारे पास रखकर आगे कभी भी कुछ भी किराए पर ले सकते हैं.'],
+  'If a piece is damaged, we charge an amount based on how much damage there is. Please tell us about any damage when you return the piece.': ['वस्तूचे नुकसान झाल्यास, नुकसान किती आहे त्यानुसार रक्कम आकारली जाते. वस्तू परत करताना कोणतेही नुकसान झाले असल्यास आम्हाला सांगा.', 'किसी चीज़ का नुकसान होने पर, नुकसान कितना है उसके हिसाब से रकम ली जाती है. चीज़ लौटाते समय कोई नुकसान हुआ हो तो हमें बताएँ.'],
+  'Each piece has a security deposit, called the advance, which you pay once your booking is confirmed. After that, the booking cannot be cancelled, but you can exchange it for another piece or keep your advance with us to rent anything in the future. If a piece is damaged, we charge an amount based on how much damage there is. Rental period, pickup, delivery and return details are confirmed with you personally.': [
+    'प्रत्येक वस्तूसाठी सुरक्षा ठेव असते, तिला ॲडव्हान्स म्हणतात, जी बुकिंग नक्की झाल्यावर भरायची असते. त्यानंतर बुकिंग रद्द करता येत नाही, पण तुम्ही दुसरी वस्तू बदलून घेऊ शकता किंवा ॲडव्हान्स आमच्याकडे राखून ठेवून पुढे कधीही काहीही भाड्याने घेऊ शकता. वस्तूचे नुकसान झाल्यास, नुकसानानुसार रक्कम आकारली जाते. भाड्याचा कालावधी, पिकअप, डिलिव्हरी आणि परत करण्याचे तपशील तुमच्याशी बोलून नक्की केले जातात.',
+    'हर चीज़ के लिए सिक्योरिटी डिपॉज़िट होता है, जिसे एडवांस कहते हैं, जो बुकिंग पक्की होने पर देना होता है. उसके बाद बुकिंग रद्द नहीं हो सकती, लेकिन आप दूसरी चीज़ से बदल सकते हैं या एडवांस हमारे पास रखकर आगे कभी भी कुछ भी किराए पर ले सकते हैं. किसी चीज़ का नुकसान होने पर, नुकसान के हिसाब से रकम ली जाती है. किराए की अवधि, पिकअप, डिलीवरी और लौटाने की जानकारी आपसे बात करके तय की जाती है.',
+  ],
+  'Final price and the advance (security deposit) are confirmed by the boutique.': ['अंतिम किंमत आणि ॲडव्हान्स (सुरक्षा ठेव) बुटीककडून नक्की केले जातात.', 'आख़िरी क़ीमत और एडवांस (सिक्योरिटी डिपॉज़िट) बुटीक तय करता है.'],
+  // ---------- product photos and real pieces ----------
+  'Black, with black sequins and beads': ['काळी, काळ्या सिक्विन आणि मण्यांसह', 'काली, काले सीक्वेन और मोतियों के साथ'],
+  'Sequin and bead work in floral swirls, with a beaded tassel edge on the pallu': ['फुलांच्या वेलींसारखे सिक्विन व मण्यांचे काम, पदराला मण्यांचे गोंडे', 'फूलों की बेलों जैसा सीक्वेन और मोतियों का काम, पल्लू पर मोतियों की लटकन'],
+  'A sheer black net saree covered in sequins and beads in a flowing floral pattern. The pallu is finished with a beaded tassel edge. Shown with a sleeveless sequinned blouse with a V neckline.': [
+    'फुलांच्या नक्षीत सिक्विन आणि मण्यांचे काम असलेली पारदर्शक काळी नेट साडी. पदराच्या कडेला मण्यांचे गोंडे आहेत. फोटोमध्ये V गळ्याच्या स्लीव्हलेस सिक्विन ब्लाउजसोबत.',
+    'फूलों के डिज़ाइन में सीक्वेन और मोतियों से सजी पारदर्शी काली नेट साड़ी. पल्लू के किनारे पर मोतियों की लटकन है. फ़ोटो में V नेक वाले स्लीवलेस सीक्वेन ब्लाउज़ के साथ.',
+  ],
+  'Gold-tone, with a green centre stone, pink stones and pearls': ['सोनेरी, मध्यभागी हिरवा खडा, गुलाबी खडे आणि मोती', 'सुनहरा, बीच में हरा स्टोन, गुलाबी स्टोन और मोती'],
+  'Round jewelled brooch with pearl and green bead strings on both sides and pearl tassels': ['गोल खड्यांचा ब्रोच, दोन्ही बाजूंना मोती व हिरव्या मण्यांच्या माळा आणि मोत्यांचे झुमके', 'गोल स्टोन वाला ब्रोच, दोनों तरफ़ मोती और हरे मोतियों की लड़ियाँ और मोतियों की लटकन'],
+  'A round gold-tone hair brooch with a green centre stone, small pink stones and white stones around the edge. Strings of pearls and green beads drape to both sides, and pearl tassels hang below. Lovely on open curls or a low bun.': [
+    'मध्यभागी हिरवा खडा, लहान गुलाबी खडे आणि कडेला पांढरे खडे असलेला गोल सोनेरी केसांचा ब्रोच. दोन्ही बाजूंना मोती व हिरव्या मण्यांच्या माळा आणि खाली मोत्यांचे झुमके. मोकळ्या कुरळ्या केसांवर किंवा खालच्या अंबाड्यावर सुंदर दिसतो.',
+    'बीच में हरे स्टोन, छोटे गुलाबी स्टोन और किनारे पर सफ़ेद स्टोन वाला गोल सुनहरा हेयर ब्रोच. दोनों तरफ़ मोती और हरे मोतियों की लड़ियाँ और नीचे मोतियों की लटकन. खुले कर्ल्स या नीचे के जूड़े पर सुंदर लगता है.',
+  ],
+  'Antique gold-tone, with pink and mint green stones': ['अँटिक सोनेरी, गुलाबी आणि फिकट हिरव्या खड्यांसह', 'एंटीक सुनहरा, गुलाबी और हल्के हरे स्टोन के साथ'],
+  'Three rows of flowers and stone squares, with a large round pendant': ['फुले आणि चौकोनी खड्यांच्या तीन ओळी, मोठे गोल पेंडंट', 'फूलों और चौकोर स्टोन की तीन लड़ियाँ, बड़ा गोल पेंडेंट'],
+  'An antique gold-tone necklace with three rows of little flowers and square pink stones, joined to a large round pendant with a mint green centre. Shown with matching earrings.': [
+    'लहान फुले आणि चौकोनी गुलाबी खड्यांच्या तीन ओळी असलेला अँटिक सोनेरी हार, मध्यभागी फिकट हिरवा खडा असलेल्या मोठ्या गोल पेंडंटसह. फोटोमध्ये जुळणाऱ्या कानातल्यांसोबत.',
+    'छोटे फूलों और चौकोर गुलाबी स्टोन की तीन लड़ियों वाला एंटीक सुनहरा हार, बीच में हल्के हरे स्टोन वाले बड़े गोल पेंडेंट के साथ. फ़ोटो में मैचिंग झुमकों के साथ.',
+  ],
+  'Antique gold-tone, with red and green stones and pearls': ['अँटिक सोनेरी, लाल व हिरवे खडे आणि मोती', 'एंटीक सुनहरा, लाल और हरे स्टोन और मोती'],
+  'Goddess Lakshmi pendants, gold beads and pearls': ['लक्ष्मी देवीचे पेंडंट, सोनेरी मणी आणि मोती', 'देवी लक्ष्मी के पेंडेंट, सुनहरे मोती और मोती'],
+  'Temple-style jewellery in antique gold-tone with Goddess Lakshmi designs. Shown layered: a choker with red beads, a necklace with a Lakshmi pendant, and a long two-row haar of gold beads and pearls with a large Lakshmi pendant, with matching jhumkas.': [
+    'लक्ष्मी देवीच्या नक्षीचे अँटिक सोनेरी टेंपल दागिने. फोटोमध्ये एकावर एक: लाल मण्यांचा चोकर, लक्ष्मी पेंडंटचा हार आणि मोठ्या लक्ष्मी पेंडंटसह सोनेरी मणी व मोत्यांचा दोन पदरी लांब हार, जुळणाऱ्या झुमक्यांसोबत.',
+    'देवी लक्ष्मी के डिज़ाइन वाली एंटीक सुनहरी टेंपल ज्वेलरी. फ़ोटो में परतों में: लाल मोतियों वाला चोकर, लक्ष्मी पेंडेंट वाला हार, और बड़े लक्ष्मी पेंडेंट के साथ सुनहरे और सफ़ेद मोतियों का दो लड़ी वाला लंबा हार, मैचिंग झुमकों के साथ.',
+  ],
+  'Zoom': ['मोठे करा', 'बड़ा करें'],
+  'Work': ['काम', 'काम'],
+  'Previous photo': ['मागचा फोटो', 'पिछली फ़ोटो'],
+  'Next photo': ['पुढचा फोटो', 'अगली फ़ोटो'],
+  'Tap the photo to zoom in': ['जवळून पाहण्यासाठी फोटोवर टॅप करा', 'पास से देखने के लिए फ़ोटो पर टैप करें'],
+  'Drag or scroll to look around. Tap to zoom out': ['फोटो सरकवून पाहा. लहान करण्यासाठी पुन्हा टॅप करा', 'फ़ोटो खिसकाकर देखें. छोटा करने के लिए फिर टैप करें'],
+  'To be confirmed by the boutique.': ['बुटीककडून लवकरच कळवले जाईल.', 'बुटीक जल्द ही बताएगा.'],
+  'To be confirmed by the boutique': ['बुटीककडून लवकरच कळवले जाईल', 'बुटीक जल्द ही बताएगा'],
+  'Rani red, with pink, orange, green and sky blue work': ['राणी लाल, गुलाबी, केशरी, हिरव्या आणि आकाशी निळ्या कामासह', 'रानी लाल, गुलाबी, नारंगी, हरे और आसमानी नीले काम के साथ'],
+  'Thread embroidery with mirror, stone and bead details': ['धाग्याचे भरतकाम, आरसे, खडे आणि मण्यांचे काम', 'धागे की कढ़ाई, शीशे, स्टोन और मोतियों का काम'],
+  'A rani red designer saree with small floral motifs across the body. The wide border and pallu are filled with colourful thread embroidery, finished with mirror, stone and bead details. Shown with a matching full-sleeve embroidered blouse.': [
+    'छोट्या फुलांच्या नक्षीची राणी लाल डिझायनर साडी. रुंद काठ आणि पदरावर रंगीत धाग्याचे भरतकाम असून त्यावर आरसे, खडे आणि मण्यांचे काम आहे. फोटोमध्ये जुळणाऱ्या फुल बाह्यांच्या भरतकाम केलेल्या ब्लाउजसोबत.',
+    'छोटे फूलों के डिज़ाइन वाली रानी लाल डिज़ाइनर साड़ी. चौड़े बॉर्डर और पल्लू पर रंगीन धागे की कढ़ाई है, साथ में शीशे, स्टोन और मोतियों का काम. फ़ोटो में मैचिंग फुल-स्लीव कढ़ाई वाले ब्लाउज़ के साथ.',
+  ],
+  'Cream, with rose pink, ink blue and soft brown embroidery': ['क्रीम, गुलाबी, गडद निळ्या आणि फिकट तपकिरी भरतकामासह', 'क्रीम, गुलाबी, गहरे नीले और हल्के भूरे कढ़ाई के साथ'],
+  'Embroidered birds and flowers, with a mirror-work blouse': ['पक्षी आणि फुलांचे भरतकाम, आरसे काम असलेला ब्लाउज', 'पक्षियों और फूलों की कढ़ाई, शीशे के काम वाला ब्लाउज़'],
+  'A soft cream designer saree embroidered with birds and flowering branches in rose pink, ink blue and soft brown, with an embroidered border. Shown with a mirror-work blouse with a sweetheart neckline and tassels.': [
+    'गुलाबी, गडद निळ्या आणि फिकट तपकिरी रंगात पक्षी व फुलांच्या फांद्यांचे भरतकाम असलेली मऊ क्रीम रंगाची डिझायनर साडी, भरतकाम केलेल्या काठासह. फोटोमध्ये आरसे काम आणि गोंडे असलेल्या ब्लाउजसोबत.',
+    'गुलाबी, गहरे नीले और हल्के भूरे रंग में पक्षियों और फूलों वाली डालियों की कढ़ाई वाली हल्की क्रीम डिज़ाइनर साड़ी, कढ़ाई वाले बॉर्डर के साथ. फ़ोटो में शीशे के काम और लटकन वाले ब्लाउज़ के साथ.',
+  ],
+  'Deep maroon, with light gold zari': ['गडद मरून, फिकट सोनेरी जरीसह', 'गहरा मैरून, हल्की सुनहरी ज़री के साथ'],
+  'Zari motifs across the body, with a wide zari border and pallu': ['संपूर्ण साडीवर जरीची बुट्टी, रुंद जरीचा काठ आणि पदर', 'पूरी साड़ी पर ज़री की बूटी, चौड़ा ज़री बॉर्डर और पल्लू'],
+  'A rich maroon silk Nauvari with small zari motifs across the body and a wide, detailed zari border and pallu. Shown with a matching puff-sleeve blouse, green bangles and a gajra.': [
+    'संपूर्ण साडीवर छोट्या जरीच्या बुट्ट्या आणि रुंद, नक्षीदार जरीचा काठ व पदर असलेली गडद मरून सिल्क Nauvari. फोटोमध्ये जुळणारा पफ बाह्यांचा ब्लाउज, हिरव्या बांगड्या आणि गजऱ्यासोबत.',
+    'पूरी साड़ी पर छोटी ज़री बूटियों और चौड़े, बारीक ज़री बॉर्डर व पल्लू वाली गहरी मैरून सिल्क Nauvari. फ़ोटो में मैचिंग पफ़-स्लीव ब्लाउज़, हरी चूड़ियों और गजरे के साथ.',
+  ],
   // ----- Header, menu, footer -----
   'Home': ['मुख्यपृष्ठ', 'होम'],
   'How to rent': ['भाड्याने कसे घ्यावे', 'किराए पर कैसे लें'],
@@ -214,10 +274,6 @@ export const dict: Record<string, [string, string]> = {
   'Sample listing. A real piece from the boutique will appear here with its own photographs and details.': ['ही नमुना यादी आहे. बुटीकमधील खरी वस्तू तिच्या फोटो आणि माहितीसह इथे दिसेल.', 'यह नमूना है. बुटीक की असली चीज़ अपनी तस्वीरों और जानकारी के साथ यहाँ दिखेगी.'],
   'Ask us. We love helping you put the look together.': ['आम्हाला विचारा. तुमचा लूक तयार करायला आम्हाला आवडते.', 'हमसे पूछें. आपका लुक तैयार करने में हमें ख़ुशी होती है.'],
   'Pair with a pearl nath, a thushi and a kamarbandh for a classic Maharashtrian look.': ['पारंपरिक महाराष्ट्रीय लूकसाठी मोत्याची नथ, ठुशी आणि कमरपट्टा घाला.', 'पारंपरिक महाराष्ट्रीयन लुक के लिए मोती की नथ, ठुशी और कमरबंद पहनें.'],
-  'Rental period, security deposit, pickup, delivery and return details will be shared here once the boutique finalises its policies. For now, we confirm everything with you personally before your booking.': [
-    'भाड्याचा कालावधी, डिपॉझिट, पिकअप, डिलिव्हरी आणि परत करण्याची माहिती नियम ठरल्यावर इथे दिली जाईल. सध्या बुकिंगआधी आम्ही सर्व काही तुमच्याशी बोलून ठरवतो.',
-    'किराए की अवधि, डिपॉज़िट, पिकअप, डिलीवरी और वापसी की जानकारी नियम तय होने के बाद यहाँ दी जाएगी. अभी बुकिंग से पहले हम सब कुछ आपसे बात करके तय करते हैं.',
-  ],
   'Sending a request doesn\'t book the piece yet. We\'ll call or message you to confirm availability and arrange everything.': ['विनंती पाठवल्याने लगेच बुकिंग होत नाही. वस्तू उपलब्ध आहे का हे सांगायला आणि सर्व ठरवायला आम्ही फोन किंवा मेसेज करू.', 'रिक्वेस्ट भेजने से बुकिंग तुरंत नहीं होती. उपलब्धता बताने और सब तय करने के लिए हम कॉल या मैसेज करेंगे.'],
   'When do you need it?': ['तुम्हाला कधी हवे?', 'आपको कब चाहिए?'],
   'Pick-up date': ['न्यायची तारीख', 'ले जाने की तारीख'],
@@ -257,7 +313,6 @@ export const dict: Record<string, [string, string]> = {
   '+ Add': ['+ टाका', '+ डालें'],
   'Your dates': ['तुमच्या तारखा', 'आपकी तारीखें'],
   'Estimated rent': ['अंदाजे भाडे', 'अनुमानित किराया'],
-  'Final price and any deposit are confirmed by the boutique.': ['अंतिम किंमत आणि डिपॉझिट बुटीक ठरवते.', 'आख़िरी क़ीमत और डिपॉज़िट बुटीक तय करता है.'],
   'Your request': ['तुमची विनंती', 'आपकी रिक्वेस्ट'],
   'Send your request': ['विनंती पाठवा', 'रिक्वेस्ट भेजें'],
   'No payment now. We\'ll confirm availability with you personally.': ['आत्ता पैसे भरायचे नाहीत. उपलब्धता आम्ही स्वतः कळवू.', 'अभी कोई पेमेंट नहीं. उपलब्धता हम ख़ुद बताएँगे.'],
@@ -329,13 +384,10 @@ export const dict: Record<string, [string, string]> = {
   'How long can I keep the outfit?': ['ड्रेस किती दिवस ठेवता येईल?', 'ड्रेस कितने दिन रख सकते हैं?'],
   'Rental durations are being finalised. We will confirm the dates with you when we confirm your booking.': ['भाड्याचा कालावधी अजून ठरत आहे. बुकिंग पक्की करताना तारखा तुमच्याशी ठरवू.', 'किराए की अवधि अभी तय हो रही है. बुकिंग पक्की करते समय तारीखें आपसे तय करेंगे.'],
   'Is there a security deposit?': ['डिपॉझिट द्यावे लागते का?', 'क्या डिपॉज़िट देना होता है?'],
-  'Deposit details are being finalised. We will explain any deposit clearly before you book.': ['डिपॉझिटची माहिती अजून ठरत आहे. बुकिंगआधी आम्ही ती स्पष्ट सांगू.', 'डिपॉज़िट की जानकारी अभी तय हो रही है. बुकिंग से पहले हम साफ़ बताएँगे.'],
   'Do you deliver?': ['डिलिव्हरी मिळते का?', 'क्या डिलीवरी होती है?'],
   'Pickup from the boutique is available. Delivery options are being finalised. Ask us on WhatsApp.': ['बुटीकमधून नेता येते. डिलिव्हरीची सोय अजून ठरत आहे. WhatsApp वर विचारा.', 'बुटीक से ले जा सकते हैं. डिलीवरी अभी तय हो रही है. WhatsApp पर पूछें.'],
   'What if I need to cancel?': ['रद्द करायचे असल्यास?', 'कैंसल करना हो तो?'],
-  'Our cancellation policy is being finalised. Please message us as early as possible if your plans change.': ['रद्द करण्याचे नियम अजून ठरत आहेत. बेत बदलला तर लवकरात लवकर मेसेज करा.', 'कैंसल करने के नियम अभी तय हो रहे हैं. प्लान बदले तो जल्द से जल्द मैसेज करें.'],
   'What if something gets damaged?': ['काही खराब झाले तर?', 'कुछ ख़राब हो जाए तो?'],
-  'Our care and damage policy is being finalised. Please tell us about any damage when you return the piece.': ['काळजी आणि नुकसानाचे नियम अजून ठरत आहेत. वस्तू परत करताना काही खराब झाले असल्यास सांगा.', 'देखभाल और नुक़सान के नियम अभी तय हो रहे हैं. चीज़ लौटाते समय कोई नुक़सान हो तो बताएँ.'],
   'Policy being finalised': ['नियम ठरत आहेत', 'नियम तय हो रहे हैं'],
   'Didn\'t find your answer?': ['उत्तर मिळाले नाही?', 'जवाब नहीं मिला?'],
 
@@ -356,6 +408,11 @@ export const dict: Record<string, [string, string]> = {
 
 /** Text with a changing part (numbers, names). $1 is the changing part. [pattern, Marathi, Hindi] */
 export const patterns: [RegExp, string, string][] = [
+  [/^Advance \(security deposit\): (₹[\d,]+)$/, 'ॲडव्हान्स (सुरक्षा ठेव): $1', 'एडवांस (सिक्योरिटी डिपॉज़िट): $1'],
+  [/^Swipe to see all (\d+) photos$/, 'सर्व $1 फोटो पाहण्यासाठी सरकवा', 'सभी $1 फ़ोटो देखने के लिए स्वाइप करें'],
+  [/^Show photo (\d+)$/, 'फोटो $1 दाखवा', 'फ़ोटो $1 दिखाएँ'],
+  [/^View photo (\d+) of (.+) full screen$/, '$2: फोटो $1 मोठा पाहा', '$2: फ़ोटो $1 बड़ा देखें'],
+  [/^Photos of (.+)$/, '$1: फोटो', '$1: फ़ोटो'],
   [/^(\d+) pieces? · Explore$/, '$1 वस्तू · पाहा', '$1 चीज़ें · देखें'],
   [/^(\d+) pieces?$/, '$1 वस्तू', '$1 चीज़ें'],
   [/^Rental bag, (\d+) pieces?$/, 'Rental bag, $1 वस्तू', 'Rental bag, $1 चीज़ें'],

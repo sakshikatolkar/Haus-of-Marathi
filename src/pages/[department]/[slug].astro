@@ -1,10 +1,11 @@
 ---
 /** One page per section, e.g. /clothing/nauvari-baravaari or /accessories/bangles */
+import { cardsWithPhotos } from '../../data/product-photos';
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import EmptyCollection from '../../components/EmptyCollection.astro';
 import CollectionBrowser from '../../components/react/CollectionBrowser';
-import { sections, departments, sectionPath, sectionsOf, piecesIn, cardData, type Section } from '../../data/catalog';
+import { sections, departments, sectionPath, sectionsOf, piecesIn, type Section } from '../../data/catalog';
 
 export function getStaticPaths() {
   return sections.map((s) => ({ params: { department: s.department, slug: s.slug }, props: { section: s } }));
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 
 const { section } = Astro.props as { section: Section };
 const d = departments[section.department];
-const list = piecesIn({ section: section.slug }).map(cardData);
+const list = await cardsWithPhotos(piecesIn({ section: section.slug }));
 const siblings = sectionsOf(section.department);
 const crumbs = [{ name: d.name, path: d.path }, { name: section.name, path: sectionPath(section) }];
 ---

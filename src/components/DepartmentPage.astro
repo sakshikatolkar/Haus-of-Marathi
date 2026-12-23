@@ -1,16 +1,17 @@
 ---
 /** Shared page for /clothing and /accessories. */
+import { cardsWithPhotos } from '../data/product-photos';
 import Base from '../layouts/Base.astro';
 import PageIntro from './PageIntro.astro';
 import SectionPanels from './SectionPanels.astro';
 import CollectionBrowser from './react/CollectionBrowser';
-import { departments, sectionsOf, piecesIn, cardData, type Department } from '../data/catalog';
+import { departments, sectionsOf, piecesIn, type Department } from '../data/catalog';
 import type { PhotoKey } from '../data/photos';
 
 interface Props { department: Department; photo: PhotoKey; focus?: string; seoTitle: string; seoDescription: string }
 const { department, photo, focus, seoTitle, seoDescription } = Astro.props;
 const d = departments[department];
-const list = piecesIn({ department }).map(cardData);
+const list = await cardsWithPhotos(piecesIn({ department }));
 const secs = sectionsOf(department).map((c) => ({ slug: c.slug, name: c.name, marathi: c.marathi }));
 ---
 <Base title={seoTitle} description={seoDescription} breadcrumbs={[{ name: d.name, path: d.path }]}>

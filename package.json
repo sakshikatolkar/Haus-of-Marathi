@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "images": "node scripts/prepare-images.mjs",
-    "logo": "node scripts/logo-vector.mjs"
+    "logo": "node scripts/logo-vector.mjs",
+    "products": "node scripts/prepare-products.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

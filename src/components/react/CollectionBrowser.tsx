@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CardData } from '../../data/catalog';
 import PieceCard from './PieceCard';
 import PiecePlaceholder from './PiecePlaceholder';
+import PiecePhoto from './PiecePhoto';
 import { addToBag } from '../../lib/bag';
 
 interface Opt { slug: string; name: string; marathi?: string }
@@ -136,7 +137,7 @@ function QuickLook({ piece, onClose }: { piece: CardData; onClose: () => void })
       aria-label={`Quick look: ${piece.name}`}
     >
       <div className="grid md:grid-cols-2">
-        <div className="aspect-[4/5] max-h-[50vh] md:max-h-none"><PiecePlaceholder kind={piece.kind} colour={piece.colour} /></div>
+        <div className="aspect-[4/5] max-h-[50vh] overflow-hidden md:max-h-none md:rounded-l-3xl">{piece.photo ? <PiecePhoto photo={piece.photo} sizes="(min-width: 768px) 28rem, 100vw" eager /> : <PiecePlaceholder kind={piece.kind} colour={piece.colour} />}</div>
         <div className="flex flex-col p-6 sm:p-8">
           <button type="button" onClick={() => ref.current?.close()} className="btn btn-ghost -mr-3 -mt-3 self-end" aria-label="Close">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>

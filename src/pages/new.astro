@@ -1,9 +1,10 @@
 ---
+import { cardsWithPhotos } from '../data/product-photos';
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import CollectionBrowser from '../components/react/CollectionBrowser';
-import { pieces, cardData, sections } from '../data/catalog';
-const list = pieces.filter((p) => p.isNew).map(cardData);
+import { pieces, sections } from '../data/catalog';
+const list = await cardsWithPhotos(pieces.filter((p) => p.isNew));
 ---
 <Base title="New In: Latest Outfits & Jewellery to Rent" description="The newest designer outfits and jewellery to rent at Haus of Marathi, Amravati." breadcrumbs={[{ name: 'New in', path: '/new' }]}>
   <PageIntro title="New in the boutique" eyebrow="Fresh arrivals" intro="The latest pieces to arrive at Haus of Marathi." photo="bridalLehenga" focus="50% 45%" crumbs={[{ name: 'New in', path: '/new' }]} />

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { readBag, onBagChange, removeFromBag, setDates, toggleSaved, addToBag, clearBag, todayLocal, prettyDate, daysBetween, type BagState } from '../../lib/bag';
 import PiecePlaceholder from './PiecePlaceholder';
+import PiecePhoto from './PiecePhoto';
 import type { CardData } from '../../data/catalog';
 
 interface Props {
@@ -163,7 +164,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
               return (
                 <li key={i.id} className="flex gap-4 py-5">
                   <a href={`/rent/${i.slug}`} className="w-20 shrink-0 overflow-hidden rounded-t-full rounded-b-lg sm:w-24">
-                    <div className="aspect-[4/5]"><PiecePlaceholder kind={c?.kind ?? ''} colour={c?.colour ?? ''} label={i.name} /></div>
+                    <div className="aspect-[4/5] overflow-hidden">{c?.photo ? <PiecePhoto photo={c.photo} sizes="8rem" /> : <PiecePlaceholder kind={c?.kind ?? ''} colour={c?.colour ?? ''} label={i.name} />}</div>
                   </a>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <p className="text-sm text-muted">{i.categoryName}</p>
@@ -189,7 +190,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
             <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {saved.map((p) => (
                 <li key={p.id} className="text-center">
-                  <a href={`/rent/${p.slug}`} className="block overflow-hidden rounded-t-full rounded-b-lg"><div className="aspect-[4/5]"><PiecePlaceholder kind={p.kind} colour={p.colour} label={p.name} /></div></a>
+                  <a href={`/rent/${p.slug}`} className="block overflow-hidden rounded-t-full rounded-b-lg"><div className="aspect-[4/5] overflow-hidden">{p.photo ? <PiecePhoto photo={p.photo} sizes="(min-width: 768px) 14rem, 45vw" /> : <PiecePlaceholder kind={p.kind} colour={p.colour} label={p.name} />}</div></a>
                   <p className="mt-2 font-display text-lg font-semibold leading-tight">{p.name}</p>
                   <div className="flex justify-center gap-1">
                     {!bag.items.some((i) => i.id === p.id) && (
@@ -269,7 +270,7 @@ export default function RentalBag({ catalog, occasions, boutique, whatsapp, phon
             <span>Estimated rent</span>
             <span className="text-right">{priced.length ? `₹${total.toLocaleString('en-IN')}${unpriced ? ' + items priced on request' : ''}` : 'Shared when we confirm'}</span>
           </div>
-          <p className="mt-2 text-sm text-muted">Final price and any deposit are confirmed by the boutique.</p>
+          <p className="mt-2 text-sm text-muted">Final price and the advance (security deposit) are confirmed by the boutique.</p>
         </div>
         {errors.items && bag.items.length === 0 && <p className="error-text mt-3" role="alert">{errors.items}</p>}
 
