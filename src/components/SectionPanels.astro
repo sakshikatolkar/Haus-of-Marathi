@@ -11,7 +11,7 @@ const list = sectionsOf(department);
 const titleSize = list.length > 6 ? 'text-[clamp(1.15rem,1.45vw,1.75rem)]' : list.length > 5 ? 'text-[clamp(1.25rem,1.7vw,1.95rem)]' : 'text-[clamp(1.5rem,2.2vw,2.1rem)]';
 const marathiSize = list.length > 5 ? 'text-[0.95rem]' : 'text-lg';
 ---
-<div class="panels" style={`--n:${list.length}`} data-cursor="View">
+<div class="panels" style={`--n:${list.length}`}>
   {list.map((s) => {
     const n = piecesIn({ section: s.slug }).length;
     return (
