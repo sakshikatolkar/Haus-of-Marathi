@@ -88,9 +88,9 @@ export const fullSteps: Step[] = [
     icon: 'truck',
     title: { en: 'Payment, fitting and pickup', mr: 'पैसे, फिटिंग आणि पिकअप', hi: 'पेमेंट, फिटिंग और पिकअप' },
     text: {
-      en: 'We arrange the payment method, any deposit, fitting and pickup or delivery with you directly.',
-      mr: 'पैसे कसे भरायचे, डिपॉझिट, फिटिंग आणि पिकअप किंवा डिलिव्हरी हे सर्व आम्ही तुमच्याशी थेट ठरवतो.',
-      hi: 'पेमेंट का तरीका, डिपॉज़िट, फिटिंग और पिकअप या डिलीवरी हम आपसे सीधे तय करते हैं.',
+      en: 'We arrange the payment, the advance (security deposit), fitting and pickup or delivery with you directly.',
+      mr: 'पैसे कसे भरायचे, ॲडव्हान्स (सुरक्षा ठेव), फिटिंग आणि पिकअप किंवा डिलिव्हरी हे सर्व आम्ही तुमच्याशी थेट ठरवतो.',
+      hi: 'पेमेंट का तरीका, एडवांस (सिक्योरिटी डिपॉज़िट), फिटिंग और पिकअप या डिलीवरी हम आपसे सीधे तय करते हैं.',
     },
   },
   {
